@@ -1,6 +1,121 @@
-// 针对固定开发提交的机制适配。保留上游源码原文，重建时应用并核对锚点。
+// 针对固定发行提交的机制适配。保留上游源码原文，重建时应用并核对锚点。
 export function patchEngineSource(filename,raw){
   const file=filename.replaceAll('\\','/');
+  function replaceOnce(text,from,to){
+    if(text.split(from).length!==2)throw Error('上游修复锚点变化：'+filename);
+    return text.replace(from,()=>to);
+  }
+  // https://github.com/frzyc/genshin-optimizer/pull/3384
+  if(file.endsWith('/libs/gi/solver/src/GOSolver/GOSolver.ts')){
+    let text=raw.replaceAll('\r\n','\n');
+    text=replaceOnce(text,
+      `        oldThreshold =
+          this.buildValues[topN - 1].val ?? Number.NEGATIVE_INFINITY
+
+      this.buildValues.filter(({ w }) => w !== worker)
+      this.buildValues.push(
+        ...r.buildValues.map((val) => ({ w: worker!, val }))
+      )`,
+      `        oldThreshold =
+          this.buildValues[topN - 1].val ?? Number.NEGATIVE_INFINITY
+
+      this.buildValues = this.buildValues.filter(({ w }) => w !== worker)
+      this.buildValues.push(
+        ...r.buildValues.map((val) => ({ w: worker!, val }))
+      )`);
+    return text;
+  }
+  // https://github.com/frzyc/genshin-optimizer/pull/3387
+  if(file.endsWith('/libs/gi/sheets/src/Characters/Anastasya/index.tsx')){
+    let text=raw.replaceAll('\r\n','\n');
+    text=replaceOnce(text,
+      `)
+const sealedSelf_eleMas = unequal(target.charKey, key, sealedSelf_eleMas_disp)
+
+// Honor, the other members are Sealed: Anastasya gets all their Accolades
+const otherAccolades = sum(partySize, -1)
+const sealedTeam = accoladeBonuses(otherAccolades, (node) =>
+  honorOnly(equal(condSealedTeam, 'on', node))
+)
+const sealedTeam_critDMG_ = sealedTeam.critDMG_
+const sealedTeam_atk_ = sealedTeam.cryo_atk_
+
+// C6 Honor: the extra Doom attack counts every member's Accolades, which
+// Anastasya already holds if the other members are Sealed
+const c6Doom = accoladeBonuses(otherAccolades, (node) =>
+  unequal(condSealedTeam, 'on', node)
+)
+const c6DoomAccolades: Data = {
+  premod: { critDMG_: c6Doom.critDMG_, atk_: c6Doom.cryo_atk_ },
+}
+
+// Ascension 4 passive: Stellar Swirl base reaction multiplier for the party`,
+      `)
+const sealedSelf_eleMas = unequal(target.charKey, key, sealedSelf_eleMas_disp)
+
+// Under Honor, each shared Accolade keeps its original holder's C1 bonus.
+// Anastasya's own Cryo Accolade is already applied by the team buff.
+function teammateAccolades(guard: (node: NumNode) => NumNode) {
+  const bonus = accoladeBonuses(one, guard)
+  return {
+    critDMG_: prod(sum(partySize, -1), bonus.critDMG_),
+    atk_: prod(sum(tally.cryo, -1), bonus.cryo_atk_),
+    eleMas: prod(sum(partySize, prod(-1, tally.cryo)), bonus.eleMas),
+  }
+}
+const sealedTeam = teammateAccolades((node) =>
+  honorOnly(equal(condSealedTeam, 'on', node))
+)
+
+// C6 Honor: the extra Doom attack counts every member's Accolades, which
+// Anastasya already holds if the other members are Sealed
+const c6DoomAccolades: Data = {
+  premod: teammateAccolades((node) => unequal(condSealedTeam, 'on', node)),
+}
+
+// Ascension 4 passive: Stellar Swirl base reaction multiplier for the party`);
+    text=replaceOnce(text,
+      `    premod: {
+      burstBoost: burstC3,
+      skillBoost: skillC5,
+      critDMG_: sealedTeam_critDMG_,
+      atk_: sealedTeam_atk_,
+      ...c6Honor_stellar_specialDmg_obj,
+    },
+    teamBuff: {`,
+      `    premod: {
+      burstBoost: burstC3,
+      skillBoost: skillC5,
+      ...sealedTeam,
+      ...c6Honor_stellar_specialDmg_obj,
+    },
+    teamBuff: {`);
+    text=replaceOnce(text,
+      `        on: {
+          fields: [
+            {
+              node: sealedTeam_critDMG_,
+            },
+            {
+              node: sealedTeam_atk_,
+            },
+          ],
+        },`,
+      `        on: {
+          fields: [
+            {
+              node: sealedTeam.critDMG_,
+            },
+            {
+              node: sealedTeam.atk_,
+            },
+            {
+              node: sealedTeam.eleMas,
+            },
+          ],
+        },`);
+    return text;
+  }
   // 只标注最终输出类型，不改变公式；元素标记也用于护盾和增益，不能据此猜伤害。
   if(file.endsWith('/Characters/dataUtil.tsx')||file.endsWith('/gi/wr/src/reaction/special.ts')){
     let text=raw;
@@ -39,15 +154,10 @@ export function patchEngineSource(filename,raw){
   if(!/\/Characters\/(?:Vesna|Vodyanitsa)\/index\.tsx$/.test(file))return null;
   let text=raw.replaceAll('\r\n','\n');
   const replace=(from,to)=>{
-    if(text.split(from).length!==2)throw Error(`7.1 机制适配锚点已变化：${filename}`);
+    if(text.split(from).length!==2)throw Error(`GO 机制适配锚点已变化：${filename}`);
     text=text.replace(from,to);
   };
   if(file.endsWith('/Characters/Vesna/index.tsx')){
-    // 整肃只强化灵剑，不强化翔风剑本体的前两阶攻击。
-    for(const tier of [1,2])replace(
-      `sword${tier}Dmg: dmgNode(\n      'atk',\n      dm.skill.sword${tier}Dmg,\n      'skill',\n      undefined,\n      a1Stacks_spiritMult_\n    ),`,
-      `sword${tier}Dmg: dmgNode('atk', dm.skill.sword${tier}Dmg, 'skill'),`
-    );
     // 二命强化依赖已解锁的一破天赋。
     replace(
       "equal(condA1Stacks, dm.passive1.maxStacks.toFixed(), dm.constellation2.atk_)",

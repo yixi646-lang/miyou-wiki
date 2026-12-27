@@ -1,0 +1,18 @@
+{
+  "updatedAt": "2026-12-02",
+  "records": [
+    {
+      "game": "zenless",
+      "type": "cover",
+      "sourceType": "user-provided",
+      "sourceFile": "codex-clipboard-02539641-a1a4-47ea-bf7b-e0c7135d4d31.png",
+      "userSelected": true,
+      "original": "/assets/zenless/branding/cover-3.4-hd.png",
+      "image": "/assets/zenless/branding/cover-3.4-hd.png",
+      "dimensions": [3840, 2160],
+      "sourceBytes": 6416162,
+      "bytes": 6416162,
+      "processing": "none"
+    }
+  ]
+}

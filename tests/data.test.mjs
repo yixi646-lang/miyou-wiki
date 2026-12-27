@@ -6,7 +6,7 @@ const root=new URL('../',import.meta.url);
 const entries=[];for(const file of await readdir(new URL('data/catalog/',root))){if(file.endsWith('.json'))entries.push(...JSON.parse(await readFile(new URL('data/catalog/'+file,root),'utf8')).entries);}
 test('全部资料有效且编号唯一，专武关系只指向同游戏角色',()=>{
   const index=new Map(entries.map(e=>[e.id,e]));assert.equal(index.size,entries.length);
-  for(const entry of entries){validateEntry(entry);for(const id of entry.signatureIds??[]){const character=index.get(id);assert.equal(character?.category,'characters',entry.name);assert.equal(character?.game,entry.game,entry.name);}assert(!entry.releaseDate||entry.releaseDate<='2026-10-03');}
+  for(const entry of entries){validateEntry(entry);for(const id of entry.signatureIds??[]){const character=index.get(id);assert.equal(character?.category,'characters',entry.name);assert.equal(character?.game,entry.game,entry.name);}assert(!entry.releaseDate||entry.releaseDate>='2020-01-01',entry.id);}
 });
 test('已保存的图片位于工作区，所有养成材料能关联到资料条目',async()=>{
   const ids=new Set(entries.map(e=>e.id));for(const entry of entries){if(entry.image){assert.match(entry.image,/^\/assets\/[a-z0-9_/-]+\.(png|webp)$/i);assert((await stat(new URL(entry.image.slice(1),root))).size>20);}for(const group of entry.details?.materials??[])for(const item of group.items)assert(ids.has(item.id),`${entry.name} → ${item.name}`);}

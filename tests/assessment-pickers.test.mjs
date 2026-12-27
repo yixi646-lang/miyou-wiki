@@ -39,7 +39,7 @@ test('圣遗物目录与实际装备共用登场大版本筛选和先后顺序�
   const items=['GoldenTroupe','EmblemOfSeveredFate','CrimsonWitchOfFlames'].map((setKey,i)=>({setKey,slotKey:'flower',rarity:5,level:20-i,mainStatKey:'hp',substats:[],location:'',lock:false}));
   assert.deepEqual(filterArtifacts(items,catalog,data,{...artifactFilters(),sort:'release'}).map(({a})=>a.setKey),['GoldenTroupe','EmblemOfSeveredFate','CrimsonWitchOfFlames']);
   assert.deepEqual(filterArtifacts(items,catalog,data,{...artifactFilters(),version:'4',sort:'release'}).map(({a})=>a.setKey),['GoldenTroupe']);
-  const source=new Map(JSON.parse(readFileSync(new URL('../data/catalog/genshin.json',import.meta.url))).entries.map(e=>[e.id,e]));
+  const source=new Map(['genshin','genshin-7.2-2026-11-05','genshin-7.3-2026-12-17'].flatMap(file=>JSON.parse(readFileSync(new URL('../data/catalog/'+file+'.json',import.meta.url))).entries).map(e=>[e.id,e]));
   for(const m of Object.values(catalog.sets)){const entry=source.get(m.wikiId);if(entry)for(const field of ['sourceId','releaseVersion','releaseDate'])assert.equal(m[field],entry[field]);}
 });
 test('角色浮层按首次登场由新到旧，保留原有搜索和元素星级筛选',()=>{
@@ -51,7 +51,7 @@ test('角色浮层按首次登场由新到旧，保留原有搜索和元素星�
   const roster=['Bennett','Furina','HuTao'].map(char);
   assert.deepEqual(filterTeamCharacters(roster,catalog,{}).map(c=>c.key),['Furina','HuTao','Bennett']);
   assert.deepEqual(filterTeamCharacters(roster,catalog,{element:['pyro'],rarity:['5']}).map(c=>c.key),['HuTao']);
-  const source=new Map(JSON.parse(readFileSync(new URL('../data/catalog/genshin.json',import.meta.url))).entries.map(e=>[e.id,e]));
+  const source=new Map(['genshin','genshin-7.2-2026-11-05','genshin-7.3-2026-12-17'].flatMap(file=>JSON.parse(readFileSync(new URL('../data/catalog/'+file+'.json',import.meta.url))).entries).map(e=>[e.id,e]));
   for(const [,m]of entries)for(const field of ['sourceId','releaseVersion','releaseDate'])assert.equal(m[field],source.get(m.wikiId)[field]);
 });
 

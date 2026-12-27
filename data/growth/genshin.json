@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "game": "genshin",
-  "version": "7.2",
-  "fetchedAt": "2026-11-05T10:02:41.382Z",
+  "version": "7.3",
+  "fetchedAt": "2026-12-17T03:54:05.663Z",
   "profiles": {
     "genshin-characters-10000005-火": {
       "id": "genshin-characters-10000005-火",
@@ -157231,6 +157231,2197 @@
           "url": "https://static.nanoka.cc/gi/7.2/zh/weapon/14525.json"
         }
       ]
+    },
+    "genshin-characters-10000149": {
+      "id": "genshin-characters-10000149",
+      "entryId": "genshin-characters-10000149",
+      "name": "安娜丝塔夏",
+      "category": "characters",
+      "element": "冰",
+      "type": "弓",
+      "rarity": 5,
+      "minLevel": 1,
+      "maxLevel": 90,
+      "caps": [
+        20,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90
+      ],
+      "currencyId": "genshin-materials-202",
+      "currencyPerExp": 0.2,
+      "expItem": {
+        "id": "genshin-materials-104003",
+        "value": 20000
+      },
+      "xp": [
+        1000,
+        1325,
+        1700,
+        2150,
+        2625,
+        3150,
+        3725,
+        4350,
+        5000,
+        5700,
+        6450,
+        7225,
+        8050,
+        8925,
+        9825,
+        10750,
+        11725,
+        12725,
+        13775,
+        14875,
+        16800,
+        18000,
+        19250,
+        20550,
+        21875,
+        23250,
+        24650,
+        26100,
+        27575,
+        29100,
+        30650,
+        32250,
+        33875,
+        35550,
+        37250,
+        38975,
+        40750,
+        42575,
+        44425,
+        46300,
+        50625,
+        52700,
+        54775,
+        56900,
+        59075,
+        61275,
+        63525,
+        65800,
+        68125,
+        70475,
+        76500,
+        79050,
+        81650,
+        84275,
+        86950,
+        89650,
+        92400,
+        95175,
+        98000,
+        100875,
+        108950,
+        112050,
+        115175,
+        118325,
+        121525,
+        124775,
+        128075,
+        131400,
+        134775,
+        138175,
+        148700,
+        152375,
+        156075,
+        159825,
+        163600,
+        167425,
+        171300,
+        175225,
+        179175,
+        183175,
+        216225,
+        243025,
+        273100,
+        306800,
+        344600,
+        386950,
+        434425,
+        487625,
+        547200
+      ],
+      "ascensions": [
+        [
+          {
+            "id": "genshin-materials-104161",
+            "count": 1
+          },
+          {
+            "id": "genshin-materials-101273",
+            "count": 3
+          },
+          {
+            "id": "genshin-materials-112149",
+            "count": 3
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 20000
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-104162",
+            "count": 3
+          },
+          {
+            "id": "genshin-materials-113093",
+            "count": 2
+          },
+          {
+            "id": "genshin-materials-101273",
+            "count": 10
+          },
+          {
+            "id": "genshin-materials-112149",
+            "count": 15
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 40000
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-104162",
+            "count": 6
+          },
+          {
+            "id": "genshin-materials-113093",
+            "count": 4
+          },
+          {
+            "id": "genshin-materials-101273",
+            "count": 20
+          },
+          {
+            "id": "genshin-materials-112150",
+            "count": 12
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 60000
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-104163",
+            "count": 3
+          },
+          {
+            "id": "genshin-materials-113093",
+            "count": 8
+          },
+          {
+            "id": "genshin-materials-101273",
+            "count": 30
+          },
+          {
+            "id": "genshin-materials-112150",
+            "count": 18
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 80000
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-104163",
+            "count": 6
+          },
+          {
+            "id": "genshin-materials-113093",
+            "count": 12
+          },
+          {
+            "id": "genshin-materials-101273",
+            "count": 45
+          },
+          {
+            "id": "genshin-materials-112151",
+            "count": 12
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 100000
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-104164",
+            "count": 6
+          },
+          {
+            "id": "genshin-materials-113093",
+            "count": 20
+          },
+          {
+            "id": "genshin-materials-101273",
+            "count": 60
+          },
+          {
+            "id": "genshin-materials-112151",
+            "count": 24
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 120000
+          }
+        ]
+      ],
+      "tracks": [
+        {
+          "id": "talent-0",
+          "name": "长冬破晓",
+          "group": "天赋",
+          "min": 1,
+          "max": 10,
+          "steps": [
+            [
+              {
+                "id": "genshin-materials-104365",
+                "count": 3
+              },
+              {
+                "id": "genshin-materials-112149",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 12500
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104366",
+                "count": 2
+              },
+              {
+                "id": "genshin-materials-112150",
+                "count": 3
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 17500
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104366",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-112150",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 25000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104366",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-112150",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 30000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104366",
+                "count": 9
+              },
+              {
+                "id": "genshin-materials-112150",
+                "count": 9
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 37500
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104367",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-112151",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-113095",
+                "count": 1
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 120000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104367",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-112151",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-113095",
+                "count": 1
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 260000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104367",
+                "count": 12
+              },
+              {
+                "id": "genshin-materials-112151",
+                "count": 9
+              },
+              {
+                "id": "genshin-materials-113095",
+                "count": 2
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 450000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104367",
+                "count": 16
+              },
+              {
+                "id": "genshin-materials-112151",
+                "count": 12
+              },
+              {
+                "id": "genshin-materials-113095",
+                "count": 2
+              },
+              {
+                "id": "genshin-materials-104319",
+                "count": 1
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 700000
+              }
+            ]
+          ]
+        },
+        {
+          "id": "talent-1",
+          "name": "极星圣裁",
+          "group": "天赋",
+          "min": 1,
+          "max": 10,
+          "steps": [
+            [
+              {
+                "id": "genshin-materials-104365",
+                "count": 3
+              },
+              {
+                "id": "genshin-materials-112149",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 12500
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104366",
+                "count": 2
+              },
+              {
+                "id": "genshin-materials-112150",
+                "count": 3
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 17500
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104366",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-112150",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 25000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104366",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-112150",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 30000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104366",
+                "count": 9
+              },
+              {
+                "id": "genshin-materials-112150",
+                "count": 9
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 37500
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104367",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-112151",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-113095",
+                "count": 1
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 120000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104367",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-112151",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-113095",
+                "count": 1
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 260000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104367",
+                "count": 12
+              },
+              {
+                "id": "genshin-materials-112151",
+                "count": 9
+              },
+              {
+                "id": "genshin-materials-113095",
+                "count": 2
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 450000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104367",
+                "count": 16
+              },
+              {
+                "id": "genshin-materials-112151",
+                "count": 12
+              },
+              {
+                "id": "genshin-materials-113095",
+                "count": 2
+              },
+              {
+                "id": "genshin-materials-104319",
+                "count": 1
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 700000
+              }
+            ]
+          ]
+        },
+        {
+          "id": "talent-2",
+          "name": "致新世界",
+          "group": "天赋",
+          "min": 1,
+          "max": 10,
+          "steps": [
+            [
+              {
+                "id": "genshin-materials-104365",
+                "count": 3
+              },
+              {
+                "id": "genshin-materials-112149",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 12500
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104366",
+                "count": 2
+              },
+              {
+                "id": "genshin-materials-112150",
+                "count": 3
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 17500
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104366",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-112150",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 25000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104366",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-112150",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 30000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104366",
+                "count": 9
+              },
+              {
+                "id": "genshin-materials-112150",
+                "count": 9
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 37500
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104367",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-112151",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-113095",
+                "count": 1
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 120000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104367",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-112151",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-113095",
+                "count": 1
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 260000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104367",
+                "count": 12
+              },
+              {
+                "id": "genshin-materials-112151",
+                "count": 9
+              },
+              {
+                "id": "genshin-materials-113095",
+                "count": 2
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 450000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104367",
+                "count": 16
+              },
+              {
+                "id": "genshin-materials-112151",
+                "count": 12
+              },
+              {
+                "id": "genshin-materials-113095",
+                "count": 2
+              },
+              {
+                "id": "genshin-materials-104319",
+                "count": 1
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 700000
+              }
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "原神官网 · 7.3 版本更新说明",
+          "url": "https://ys.mihoyo.com/main/news/detail/168367"
+        },
+        {
+          "name": "miao-plugin · 角色、武器和圣遗物数据",
+          "url": "https://github.com/yoimiya-kokomi/miao-plugin/tree/4edeb22bbb2246ef185f0c5fc4a37bd2eda54894/resources/meta-gs"
+        },
+        {
+          "name": "原神官网 · 7.3 版本活动祈愿公告第一期",
+          "url": "https://genshin.hoyoverse.com/zh-tw/news/detail/168308"
+        },
+        {
+          "name": "GachaBase · 安娜丝塔夏",
+          "url": "https://gi.gachabase.net/characters/10000149/anastasya?lang=zh-cn"
+        }
+      ]
+    },
+    "genshin-characters-10000147": {
+      "id": "genshin-characters-10000147",
+      "entryId": "genshin-characters-10000147",
+      "name": "达妮卡",
+      "category": "characters",
+      "element": "雷",
+      "type": "双手剑",
+      "rarity": 5,
+      "minLevel": 1,
+      "maxLevel": 90,
+      "caps": [
+        20,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90
+      ],
+      "currencyId": "genshin-materials-202",
+      "currencyPerExp": 0.2,
+      "expItem": {
+        "id": "genshin-materials-104003",
+        "value": 20000
+      },
+      "xp": [
+        1000,
+        1325,
+        1700,
+        2150,
+        2625,
+        3150,
+        3725,
+        4350,
+        5000,
+        5700,
+        6450,
+        7225,
+        8050,
+        8925,
+        9825,
+        10750,
+        11725,
+        12725,
+        13775,
+        14875,
+        16800,
+        18000,
+        19250,
+        20550,
+        21875,
+        23250,
+        24650,
+        26100,
+        27575,
+        29100,
+        30650,
+        32250,
+        33875,
+        35550,
+        37250,
+        38975,
+        40750,
+        42575,
+        44425,
+        46300,
+        50625,
+        52700,
+        54775,
+        56900,
+        59075,
+        61275,
+        63525,
+        65800,
+        68125,
+        70475,
+        76500,
+        79050,
+        81650,
+        84275,
+        86950,
+        89650,
+        92400,
+        95175,
+        98000,
+        100875,
+        108950,
+        112050,
+        115175,
+        118325,
+        121525,
+        124775,
+        128075,
+        131400,
+        134775,
+        138175,
+        148700,
+        152375,
+        156075,
+        159825,
+        163600,
+        167425,
+        171300,
+        175225,
+        179175,
+        183175,
+        216225,
+        243025,
+        273100,
+        306800,
+        344600,
+        386950,
+        434425,
+        487625,
+        547200
+      ],
+      "ascensions": [
+        [
+          {
+            "id": "genshin-materials-104141",
+            "count": 1
+          },
+          {
+            "id": "genshin-materials-101276",
+            "count": 3
+          },
+          {
+            "id": "genshin-materials-112146",
+            "count": 3
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 20000
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-104142",
+            "count": 3
+          },
+          {
+            "id": "genshin-materials-113097",
+            "count": 2
+          },
+          {
+            "id": "genshin-materials-101276",
+            "count": 10
+          },
+          {
+            "id": "genshin-materials-112146",
+            "count": 15
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 40000
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-104142",
+            "count": 6
+          },
+          {
+            "id": "genshin-materials-113097",
+            "count": 4
+          },
+          {
+            "id": "genshin-materials-101276",
+            "count": 20
+          },
+          {
+            "id": "genshin-materials-112147",
+            "count": 12
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 60000
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-104143",
+            "count": 3
+          },
+          {
+            "id": "genshin-materials-113097",
+            "count": 8
+          },
+          {
+            "id": "genshin-materials-101276",
+            "count": 30
+          },
+          {
+            "id": "genshin-materials-112147",
+            "count": 18
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 80000
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-104143",
+            "count": 6
+          },
+          {
+            "id": "genshin-materials-113097",
+            "count": 12
+          },
+          {
+            "id": "genshin-materials-101276",
+            "count": 45
+          },
+          {
+            "id": "genshin-materials-112148",
+            "count": 12
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 100000
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-104144",
+            "count": 6
+          },
+          {
+            "id": "genshin-materials-113097",
+            "count": 20
+          },
+          {
+            "id": "genshin-materials-101276",
+            "count": 60
+          },
+          {
+            "id": "genshin-materials-112148",
+            "count": 24
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 120000
+          }
+        ]
+      ],
+      "tracks": [
+        {
+          "id": "talent-0",
+          "name": "至洁典律",
+          "group": "天赋",
+          "min": 1,
+          "max": 10,
+          "steps": [
+            [
+              {
+                "id": "genshin-materials-104371",
+                "count": 3
+              },
+              {
+                "id": "genshin-materials-112146",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 12500
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104372",
+                "count": 2
+              },
+              {
+                "id": "genshin-materials-112147",
+                "count": 3
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 17500
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104372",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-112147",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 25000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104372",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-112147",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 30000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104372",
+                "count": 9
+              },
+              {
+                "id": "genshin-materials-112147",
+                "count": 9
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 37500
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104373",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-112148",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-113088",
+                "count": 1
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 120000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104373",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-112148",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-113088",
+                "count": 1
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 260000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104373",
+                "count": 12
+              },
+              {
+                "id": "genshin-materials-112148",
+                "count": 9
+              },
+              {
+                "id": "genshin-materials-113088",
+                "count": 2
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 450000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104373",
+                "count": 16
+              },
+              {
+                "id": "genshin-materials-112148",
+                "count": 12
+              },
+              {
+                "id": "genshin-materials-113088",
+                "count": 2
+              },
+              {
+                "id": "genshin-materials-104319",
+                "count": 1
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 700000
+              }
+            ]
+          ]
+        },
+        {
+          "id": "talent-1",
+          "name": "涤尘准锚",
+          "group": "天赋",
+          "min": 1,
+          "max": 10,
+          "steps": [
+            [
+              {
+                "id": "genshin-materials-104371",
+                "count": 3
+              },
+              {
+                "id": "genshin-materials-112146",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 12500
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104372",
+                "count": 2
+              },
+              {
+                "id": "genshin-materials-112147",
+                "count": 3
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 17500
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104372",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-112147",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 25000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104372",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-112147",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 30000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104372",
+                "count": 9
+              },
+              {
+                "id": "genshin-materials-112147",
+                "count": 9
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 37500
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104373",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-112148",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-113088",
+                "count": 1
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 120000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104373",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-112148",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-113088",
+                "count": 1
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 260000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104373",
+                "count": 12
+              },
+              {
+                "id": "genshin-materials-112148",
+                "count": 9
+              },
+              {
+                "id": "genshin-materials-113088",
+                "count": 2
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 450000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104373",
+                "count": 16
+              },
+              {
+                "id": "genshin-materials-112148",
+                "count": 12
+              },
+              {
+                "id": "genshin-materials-113088",
+                "count": 2
+              },
+              {
+                "id": "genshin-materials-104319",
+                "count": 1
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 700000
+              }
+            ]
+          ]
+        },
+        {
+          "id": "talent-2",
+          "name": "净世卫仪",
+          "group": "天赋",
+          "min": 1,
+          "max": 10,
+          "steps": [
+            [
+              {
+                "id": "genshin-materials-104371",
+                "count": 3
+              },
+              {
+                "id": "genshin-materials-112146",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 12500
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104372",
+                "count": 2
+              },
+              {
+                "id": "genshin-materials-112147",
+                "count": 3
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 17500
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104372",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-112147",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 25000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104372",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-112147",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 30000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104372",
+                "count": 9
+              },
+              {
+                "id": "genshin-materials-112147",
+                "count": 9
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 37500
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104373",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-112148",
+                "count": 4
+              },
+              {
+                "id": "genshin-materials-113088",
+                "count": 1
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 120000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104373",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-112148",
+                "count": 6
+              },
+              {
+                "id": "genshin-materials-113088",
+                "count": 1
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 260000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104373",
+                "count": 12
+              },
+              {
+                "id": "genshin-materials-112148",
+                "count": 9
+              },
+              {
+                "id": "genshin-materials-113088",
+                "count": 2
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 450000
+              }
+            ],
+            [
+              {
+                "id": "genshin-materials-104373",
+                "count": 16
+              },
+              {
+                "id": "genshin-materials-112148",
+                "count": 12
+              },
+              {
+                "id": "genshin-materials-113088",
+                "count": 2
+              },
+              {
+                "id": "genshin-materials-104319",
+                "count": 1
+              },
+              {
+                "id": "genshin-materials-202",
+                "count": 700000
+              }
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "原神官网 · 7.3 版本更新说明",
+          "url": "https://ys.mihoyo.com/main/news/detail/168367"
+        },
+        {
+          "name": "miao-plugin · 角色、武器和圣遗物数据",
+          "url": "https://github.com/yoimiya-kokomi/miao-plugin/tree/4edeb22bbb2246ef185f0c5fc4a37bd2eda54894/resources/meta-gs"
+        },
+        {
+          "name": "原神官网 · 7.3 版本活动祈愿公告第一期",
+          "url": "https://genshin.hoyoverse.com/zh-tw/news/detail/168308"
+        },
+        {
+          "name": "GachaBase · 达妮卡",
+          "url": "https://gi.gachabase.net/characters/10000147/danica?lang=zh-cn"
+        }
+      ]
+    },
+    "genshin-weapons-15517": {
+      "id": "genshin-weapons-15517",
+      "entryId": "genshin-weapons-15517",
+      "name": "银昼",
+      "category": "weapons",
+      "element": null,
+      "type": "弓",
+      "rarity": 5,
+      "minLevel": 1,
+      "maxLevel": 90,
+      "caps": [
+        20,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90
+      ],
+      "currencyId": "genshin-materials-202",
+      "currencyPerExp": 0.1,
+      "expItem": {
+        "id": "genshin-materials-104013",
+        "value": 10000
+      },
+      "xp": [
+        600,
+        950,
+        1350,
+        1800,
+        2325,
+        2925,
+        3525,
+        4200,
+        4950,
+        5700,
+        6525,
+        7400,
+        8300,
+        9225,
+        10200,
+        11250,
+        12300,
+        13425,
+        14600,
+        15750,
+        17850,
+        19175,
+        20550,
+        21975,
+        23450,
+        24950,
+        26475,
+        28050,
+        29675,
+        31350,
+        33050,
+        34800,
+        36575,
+        38400,
+        40250,
+        42150,
+        44100,
+        46100,
+        48125,
+        50150,
+        54875,
+        57125,
+        59400,
+        61725,
+        64100,
+        66500,
+        68925,
+        71400,
+        73950,
+        76500,
+        83075,
+        85850,
+        88650,
+        91550,
+        94425,
+        97400,
+        100350,
+        103400,
+        106475,
+        109575,
+        118350,
+        121700,
+        125100,
+        128550,
+        132050,
+        135575,
+        139125,
+        142725,
+        146375,
+        150075,
+        161525,
+        165500,
+        169500,
+        173550,
+        177650,
+        181800,
+        186000,
+        190250,
+        194525,
+        198875,
+        234725,
+        263825,
+        296400,
+        332975,
+        373950,
+        419925,
+        471375,
+        529050,
+        593675
+      ],
+      "ascensions": [
+        [
+          {
+            "id": "genshin-materials-114093",
+            "count": 5
+          },
+          {
+            "id": "genshin-materials-112158",
+            "count": 5
+          },
+          {
+            "id": "genshin-materials-112146",
+            "count": 3
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 10000
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-114094",
+            "count": 5
+          },
+          {
+            "id": "genshin-materials-112158",
+            "count": 18
+          },
+          {
+            "id": "genshin-materials-112146",
+            "count": 12
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 20000
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-114094",
+            "count": 9
+          },
+          {
+            "id": "genshin-materials-112159",
+            "count": 9
+          },
+          {
+            "id": "genshin-materials-112147",
+            "count": 9
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 30000
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-114095",
+            "count": 5
+          },
+          {
+            "id": "genshin-materials-112159",
+            "count": 18
+          },
+          {
+            "id": "genshin-materials-112147",
+            "count": 14
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 45000
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-114095",
+            "count": 9
+          },
+          {
+            "id": "genshin-materials-112160",
+            "count": 14
+          },
+          {
+            "id": "genshin-materials-112148",
+            "count": 9
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 55000
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-114096",
+            "count": 6
+          },
+          {
+            "id": "genshin-materials-112160",
+            "count": 27
+          },
+          {
+            "id": "genshin-materials-112148",
+            "count": 18
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 65000
+          }
+        ]
+      ],
+      "tracks": [],
+      "sources": [
+        {
+          "name": "原神官网 · 7.3 版本更新说明",
+          "url": "https://ys.mihoyo.com/main/news/detail/168367"
+        },
+        {
+          "name": "miao-plugin · 角色、武器和圣遗物数据",
+          "url": "https://github.com/yoimiya-kokomi/miao-plugin/tree/4edeb22bbb2246ef185f0c5fc4a37bd2eda54894/resources/meta-gs"
+        },
+        {
+          "name": "原神官网 · 7.3 版本活动祈愿公告第一期",
+          "url": "https://genshin.hoyoverse.com/zh-tw/news/detail/168308"
+        }
+      ]
+    },
+    "genshin-weapons-12517": {
+      "id": "genshin-weapons-12517",
+      "entryId": "genshin-weapons-12517",
+      "name": "春潮",
+      "category": "weapons",
+      "element": null,
+      "type": "双手剑",
+      "rarity": 5,
+      "minLevel": 1,
+      "maxLevel": 90,
+      "caps": [
+        20,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90
+      ],
+      "currencyId": "genshin-materials-202",
+      "currencyPerExp": 0.1,
+      "expItem": {
+        "id": "genshin-materials-104013",
+        "value": 10000
+      },
+      "xp": [
+        600,
+        950,
+        1350,
+        1800,
+        2325,
+        2925,
+        3525,
+        4200,
+        4950,
+        5700,
+        6525,
+        7400,
+        8300,
+        9225,
+        10200,
+        11250,
+        12300,
+        13425,
+        14600,
+        15750,
+        17850,
+        19175,
+        20550,
+        21975,
+        23450,
+        24950,
+        26475,
+        28050,
+        29675,
+        31350,
+        33050,
+        34800,
+        36575,
+        38400,
+        40250,
+        42150,
+        44100,
+        46100,
+        48125,
+        50150,
+        54875,
+        57125,
+        59400,
+        61725,
+        64100,
+        66500,
+        68925,
+        71400,
+        73950,
+        76500,
+        83075,
+        85850,
+        88650,
+        91550,
+        94425,
+        97400,
+        100350,
+        103400,
+        106475,
+        109575,
+        118350,
+        121700,
+        125100,
+        128550,
+        132050,
+        135575,
+        139125,
+        142725,
+        146375,
+        150075,
+        161525,
+        165500,
+        169500,
+        173550,
+        177650,
+        181800,
+        186000,
+        190250,
+        194525,
+        198875,
+        234725,
+        263825,
+        296400,
+        332975,
+        373950,
+        419925,
+        471375,
+        529050,
+        593675
+      ],
+      "ascensions": [
+        [
+          {
+            "id": "genshin-materials-114085",
+            "count": 5
+          },
+          {
+            "id": "genshin-materials-112152",
+            "count": 5
+          },
+          {
+            "id": "genshin-materials-112149",
+            "count": 3
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 10000
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-114086",
+            "count": 5
+          },
+          {
+            "id": "genshin-materials-112152",
+            "count": 18
+          },
+          {
+            "id": "genshin-materials-112149",
+            "count": 12
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 20000
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-114086",
+            "count": 9
+          },
+          {
+            "id": "genshin-materials-112153",
+            "count": 9
+          },
+          {
+            "id": "genshin-materials-112150",
+            "count": 9
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 30000
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-114087",
+            "count": 5
+          },
+          {
+            "id": "genshin-materials-112153",
+            "count": 18
+          },
+          {
+            "id": "genshin-materials-112150",
+            "count": 14
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 45000
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-114087",
+            "count": 9
+          },
+          {
+            "id": "genshin-materials-112154",
+            "count": 14
+          },
+          {
+            "id": "genshin-materials-112151",
+            "count": 9
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 55000
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-114088",
+            "count": 6
+          },
+          {
+            "id": "genshin-materials-112154",
+            "count": 27
+          },
+          {
+            "id": "genshin-materials-112151",
+            "count": 18
+          },
+          {
+            "id": "genshin-materials-202",
+            "count": 65000
+          }
+        ]
+      ],
+      "tracks": [],
+      "sources": [
+        {
+          "name": "原神官网 · 7.3 版本更新说明",
+          "url": "https://ys.mihoyo.com/main/news/detail/168367"
+        },
+        {
+          "name": "miao-plugin · 角色、武器和圣遗物数据",
+          "url": "https://github.com/yoimiya-kokomi/miao-plugin/tree/4edeb22bbb2246ef185f0c5fc4a37bd2eda54894/resources/meta-gs"
+        },
+        {
+          "name": "原神官网 · 7.3 版本活动祈愿公告第一期",
+          "url": "https://genshin.hoyoverse.com/zh-tw/news/detail/168308"
+        }
+      ]
+    },
+    "genshin-weapons-12438": {
+      "id": "genshin-weapons-12438",
+      "entryId": "genshin-weapons-12438",
+      "name": "炎烈狮牙",
+      "category": "weapons",
+      "element": null,
+      "type": "双手剑",
+      "rarity": 4,
+      "minLevel": 1,
+      "maxLevel": 90,
+      "caps": [
+        20,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90
+      ],
+      "currencyId": "genshin-materials-202",
+      "currencyPerExp": 0.1,
+      "expItem": {
+        "id": "genshin-materials-104013",
+        "value": 10000
+      },
+      "ascensions": [
+        [
+          {
+            "id": "genshin-materials-202",
+            "count": 5000
+          },
+          {
+            "id": "genshin-materials-114061",
+            "count": 3
+          },
+          {
+            "id": "genshin-materials-112158",
+            "count": 3
+          },
+          {
+            "id": "genshin-materials-112149",
+            "count": 2
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-202",
+            "count": 15000
+          },
+          {
+            "id": "genshin-materials-114062",
+            "count": 3
+          },
+          {
+            "id": "genshin-materials-112158",
+            "count": 12
+          },
+          {
+            "id": "genshin-materials-112149",
+            "count": 8
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-202",
+            "count": 20000
+          },
+          {
+            "id": "genshin-materials-114062",
+            "count": 6
+          },
+          {
+            "id": "genshin-materials-112159",
+            "count": 6
+          },
+          {
+            "id": "genshin-materials-112150",
+            "count": 6
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-202",
+            "count": 30000
+          },
+          {
+            "id": "genshin-materials-114063",
+            "count": 3
+          },
+          {
+            "id": "genshin-materials-112159",
+            "count": 12
+          },
+          {
+            "id": "genshin-materials-112150",
+            "count": 9
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-202",
+            "count": 35000
+          },
+          {
+            "id": "genshin-materials-114063",
+            "count": 6
+          },
+          {
+            "id": "genshin-materials-112160",
+            "count": 9
+          },
+          {
+            "id": "genshin-materials-112151",
+            "count": 6
+          }
+        ],
+        [
+          {
+            "id": "genshin-materials-202",
+            "count": 45000
+          },
+          {
+            "id": "genshin-materials-114064",
+            "count": 4
+          },
+          {
+            "id": "genshin-materials-112160",
+            "count": 18
+          },
+          {
+            "id": "genshin-materials-112151",
+            "count": 12
+          }
+        ]
+      ],
+      "tracks": [],
+      "sources": [
+        {
+          "name": "原神官网 · 7.3 版本更新说明",
+          "url": "https://ys.mihoyo.com/main/news/detail/168367"
+        },
+        {
+          "name": "miao-plugin · 角色、武器和圣遗物数据",
+          "url": "https://github.com/yoimiya-kokomi/miao-plugin/tree/4edeb22bbb2246ef185f0c5fc4a37bd2eda54894/resources/meta-gs"
+        },
+        {
+          "name": "OurPlay · 7.3 活动日程",
+          "url": "https://www.ourplay.net/news/detail/14221",
+          "note": "按活动开始日期记录，具体领取进度依活动任务而定。"
+        }
+      ],
+      "xp": [
+        400,
+        625,
+        900,
+        1200,
+        1550,
+        1950,
+        2350,
+        2800,
+        3300,
+        3800,
+        4350,
+        4925,
+        5525,
+        6150,
+        6800,
+        7500,
+        8200,
+        8950,
+        9725,
+        10500,
+        11900,
+        12775,
+        13700,
+        14650,
+        15625,
+        16625,
+        17650,
+        18700,
+        19775,
+        20900,
+        22025,
+        23200,
+        24375,
+        25600,
+        26825,
+        28100,
+        29400,
+        30725,
+        32075,
+        33425,
+        36575,
+        38075,
+        39600,
+        41150,
+        42725,
+        44325,
+        45950,
+        47600,
+        49300,
+        51000,
+        55375,
+        57225,
+        59100,
+        61025,
+        62950,
+        64925,
+        66900,
+        68925,
+        70975,
+        73050,
+        78900,
+        81125,
+        83400,
+        85700,
+        88025,
+        90375,
+        92750,
+        95150,
+        97575,
+        100050,
+        107675,
+        110325,
+        113000,
+        115700,
+        118425,
+        121200,
+        124000,
+        126825,
+        129675,
+        132575,
+        156475,
+        175875,
+        197600,
+        221975,
+        249300,
+        279950,
+        314250,
+        352700,
+        395775
+      ]
     }
   },
   "materials": {
@@ -162002,6 +164193,42 @@
       "image": "/assets/genshin/materials/112160.webp",
       "purposes": [
         "装备突破"
+      ]
+    },
+    "genshin-materials-113094": {
+      "id": "genshin-materials-113094",
+      "name": "光溢幻象的甲胄",
+      "rarity": 5,
+      "image": "/assets/genshin/materials/113094.png",
+      "purposes": [
+        "天赋 / 技能升级"
+      ]
+    },
+    "genshin-materials-113095": {
+      "id": "genshin-materials-113095",
+      "name": "光溢幻象的冠冕",
+      "rarity": 5,
+      "image": "/assets/genshin/materials/113095.png",
+      "purposes": [
+        "天赋 / 技能升级"
+      ]
+    },
+    "genshin-materials-113096": {
+      "id": "genshin-materials-113096",
+      "name": "光溢幻象的根源",
+      "rarity": 5,
+      "image": "/assets/genshin/materials/113096.png",
+      "purposes": [
+        "天赋 / 技能升级"
+      ]
+    },
+    "genshin-materials-113097": {
+      "id": "genshin-materials-113097",
+      "name": "破损的燧石",
+      "rarity": 4,
+      "image": "/assets/genshin/materials/113097.png",
+      "purposes": [
+        "角色突破"
       ]
     }
   },

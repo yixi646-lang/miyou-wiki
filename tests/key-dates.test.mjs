@@ -31,21 +31,35 @@ test('明确公布的前瞻改期后，移除原预计节点',()=>{
 });
 
 test('全年预计节点带版本号，跨大版本按配置顺推',()=>{
-  const events=buildEvents(config,{},now);
+  const estimatedNow=Date.parse(`${config.builtDate}T12:00:00+08:00`);
+  const events=buildEvents({...config,confirmed:[]},{},estimatedNow);
   for(const game of config.games){
     const updates=events.filter(e=>e.game===game.id&&e.kind==='update');
     assert.equal(updates[0].version,game.nextVersion);
-    const nextMajor=Number(game.nextVersion.split('.')[0])+1;
-    const boundary=updates.findIndex(e=>e.version===`${nextMajor}.0`);
-    assert.ok(boundary>0);assert.equal(updates[boundary-1].version,`${nextMajor-1}.${game.lastMinor}`);
+    // 从 x.0 开始时，一年内不一定出现下一大版本。逐对检查当前窗口，再固定起点覆盖边界。
+    for(let i=1;i<updates.length;i++){
+      const [major,minor]=updates[i-1].version.split('.').map(Number);
+      assert.equal(updates[i].version,minor===game.lastMinor? (major+1)+'.0':major+'.'+(minor+1));
+    }
+    const boundary=buildEvents({confirmed:[],games:[{...game,nextVersion:'4.'+game.lastMinor}]},{},estimatedNow);
+    assert.deepEqual(boundary.filter(e=>e.kind==='update').slice(0,2).map(e=>e.version),['4.'+game.lastMinor,'5.0']);
     assert.ok(events.filter(e=>e.game===game.id).every(e=>/^\d+\.\d+$/.test(e.version)&&e.title.startsWith(e.version+' ')&&e.status==='estimated'));
   }
-  const shortSeries={...config,games:[{...config.games[0],nextVersion:'7.7',lastMinor:7}]};
-  assert.deepEqual(buildEvents(shortSeries,{},now).filter(e=>e.kind==='update').slice(0,3).map(e=>e.version),['7.7','8.0','8.1']);
+  const shortSeries={...config,confirmed:[],games:[{...config.games[0],nextVersion:'7.7',lastMinor:7}]};
+  assert.deepEqual(buildEvents(shortSeries,{},estimatedNow).filter(e=>e.kind==='update').slice(0,3).map(e=>e.version),['7.7','8.0','8.1']);
 });
 
 test('倒计时与日历导出保留精确时间和预计标记',()=>{
   assert.equal(countdown(now+3599000,now).text,'还有 59 分 59 秒');assert.equal(countdown(now-1,now).text,'时间已到');
   const events=buildEvents(config,{},now).map(e=>({...e,gameName:config.games.find(g=>g.id===e.game).name})),ics=toICS(events);
   assert.equal((ics.match(/BEGIN:VEVENT/g)||[]).length,events.length);assert.ok(ics.includes('[预计]'));assert.ok(ics.includes('DTSTART:20261023T120000Z'));assert.ok(ics.split('\r\n').every(line=>Buffer.byteLength(line)<=75));assert.equal(new Set(events.map(e=>e.id)).size,events.length);
+});
+
+test('下半预告在日历和导出中保持预告，替代同版顺推节点',()=>{
+ const b=entry('preview','预告池');b.banner.schedule.label='下半（预告）';
+ const confirmed=catalogConfirmed([b]);
+ assert.equal(confirmed[0].status,'preview');
+ const events=buildEvents({...config,confirmed},{},now).filter(x=>x.game==='genshin'&&x.version==='7.2'&&x.kind==='phase');
+ assert.equal(events.length,1);assert.equal(events[0].status,'preview');
+ assert.ok(toICS(events).includes('[预告]'));
 });

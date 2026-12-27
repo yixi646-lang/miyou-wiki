@@ -1,0 +1,592 @@
+/* 账号、队伍菜单不参与内容的全部展开与折叠。 */
+:root:not([data-screen="home"]) .ui-action-menu {
+  position: relative;
+  flex: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+:root:not([data-screen="home"]) .ui-action-menu > summary {
+  font-size: 12px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid #dce4ef;
+  border-radius: 8px;
+  background: #fff;
+  color: #506680;
+  line-height: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  min-height: 36px;
+}
+:root:not([data-screen="home"])
+  .ui-action-menu
+  > summary::-webkit-details-marker {
+  display: none;
+}
+:root:not([data-screen="home"]) .ui-action-menu > summary:after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+:root:not([data-screen="home"]) .ui-action-menu[open] > summary {
+  background: #f1f5fc;
+  border-color: #bfcfe8;
+}
+:root:not([data-screen="home"]) .ui-action-menu-items {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  z-index: 25;
+  min-width: 180px;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #dce4ef;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px #21365524;
+  display: grid;
+  gap: 3px;
+}
+:root:not([data-screen="home"]) .ui-action-menu-items .subtle-action {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 35px;
+  text-align: left;
+  border: 0;
+  box-shadow: none;
+  background: none;
+  margin: 0;
+  padding: 8px 11px;
+  font-weight: 400;
+}
+:root:not([data-screen="home"])
+  .ui-action-menu-items
+  .subtle-action:hover:not(:disabled) {
+  background: #eef3fc;
+}
+:root:not([data-screen="home"]) .ui-action-menu > summary:focus-visible {
+  outline: 3px solid #93afff;
+  outline-offset: 3px;
+}
+
+/* 养成、库存、计算设置与弹出面板共用清晰的文字层级。 */
+:root:not([data-screen="home"]) :is(.assessment-root, .ae-analysis-dialog) {
+  color: #293b54;
+}
+:root:not([data-screen="home"])
+  :is(.assessment-root, .ae-analysis-dialog)
+  :is(
+    .ae-muted,
+    .ae-status,
+    .ae-credit,
+    .ae-field,
+    .ae-field small,
+    .ae-filter-fields .ae-field,
+    .ae-inventory-results,
+    .ae-inventory-sort,
+    .ae-condition-description summary,
+    .ae-description,
+    .ae-panel-stats span,
+    .ae-panel-stats small,
+    .ae-character small,
+    .ae-artifact-card small,
+    .ae-weapon-card small,
+    .ae-loadout-label small,
+    .ae-opt-description
+  ) {
+  color: #61728c;
+  line-height: 1.7;
+}
+:root:not([data-screen="home"])
+  :is(.assessment-root, .ae-analysis-dialog)
+  :is(input, select, textarea) {
+  color: #344862;
+  border-color: #d8e2ef;
+  border-radius: 7px;
+  line-height: 1.5;
+}
+
+:root:not([data-screen="home"])
+  :is(.assessment-root, .ae-analysis-dialog)
+  :is(h2, .ae-static-heading) {
+  color: #2b3c56;
+}
+:root:not([data-screen="home"]) .assessment-root .ae-section {
+  padding: 21px;
+}
+:root:not([data-screen="home"])
+  .assessment-root
+  .ae-section
+  :is(h3, .ae-static-heading) {
+  margin-top: 0;
+}
+:root:not([data-screen="home"]) .assessment-root .ae-tabs {
+  gap: 6px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+:root:not([data-screen="home"]) .ae-tabs button {
+  padding: 8px 15px;
+  border-radius: 7px;
+  border-color: transparent;
+  color: #566b87;
+  background: transparent;
+}
+:root:not([data-screen="home"]) .ae-tabs button[aria-selected="true"] {
+  background: #e9efff;
+  color: #345dc8;
+  border-color: transparent;
+}
+:root:not([data-screen="home"]) .ae-compact-layout .ae-top {
+  gap: 12px 18px;
+  margin-bottom: 19px;
+  position: relative;
+  z-index: 20;
+}
+:root:not([data-screen="home"]) .ae-compact-layout .ae-account-bar {
+  gap: 10px;
+  padding: 8px 10px;
+  align-items: center;
+  overflow: visible;
+}
+:root:not([data-screen="home"]) .ae-compact-layout .ae-account-controls {
+  gap: 8px;
+  align-items: center;
+  flex-wrap: nowrap;
+  max-width: 100%;
+}
+:root:not([data-screen="home"]) .ae-account-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  flex: none;
+  gap: 8px;
+}
+:root:not([data-screen="home"]) .ae-account-actions .ui-action-menu > summary {
+  height: 36px;
+  min-height: 36px;
+  padding: 6px 11px;
+  box-sizing: border-box;
+}
+:root:not([data-screen="home"])
+  .ae-compact-layout
+  .ae-account-controls
+  .ae-field {
+  min-width: 160px;
+  max-width: 270px;
+  flex: 1 1 200px;
+}
+:root:not([data-screen="home"]) .ae-compact-layout .ae-account-controls select {
+  height: 36px;
+}
+:root:not([data-screen="home"])
+  .ae-compact-layout
+  .ae-account-controls
+  .subtle-action {
+  height: auto;
+  min-height: 36px;
+  padding: 7px 11px;
+}
+:root:not([data-screen="home"]) .ae-compact-layout .ae-account-bar .ae-status {
+  color: #60728c;
+  white-space: normal;
+}
+:root:not([data-screen="home"]) .ae-account-warning {
+  color: #8e641f;
+}
+:root:not([data-screen="home"]) .ae-roster-head {
+  padding: 17px 14px;
+}
+:root:not([data-screen="home"]) .ae-character-list {
+  padding: 0 9px;
+}
+:root:not([data-screen="home"]) .ae-character {
+  gap: 11px;
+  padding: 8px;
+}
+:root:not([data-screen="home"]) .ae-character strong {
+  line-height: 1.5;
+  color: #354963;
+}
+:root:not([data-screen="home"]) .ae-character.active strong {
+  color: var(--accent);
+}
+:root:not([data-screen="home"]) .ae-evaluation-context {
+  padding: 19px 21px;
+}
+:root:not([data-screen="home"]) .ae-evaluation-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+}
+:root:not([data-screen="home"]) .ae-evaluation-hero .ae-evaluation-identity {
+  grid-column: 1;
+  grid-row: 1;
+}
+:root:not([data-screen="home"]) .ae-evaluation-hero > .subtle-action {
+  grid-column: 2;
+  grid-row: 1;
+}
+:root:not([data-screen="home"]) .ae-evaluation-hero > .ae-result {
+  grid-column: 1/-1;
+  grid-row: 2;
+  width: 100%;
+  padding-top: 17px;
+  border: 0;
+  border-top: 1px solid #e7ecf4;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+:root:not([data-screen="home"]) .ae-evaluation-hero p {
+  color: #60728c;
+}
+:root:not([data-screen="home"]) .ae-hero-avatar {
+  width: 54px;
+  height: 54px;
+}
+:root:not([data-screen="home"]) .ae-evaluation-context .ae-meters {
+  gap: 12px;
+  margin: 0;
+}
+:root:not([data-screen="home"]) .ae-evaluation-context .ae-meters > div {
+  background: none;
+  padding: 0 13px;
+  border-left: 1px solid #e2e9f3;
+  border-radius: 0;
+}
+:root:not([data-screen="home"])
+  .ae-evaluation-context
+  .ae-meters
+  > div:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+:root:not([data-screen="home"]) .ae-evaluation-context .ae-meters strong {
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+:root:not([data-screen="home"])
+  .ae-evaluation-context
+  .ae-meters
+  :is(span, small) {
+  color: #65768f;
+}
+:root:not([data-screen="home"]) .ae-section-tabs {
+  gap: 17px;
+  padding: 0 3px;
+}
+:root:not([data-screen="home"]) .ae-section-tabs button {
+  padding: 10px 4px;
+  color: #5e728f;
+}
+:root:not([data-screen="home"]) .ae-section-tabs button[aria-selected="true"] {
+  color: #355fc8;
+}
+:root:not([data-screen="home"]) .ae-overview-columns {
+  gap: 16px;
+}
+:root:not([data-screen="home"]) .ae-panel-stats {
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr));
+}
+:root:not([data-screen="home"]) .ae-panel-stats > div {
+  background: #f5f7fb;
+  border: 0;
+  border-radius: 8px;
+  padding: 14px 12px;
+}
+:root:not([data-screen="home"]) .ae-panel-stats strong {
+  color: #2c3e58;
+  font-variant-numeric: tabular-nums;
+}
+:root:not([data-screen="home"]) .ae-field-readonly {
+  align-content: start;
+  gap: 7px;
+  padding: 3px 0;
+}
+:root:not([data-screen="home"]) .assessment-root .ae-field .ae-read-value {
+  display: block;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #293b55;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+:root:not([data-screen="home"]) .ae-field-readonly > input[hidden] {
+  display: none;
+}
+:root:not([data-screen="home"])
+  [data-account-locked="true"]
+  .ae-choice-button:disabled {
+  opacity: 1;
+  color: #31475f;
+  background: #f5f7fb;
+  border-color: #e3e9f2;
+}
+:root:not([data-screen="home"]) :is(.ae-inventory-grid, .ae-team-loadouts) {
+  gap: 14px;
+}
+:root:not([data-screen="home"])
+  :is(.ae-artifact-card, .ae-weapon-card, .ae-team-loadout) {
+  border-radius: 10px;
+}
+:root:not([data-screen="home"])
+  .assessment-root
+  .ae-inventory-grid
+  :is(.ae-artifact-card, .ae-weapon-card)
+  .ae-item-head
+  h3 {
+  font-size: 14px;
+}
+
+:root:not([data-screen="home"])
+  :is(.ae-condition-fields, .ae-optimizer, .ae-theory-settings)
+  .ae-field
+  > span {
+  line-height: 1.65;
+  white-space: normal;
+}
+:root:not([data-screen="home"])
+  :is(.ae-warning, .ae-account-warning) {
+  color: #90651e;
+}
+
+/* 保留各成员独立分组，三项结果与过程入口共用一行。 */
+:root:not([data-screen="home"]) .ae-team-context {
+  position: relative;
+  z-index: 12;
+  overflow: visible;
+}
+:root:not([data-screen="home"]) .ae-team-toolbar {
+  gap: 11px;
+}
+:root:not([data-screen="home"]) .ae-team-toolbar > select {
+  width: 210px;
+  height: 37px;
+}
+:root:not([data-screen="home"]) .ae-team-controls {
+  gap: 9px;
+}
+:root:not([data-screen="home"]) .ae-damage-context {
+  gap: 8px 15px;
+  color: #5f7390;
+}
+:root:not([data-screen="home"]) .ae-independent-team .ae-damage-members {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+:root:not([data-screen="home"]) .ae-damage-member {
+  padding: 13px 11px;
+  border-color: #dfe6f0;
+  border-radius: 10px;
+  background: #fff;
+}
+:root:not([data-screen="home"]) .ae-damage-member-head {
+  gap: 8px;
+  margin-bottom: 13px;
+}
+:root:not([data-screen="home"]) .ae-damage-member-head .ae-member-heading {
+  color: #2b3e5b;
+}
+:root:not([data-screen="home"]) .ae-damage-fold-controls .subtle-action {
+  min-height: 28px;
+  padding: 4px 7px;
+}
+:root:not([data-screen="home"]) .ae-calculation-group > summary {
+  padding: 10px 11px;
+  color: #344b69;
+  background: #f5f8fc;
+}
+:root:not([data-screen="home"]) .ae-calculation-group {
+  border-color: #e4eaf3;
+}
+:root:not([data-screen="home"]) .ae-damage-table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+:root:not([data-screen="home"]) .ae-damage-table thead {
+  display: table-header-group;
+}
+:root:not([data-screen="home"]) .ae-damage-table tbody {
+  display: table-row-group;
+}
+:root:not([data-screen="home"]) .ae-damage-table tr {
+  display: table-row;
+}
+:root:not([data-screen="home"]) .ae-damage-table :is(th, td) {
+  display: table-cell;
+  min-width: 0;
+  grid-column: auto;
+  padding: 10px 6px;
+  border-bottom: 1px solid #e9eef5;
+  text-align: right;
+  vertical-align: middle;
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: nowrap;
+  color: #3b516e;
+  background: #fff;
+}
+:root:not([data-screen="home"]) .ae-damage-table th {
+  font-weight: 400;
+  color: #647895;
+}
+:root:not([data-screen="home"]) .ae-damage-table :is(th, td):first-child {
+  width: 27%;
+  min-width: 0;
+  text-align: left;
+  white-space: normal;
+  font-weight: 500;
+  background: #fff;
+  padding-left: 8px;
+}
+:root:not([data-screen="home"]) .ae-damage-table td strong {
+  font-size: 13px;
+  color: #29446e;
+  font-weight: 650;
+}
+:root:not([data-screen="home"])
+  .ae-damage-table:has(.ae-trace-button)
+  :is(th, td):last-child {
+  display: table-cell;
+  width: 32px;
+  padding-left: 0;
+  padding-right: 3px;
+  text-align: center;
+}
+:root:not([data-screen="home"]) .ae-damage-table td small {
+  color: #677b96;
+}
+:root:not([data-screen="home"]) .ae-damage-table .ae-trace-button {
+  display: inline-grid;
+  place-items: center;
+  margin: 0;
+  width: 25px;
+  height: 25px;
+  min-height: 25px;
+  padding: 4px;
+  border: 0;
+  border-radius: 5px;
+  background: #edf2fc;
+  color: #526fa8;
+  box-shadow: none;
+}
+:root:not([data-screen="home"]) .ae-trace-button svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+:root:not([data-screen="home"]) .ae-damage-table .ae-trace-button:hover {
+  background: #dfe8fb;
+  color: #315ec9;
+}
+:root:not([data-screen="home"]) .ae-table-wrap:has(.ae-damage-table) {
+  overscroll-behavior-x: contain;
+}
+
+@container assessment-damage (max-width:330px) {
+  :root:not([data-screen="home"]) .ae-damage-table :is(th, td) {
+    padding: 9px 4px;
+  }
+}
+@media (max-width: 1100px) {
+  :root:not([data-screen="home"]) .ae-evaluation-hero {
+    gap: 14px;
+  }
+  :root:not([data-screen="home"]) .ae-evaluation-context {
+    padding: 17px;
+  }
+  :root:not([data-screen="home"]) .ae-evaluation-hero > .subtle-action {
+    max-width: 210px;
+    white-space: normal;
+  }
+}
+@media (max-width: 700px) {
+  :root:not([data-screen="home"]) .assessment-root .ae-section {
+    padding: 16px;
+  }
+  :root:not([data-screen="home"]) .ae-compact-layout .ae-account-bar {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  :root:not([data-screen="home"]) .ae-compact-layout .ae-account-controls {
+    flex-wrap: wrap;
+  }
+  :root:not([data-screen="home"])
+    .ae-compact-layout
+    .ae-account-controls
+    .ae-field {
+    min-width: 135px;
+    flex-basis: 180px;
+    max-width: none;
+  }
+  :root:not([data-screen="home"])
+    .ae-compact-layout
+    .ae-account-controls
+    .subtle-action {
+    padding: 7px 9px;
+  }
+  :root:not([data-screen="home"]) .ae-evaluation-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  :root:not([data-screen="home"]) .ae-evaluation-hero > .subtle-action {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    max-width: none;
+  }
+  :root:not([data-screen="home"]) .ae-evaluation-hero > .ae-result {
+    grid-row: 3;
+  }
+  :root:not([data-screen="home"]) .ae-evaluation-context .ae-meters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 10px;
+  }
+  :root:not([data-screen="home"])
+    .ae-evaluation-context
+    .ae-meters
+    > div:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  :root:not([data-screen="home"]) .ae-overview-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :root:not([data-screen="home"]) .ae-team-toolbar .subtle-action {
+    height: auto;
+    min-height: 34px;
+  }
+  :root:not([data-screen="home"]) .ui-action-menu > summary {
+    padding: 7px 10px;
+  }
+  :root:not([data-screen="home"]) .ae-independent-team .ae-damage-members {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

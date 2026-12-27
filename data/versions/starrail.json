@@ -1,11 +1,244 @@
 {
   "schemaVersion": 1,
   "game": "starrail",
-  "updatedAt": "2026-10-04T08:36:05.907Z",
-  "sourceFetchedAt": "2026-10-04T05:26:30.212Z",
+  "updatedAt": "2026-12-25T12:55:25.562Z",
+  "sourceFetchedAt": "2026-12-25T12:55:25.562Z",
   "sourceBatch": "2026-10-04-4603c579",
   "scope": "档案用于快速了解主要剧情、地图、常驻玩法及重要系统变化；保留具体规则、开放条件与明确数值。新增角色、装备与套装仅关联已收录图鉴，卡池沿用实际记录。版本固定补偿、限时活动、问题修复及指定周期挑战不收录；完整公告保存在来源快照。",
   "versions": [
+    {
+      "version": "4.8",
+      "alias": null,
+      "title": "来自胶卷的旅客",
+      "titleOriginal": null,
+      "releaseDate": "2026-12-23",
+      "dateBasis": "官方更新说明",
+      "maintenance": {
+        "start": "2026-12-23 06:00",
+        "timeZone": "UTC+8",
+        "estimatedHours": 5,
+        "end": "2027-02-01 06:00"
+      },
+      "coverage": "official-notes",
+      "gaps": [],
+      "sections": [
+        {
+          "key": "story",
+          "label": "剧情与任务",
+          "items": [
+            {
+              "name": "开拓任务「二相乐园」 · 来自胶卷的旅客",
+              "availability": "permanent",
+              "requirements": [
+                "开拓等级≥21级，建议先完成「此刻，将群星付之一笑」。"
+              ],
+              "explanation": "终末幻影再度出现，开拓者在异象深处迎来另一片银河的旅客。"
+            },
+            {
+              "name": "开拓续闻「二相乐园」 · 二相乐园游梦记",
+              "availability": "permanent",
+              "requirements": [
+                "开拓等级≥3级，建议先完成「来自胶卷的旅客」。"
+              ],
+              "explanation": "尘灵席卷乐园，艾莲与耀嘉音误入失控的舞台。"
+            }
+          ]
+        },
+        {
+          "key": "map",
+          "label": "地图与探索",
+          "items": [
+            {
+              "name": "异容所",
+              "explanation": "异常事物管理与收容所，原隶属星际和平公司技术研发部，现由战略投资部管理。"
+            }
+          ]
+        },
+        {
+          "key": "outfits",
+          "label": "时装与外观",
+          "items": [
+            {
+              "name": "爻光 · 时若浮光",
+              "explanation": "时装橱窗上架，原价为 1680 古老梦华。"
+            },
+            {
+              "name": "开拓穿搭 · 偶像能量",
+              "explanation": "背部装饰，可在商店使用星琼购买。"
+            },
+            {
+              "name": "开拓穿搭 · 鲨气腾腾",
+              "explanation": "头饰。"
+            }
+          ]
+        },
+        {
+          "key": "systems",
+          "label": "系统与体验优化",
+          "items": [
+            {
+              "name": "旅情事记 · 可直接体验",
+              "explanation": "部分与前置任务剧情相对独立的活动可直接进入，跳过「终末视界」的二次确认和开启演出。"
+            },
+            {
+              "name": "货币战争 · 商店推荐",
+              "explanation": "追踪羁绊或应用攻略后，「开拓银轨」的开拓商店会为相关可购买角色显示推荐标识。"
+            },
+            {
+              "name": "iOS 系统要求",
+              "explanation": "最低支持版本调整为 iOS 15.0。"
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "name": "星穹铁道 · 4.8 官方更新说明",
+          "url": "https://hsr.hoyoverse.com/zh-cn/news/168353",
+          "kind": "official",
+          "language": "zh-cn",
+          "snapshot": "data/sources/starrail/update-4.8-2026-12-25.json.gz"
+        }
+      ]
+    },
+    {
+      "version": "4.7",
+      "alias": null,
+      "title": "此刻，将群星付之一笑",
+      "titleOriginal": "Now, Lay Laughter to All Stars",
+      "releaseDate": "2026-11-11",
+      "dateBasis": "官方更新说明",
+      "maintenance": {
+        "start": "2026-11-11 06:00",
+        "timeZone": "UTC+8",
+        "estimatedHours": 5,
+        "end": "2026-12-23 06:00"
+      },
+      "coverage": "official-notes",
+      "gaps": [],
+      "sections": [
+        {
+          "key": "story",
+          "label": "剧情与任务",
+          "items": [
+            {
+              "name": "开拓任务「二相乐园」 · 此刻，将群星付之一笑",
+              "availability": "permanent",
+              "requirements": [
+                "开拓等级≥21级。"
+              ],
+              "facts": [
+                "4.7期间可用「终末视界」提前体验。建议先完成「千星城」章节「月升之前，与兽共舞」。"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "map",
+          "label": "地图与探索",
+          "items": [
+            {
+              "name": "点星船",
+              "explanation": "悲悼伶人的巡演花船。"
+            },
+            {
+              "name": "瞬息欢愉",
+              "explanation": "位于二相乐园剧情中的特殊场景。"
+            }
+          ]
+        },
+        {
+          "key": "gameplay",
+          "label": "玩法与关卡",
+          "items": [
+            {
+              "name": "货币战争 · 入画奇航",
+              "explanation": "新赛季加入「奇遇」与「主角光环」，重做员工羁绊、费用、前后台定位与角色赋能，并加入新装备及投资环境。",
+              "requirements": [
+                "开拓等级≥21级。"
+              ]
+            },
+            {
+              "name": "历战余响 · 贪欢的月亮",
+              "explanation": "点星船的新周常关卡，掉落行迹材料「饥饿的乳牙」。"
+            },
+            {
+              "name": "差分宇宙 · 戏剧中人",
+              "explanation": "位面饰品提取新增「神的瞬息欢愉」「亚空异容所」。"
+            }
+          ]
+        },
+        {
+          "key": "outfits",
+          "label": "时装与外观",
+          "items": [
+            {
+              "name": "星神★阿哈 · 群星乐透"
+            },
+            {
+              "name": "开拓穿搭 · 黄紫风尚"
+            },
+            {
+              "name": "开拓穿搭 · 幻月星轨"
+            },
+            {
+              "name": "开拓穿搭 · 「欢愉」代理人"
+            },
+            {
+              "name": "开拓穿搭 · 鬼点子生成中"
+            },
+            {
+              "name": "开拓穿搭 · 见习天使"
+            }
+          ]
+        },
+        {
+          "key": "systems",
+          "label": "系统与体验优化",
+          "items": [
+            {
+              "name": "奇缘星魂",
+              "explanation": "黄泉、丹恒•饮月、景元可用各自的奇缘星魂道具解锁新能力及主题插画。持有角色及道具即可，和普通星魂等级无关。"
+            },
+            {
+              "name": "欢愉命途升格",
+              "explanation": "阿哈持有「欢愉万相」时，笑点和好活当赏升级为爽点和绝活共赏，欢愉角色的固有行迹生效。阿哈二魂进一步强化固有行迹。"
+            },
+            {
+              "name": "角色专属效果开关",
+              "explanation": "可在战斗外切换角色专属效果是否全局生效。战斗中，已编入队伍的角色始终启用自己的专属效果。"
+            },
+            {
+              "name": "养成快速刷取",
+              "explanation": "按当前均衡等级计算养成至满级所需材料，拟造花萼单次快速刷取上限提高至24次。"
+            },
+            {
+              "name": "对话加速扩展",
+              "explanation": "1.0至3.8版本的全部任务对话支持加速。"
+            },
+            {
+              "name": "聚灵铸星兑换",
+              "explanation": "新增椒丘及光锥「那无数个春天」的兑换。"
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "name": "星穹铁道 · 4.7 官方更新说明",
+          "url": "https://hsr.hoyoverse.com/zh-cn/news/167246",
+          "kind": "official",
+          "snapshot": "data/sources/starrail/update-4.7-2026-11-15.json.gz",
+          "language": "zh-cn"
+        },
+        {
+          "name": "星穹铁道 · 4.7 前瞻特别节目",
+          "url": "https://www.miyoushe.com/sr/article/79218155",
+          "kind": "official",
+          "language": "zh-cn"
+        }
+      ]
+    },
     {
       "version": "4.6",
       "alias": null,

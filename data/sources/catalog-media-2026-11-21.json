@@ -1,0 +1,75 @@
+{
+  "records": [
+    {
+      "id": "zenless-characters-1631",
+      "name": "赛维里安",
+      "avatar": {
+        "image": "/assets/zenless/transparent-avatars/1631.png",
+        "url": "https://cdn.gachabase.net/zzz/assets/cd03523923aae9b7a11236f6c3232979.png",
+        "sourceUrl": "https://zzz.gachabase.net/agents/1631/1631/release?lang=chs",
+        "sourceName": "Gachabase · 游戏方形透明头像",
+        "assetName": "Custom_SquaredIcon_1631",
+        "width": 512,
+        "height": 512,
+        "alpha": true,
+        "bytes": 423349
+      },
+      "previousAvatar": {
+        "image": "/assets/zenless/transparent-avatars/1631-temporary.webp"
+      }
+    },
+    {
+      "id": "zenless-characters-1641",
+      "name": "菲欧妮",
+      "avatar": {
+        "image": "/assets/zenless/transparent-avatars/1641.png",
+        "url": "https://cdn.gachabase.net/zzz/assets/9cded7076c7833d6214c43659d075633.png",
+        "sourceUrl": "https://zzz.gachabase.net/agents/1641/1641/release?lang=chs",
+        "sourceName": "Gachabase · 游戏方形透明头像",
+        "assetName": "Custom_SquaredIcon_1641",
+        "width": 512,
+        "height": 512,
+        "alpha": true,
+        "bytes": 425699
+      },
+      "previousAvatar": {
+        "image": "/assets/zenless/transparent-avatars/1641-temporary.webp"
+      }
+    }
+  ],
+  "eidolons": {
+    "starrail-characters-1308": {
+      "image": "/assets/starrail/affinitive-eidolons/1308.webp",
+      "width": 4096,
+      "height": 2304,
+      "source": {
+        "name": "米游社 · 狒狒哦耶 · 奇缘星魂壁纸",
+        "url": "https://www.miyoushe.com/sr/article/79276625",
+        "imageUrl": "https://upload-bbs.miyoushe.com/upload/2026/11/01/11316600/29eae7ad7870f1fbe86bf082034798ce_4847071451123900676.png",
+        "note": "完整星魂画面，4K壁纸帧，无损转存。"
+      }
+    },
+    "starrail-characters-1213": {
+      "image": "/assets/starrail/affinitive-eidolons/1213.webp",
+      "width": 4096,
+      "height": 2304,
+      "source": {
+        "name": "米游社 · 狒狒哦耶 · 奇缘星魂壁纸",
+        "url": "https://www.miyoushe.com/sr/article/79276625",
+        "imageUrl": "https://upload-bbs.miyoushe.com/upload/2026/11/01/11316600/05594d9fd019b6fe4380e29a3da1f253_8674169604328114791.png",
+        "note": "完整星魂画面，4K壁纸帧，无损转存。"
+      }
+    },
+    "starrail-characters-1204": {
+      "image": "/assets/starrail/affinitive-eidolons/1204.webp",
+      "width": 4096,
+      "height": 2304,
+      "source": {
+        "name": "米游社 · 狒狒哦耶 · 奇缘星魂壁纸",
+        "url": "https://www.miyoushe.com/sr/article/79276625",
+        "imageUrl": "https://upload-bbs.miyoushe.com/upload/2026/11/01/11316600/5833884a44d7fb8bfab62ee092d9622b_9059198405055807247.png",
+        "note": "完整星魂画面，4K壁纸帧，无损转存。"
+      }
+    }
+  }
+}

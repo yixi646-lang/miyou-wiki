@@ -1,0 +1,18 @@
+{
+  "updatedAt": "2026-12-09",
+  "records": [
+    {
+      "game": "genshin",
+      "type": "cover",
+      "sourceType": "user-provided",
+      "sourceFile": "codex-clipboard-85a80434-731a-4ee7-b942-426468326556.png",
+      "userSelected": true,
+      "original": "/assets/genshin/branding/cover-7.3-hd.png",
+      "image": "/assets/genshin/branding/cover-7.3-hd.png",
+      "dimensions": [3840, 2160],
+      "sourceBytes": 7901101,
+      "bytes": 7901101,
+      "processing": "none"
+    }
+  ]
+}

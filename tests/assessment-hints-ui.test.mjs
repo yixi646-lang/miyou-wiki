@@ -27,7 +27,8 @@ test('锁定账号可隐藏各页与浮窗说明并记住选择；强化伤害�
  const host=document.querySelector('main'),tick=()=>new Promise(setImmediate),click=async selector=>{const n=host.querySelector(selector);assert(n,selector);assert(!n.disabled,selector);n.dispatchEvent(new window.Event('click',{bubbles:true}));await tick();};
  try{
   const mount=()=>mountAssessment({host,api,toast:m=>assert.fail(m)});await mount();
-  const root=host.querySelector('.assessment-root'),toggle=root.querySelector('[data-hide-assessment-hints]');assert(toggle&&!toggle.disabled);assert.equal(root.dataset.hideHints,'false');
+  const root=host.querySelector('.assessment-root'),toggle=root.querySelector('[data-hide-assessment-hints]');assert(toggle&&!toggle.disabled);assert.equal(root.dataset.hideHints,'true');assert.equal(toggle.checked,true);
+  toggle.checked=false;toggle.dispatchEvent(new window.Event('change',{bubbles:true}));await tick();assert.equal(root.dataset.hideHints,'false');
   toggle.checked=true;toggle.dispatchEvent(new window.Event('change',{bubbles:true}));await tick();assert.equal(root.dataset.hideHints,'true');
   for(const tab of ['evaluation','artifacts','weapons','import','engine']){await click(`[data-tab="${tab}"]`);assert.equal(root.dataset.hideHints,'true');assert(root.querySelectorAll('[data-ae-hint]').length>0);}
   const weapon=root.querySelector('[data-automatic-weapon="YaeMiko"]');assert(weapon);assert.match(weapon.textContent,/凝雪沉心/);assert.match(weapon.textContent,/75\.0/);assert.match(weapon.textContent,/22\.5%/);assert.equal(weapon.closest('[data-ae-hint]'),null);
@@ -37,7 +38,10 @@ test('锁定账号可隐藏各页与浮窗说明并记住选择；强化伤害�
   assert.equal(popup.dialog.closest('[data-hide-hints]'),root);assert.equal(popup.dialog.querySelector('.ae-warning').closest('[data-ae-hint]'),null);popup.close();
   disposeAssessment();await tick();await mount();assert.equal(host.querySelector('.assessment-root').dataset.hideHints,'true');assert.equal(host.querySelector('[data-hide-assessment-hints]').checked,true);
   const restored=host.querySelector('[data-hide-assessment-hints]');restored.checked=false;restored.dispatchEvent(new window.Event('change',{bubbles:true}));await tick();assert.equal(host.querySelector('.assessment-root').dataset.hideHints,'false');
+  disposeAssessment();await tick();await mount();assert.equal(host.querySelector('.assessment-root').dataset.hideHints,'false');
   assert.equal(posts,0);assert.deepEqual(state,original);
-  const css=readFileSync(new URL('../modules/character-assessment/ui.css',import.meta.url),'utf8');assert.match(css,/data-hide-hints="true"\]\s+\[data-ae-hint\]\{display:none!important/);assert.match(css,/\.ae-hide-hints input\{width:14px;height:14px/);
+  const css=readFileSync(new URL('../modules/character-assessment/styles/tools-and-overrides.css',import.meta.url),'utf8').replace(/\s+/g,'');
+  assert.ok(css.includes('data-hide-hints="true"][data-ae-hint]{display:none!important'));
+  assert.ok(css.includes('.ae-hide-hintsinput{width:14px;height:14px'));
  }finally{disposeAssessment();for(const [k,v]of Object.entries(prior)){if(v===undefined)delete globalThis[k];else globalThis[k]=v;}}
 });

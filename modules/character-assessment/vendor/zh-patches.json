@@ -25,8 +25,12 @@
     "devotionCond": "处于忠忱之风效果",
     "defianceCond": "处于叛弃之风效果"
   },
-  "weapon_BreezeborneRefrain": {"viperCond": "处于蛇信的死毒效果"},
-  "weapon_NewBough": {"stacksCond": "蓊郁层数"},
+  "weapon_BreezeborneRefrain": {
+    "viperCond": "处于蛇信的死毒效果"
+  },
+  "weapon_NewBough": {
+    "stacksCond": "蓊郁层数"
+  },
   "sheet": {
     "elementalReaction": {
       "superconductOrStellarconduct": "触发超导或星超导反应，或造成星超导反应伤害后",
@@ -38,7 +42,10 @@
         "gainRadianceSs": "角色获得辉映·星扩散状态",
         "triggerOrHit": "角色触发星烁反应或造成星烁反应伤害"
       },
-      "team": {"stellarswirl": "队伍中角色触发星扩散反应后"},
+      "team": {
+        "stellarswirl": "队伍中角色触发星扩散反应后",
+        "any": "队伍中有角色触发元素反应后"
+      },
       "polestar": {
         "inside": "角色处于极星辉域内",
         "oppInside": "敌人处于极星辉域内",
@@ -56,5 +63,25 @@
       "pyro": "已与火元素共鸣",
       "cryo": "已与冰元素共鸣"
     }
+  },
+  "char_Mitya": {
+    "skillDetonationCond": "已消耗的递变信标数",
+    "detonationMult_": "侦测炉心·稳态引爆伤害倍率",
+    "a1BeaconsCond": "稳态下持有的递变信标数",
+    "a4StacksCond": "创造递变信标后的暴击率加成层数",
+    "c1Text": "递变信标携带上限提升",
+    "c1CoreCond": "场上存在侦测炉心",
+    "c2CoreFieldCond": "场上存在侦测炉心，且敌人处于极星辉域内",
+    "c2CoreTypeCond": "侦测炉心状态",
+    "c2CoreSteady": "稳态",
+    "c2CoreOverloaded": "过载",
+    "detectionCoreMult_": "侦测炉心伤害倍率"
+  },
+  "char_Valeriy": {
+    "offensiveCond": "消耗一层攻斥指令",
+    "momentumCond": "特殊重击消耗的冲击势能",
+    "momentumLimitInc": "冲击势能上限提升",
+    "c6HitCond": "敌人被特殊重击或雷霰重弹命中",
+    "shell_dmg_": "雷霰重弹伤害加成"
   }
 }

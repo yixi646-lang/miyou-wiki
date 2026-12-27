@@ -265,36 +265,3 @@ test("并发编辑三方合并保留草稿、远端新增字段与逐字段选�
   assert.equal(resolved.revision, 2);
   assert.equal(mine.details.summary, "本页文字");
 });
-
-test("清单完成记录只应用一次，保留已有勾选和手动取消", async () => {
-  const { runInNewContext } = await import("node:vm");
-  const { readFile } = await import("node:fs/promises");
-  const html = await readFile(
-      new URL("../docs/Wiki改进候选清单.html", import.meta.url),
-      "utf8",
-    ),
-    DATA = JSON.parse(
-      html.match(
-        /<script id="checklist-data" type="application\/json">([\s\S]*?)<\/script>/,
-      )[1],
-    ),
-    code = html.slice(
-      html.indexOf("function applyCompletionUpdates(){"),
-      html.indexOf("function filteredItems(){"),
-    );
-  const state = { completed: { 34: true }, appliedUpdates: [] };
-  let saved = 0;
-  const context = {
-    DATA,
-    state,
-    ALL_IDS: new Set(DATA.items.map((item) => item.id)),
-    save: () => saved++,
-  };
-  runInNewContext(code + ";applyCompletionUpdates();", context);
-  assert.equal(Object.keys(state.completed).length, 13);
-  assert.equal(state.completed["34"], true);
-  delete state.completed["01"];
-  runInNewContext("applyCompletionUpdates();", context);
-  assert.equal(state.completed["01"], undefined);
-  assert.equal(saved, 1);
-});

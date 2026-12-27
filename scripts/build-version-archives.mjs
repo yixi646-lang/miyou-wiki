@@ -4,7 +4,7 @@ import {gunzipSync} from 'node:zlib';
 import {join,resolve,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {htmlLines,compareVersions,VERSION_SECTIONS} from '../shared/version-archive.mjs';
-import {curateSections,launchSections,outsideArchive} from './version-archive-policy.mjs';
+import {curateSections,excludesBangboo,launchSections,outsideArchive} from './version-archive-policy.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const batch=process.argv[2];
 if(!/^\d{4}-\d{2}-\d{2}-[a-f\d]{8}$/.test(batch??''))throw Error('请指定来源批次，例如 2026-10-04-4603c579');
@@ -23,7 +23,6 @@ const datePattern=/\b(20\d{2})[/-](\d{1,2})[/-](\d{1,2})(?:\s+(\d{1,2}):(\d{2}))
 const dateValue=text=>{const m=String(text??'').match(datePattern);if(m)return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}${m[4]?' '+m[4].padStart(2,'0')+':'+m[5]:''}`;const value=String(text??'').match(/(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d{2}/)?.[0];return value?new Date(value+' UTC').toISOString().slice(0,10):null;};
 const clean=text=>String(text).replace(/^[•●◆◇▶※\s]+/,'').replace(/^\d+[.、](?!\d)\s*/,'').trim();
 const quotes=text=>[...String(text).matchAll(/[「“\[]([^」”\]\n]{1,90})[」”\]]/g)].map(m=>m[1]);
-const excluded=text=>/邦布|Bangboo/i.test(text);
 function classify(text){
  if(/角色|代理人/.test(text)&&/全新|新增|New|Playable/.test(text))return 'characters';
  if(/武器|装备|光锥|音擎|圣遗物|遗器|驱动盘/.test(text))return 'equipment';
@@ -42,7 +41,7 @@ function extractOfficial(html,game){
  const lines=htmlLines(simplify(html)),sections=new Map(),fixes=new Map();
  let key=null,sub='',item=null,mode='meta',requirements=false,suppressed=false,blockedMajor=false,blockedMinor=false;
  const push=(name,extra={})=>{
-  name=clean(name).replace(/^[■▌]/,'').trim();if(!name||excluded(name))return null;
+  name=clean(name).replace(/^[■▌]/,'').trim();if(!name||excludesBangboo(name,game))return null;
   const list=sections.get(key)??[];sections.set(key,list);
   const existing=list.find(i=>i.name===name&&i.group===sub);
   if(existing)return item=existing;
@@ -58,7 +57,7 @@ function extractOfficial(html,game){
   if(major||boundary){blockedMajor=outsideArchive(t,game)||/限时活动|全新活动|版本活动|问题修复|修复内容/.test(t);blockedMinor=false;}
   else if(minor)blockedMinor=outsideArchive(t,game);
   if(blockedMajor||blockedMinor){item=null;requirements=false;continue;}
-  if(excluded(t)){if(key==='events'&&item&&/邦布券/.test(t)){const list=sections.get(key);list.splice(list.indexOf(item),1);item=null;suppressed=true;}continue;}
+  if(excludesBangboo(t,game)){if(key==='events'&&item&&/邦布券/.test(t)){const list=sections.get(key);list.splice(list.indexOf(item),1);item=null;suppressed=true;}continue;}
   if(/^[〓▌【].*(问题修复|修复内容|BUG修复)/i.test(raw)||/^问题修复$/.test(raw)){mode='fixes';key='fixes';sub='其他';item=null;continue;}
   if(/^[〓▌【].*(调整.{0,3}(?:优化|改善)|(?:优化|改善).{0,3}调整)/.test(raw)||/^调整及(?:优化|改善)$/.test(raw)||/^▶.*优化/.test(raw)){mode='systems';key='systems';sub='其他';item=null;continue;}
   if(/^[〓▌【].*(本次更新内容|版本全新内容|更新内容|全新内容)/.test(raw)){mode='content';key='collection';item=null;continue;}
@@ -76,7 +75,7 @@ function extractOfficial(html,game){
   }
   if(mode==='fixes'){
    if(!/修复|修正|解决/.test(t))continue;const record=fixes.get(sub)??{name:sub,issueCount:0,targets:[]};record.issueCount++;
-   for(const q of quotes(t))if(!record.targets.includes(q)&&!excluded(q))record.targets.push(q);fixes.set(sub,record);continue;
+   for(const q of quotes(t))if(!record.targets.includes(q)&&!excludesBangboo(q,game))record.targets.push(q);fixes.set(sub,record);continue;
   }
   // 维护说明以后的调整段：保存对象、动作与明确数值，不复制整段公告。
   if(mode==='systems'){
@@ -148,12 +147,12 @@ const launchNames={
  'Simulated Universe':'模拟宇宙','Forgotten Hall':'忘却之庭','Hollow Zero':'零号空洞','Shiyu Defense':'式舆防卫','Combat Simulation':'实战模拟','Routine Cleanup':'定期清剿','Expert Challenge':'专业挑战室','Notorious Hunt':'恶名狩猎',
  'Spiral Abyss':'深境螺旋','Daily Commissions':'每日委托','Frostbearing Tree':'忍冬之树','Serenitea Pot':'尘歌壶','Stellar Reunion':'星之归还','Subzero Climate':'严寒环境'
 };
-function wikiFacts(text,catalog){
+function wikiFacts(text,catalog,game){
  const sections=new Map();let key=null,active=false,group='';
  const mapped=name=>launchNames[name]??catalog.find(e=>(e.aliases??[]).some(a=>String(a).toLowerCase().replace(/[^a-z\d]/g,'')===name.toLowerCase().replace(/[^a-z\d]/g,'')))?.name??name;
  for(const line of text.split('\n')){
   if(/^==[^=]/.test(line)){active=/Released Content|New Content|New Additions/.test(line);key=null;}
-  if(!active||excluded(line))continue;
+  if(!active||excludesBangboo(line,game))continue;
   if(/^===|^;/.test(line)){
    const heading=line.replace(/^=+|=+$/g,'').replace(/^;/,'').replace(/\[\[([^|\]]+)(?:\|([^\]]+))?\]\]/g,(_,a,b)=>b??a).trim();
    const inferred=classify(heading);if(!/^====/.test(line)||inferred!=='collection')key=inferred;if(/Playable|Characters|Agents/.test(heading))key='characters';if(/Weapons|Light Cones|Artifacts|Relics|Drive Discs|W-Engines/.test(heading))key='equipment';
@@ -162,7 +161,7 @@ function wikiFacts(text,catalog){
   if(!key||!line.startsWith('*'))continue;
   const names=[...line.matchAll(/\[\[([^|\]]+)(?:\|([^\]]+))?\]\]/g)].map(m=>m[2]??m[1]).filter(n=>!/^File:|Category:/.test(n));
   for(const m of line.matchAll(/\{\{Intro\/(?:Agent|Character|W-Engine|Light Cone)\/(?:Full|List)\|([^}|]+)/g))names.push(m[1]);
-  for(const name of names){if(excluded(name))continue;const display=mapped(name);const list=sections.get(key)??[];sections.set(key,list);if(!list.some(i=>i.name===display))list.push({name:display,originalName:display!==name?name:undefined,group,sourceKind:'community',availability:key==='events'?'limited':undefined});}
+  for(const name of names){if(excludesBangboo(name,game))continue;const display=mapped(name);const list=sections.get(key)??[];sections.set(key,list);if(!list.some(i=>i.name===display))list.push({name:display,originalName:display!==name?name:undefined,group,sourceKind:'community',availability:key==='events'?'limited':undefined});}
  }
  return [...sections].map(([key,items])=>({key,label:VERSION_SECTIONS[key],items}));
 }
@@ -175,7 +174,8 @@ function maintenance(lines){
  return {start,timeZone:start?'UTC+8':undefined,estimatedHours:duration?Number(duration[1]):undefined,end:dateValue(endText)};
 }
 const files=await readdir(base);
-await mkdir(out,{recursive:true});
+const replace=process.argv.includes('--replace-same-batch');
+const outputs=[];
 for(const game of ['genshin','starrail','zenless']){
  const catalog=JSON.parse(await readFile(join(root,'data/catalog',game+'.json'),'utf8')).entries;
  const official=(await readJSON(game+'-official.json.gz')).archives.map(r=>({...r,snapshot:game+'-official.json.gz'}));
@@ -224,9 +224,21 @@ for(const game of ['genshin','starrail','zenless']){
  }
  versions.sort((a,b)=>compareVersions(b.version,a.version));
  const data={schemaVersion:1,game,updatedAt:new Date().toISOString(),sourceFetchedAt:manifest.fetchedAt,sourceBatch:batch,scope:'档案用于快速了解主要剧情、地图、常驻玩法及重要系统变化；保留具体规则、开放条件与明确数值。新增角色、装备与套装仅关联已收录图鉴，卡池沿用实际记录。版本固定补偿、限时活动、问题修复及指定周期挑战不收录；完整公告保存在来源快照。',versions};
- const path=resolve(out,game+'.json');
- // 首次创建保护已有手动维护的档案，后续更新另选新文件供合并。
- if(process.argv.includes('--replace-same-batch')){const old=JSON.parse(await readFile(path,'utf8'));if(old.sourceBatch!==batch)throw Error('不能覆盖其他批次的已维护档案');await writeFile(path,JSON.stringify(data,null,2)+'\n');}
- else await writeFile(path,JSON.stringify(data,null,2)+'\n',{flag:'wx'});
+ outputs.push({path:resolve(out,game+'.json'),data});
+}
+// 三款游戏全部通过覆盖检查后再写入，旧快照缺少的版本须另行合并。
+if(replace){
+ const missing=[];
+ for(const {path,data} of outputs){
+  const old=JSON.parse(await readFile(path,'utf8'));
+  if(old.sourceBatch!==batch)throw Error(`${data.game} 不能覆盖其他批次的已维护档案`);
+  const generated=new Set(data.versions.map(v=>v.version));
+  for(const {version} of old.versions)if(!generated.has(version))missing.push(`${data.game} ${version}`);
+ }
+ if(missing.length)throw Error(`候选档案缺少已收录版本：${missing.join('、')}。请用 --output 输出到新目录后核对合并。`);
+}else await mkdir(out,{recursive:true});
+for(const {path,data} of outputs){
+ await writeFile(path,JSON.stringify(data,null,2)+'\n',{flag:replace?'w':'wx'});
+ const {game,versions}=data;
  console.log(JSON.stringify({game,versions:versions.length,official:versions.filter(v=>v.coverage.startsWith('official')).length,sections:versions.reduce((n,v)=>n+v.sections.length,0),items:versions.reduce((n,v)=>n+v.sections.reduce((k,s)=>k+s.items.length,0),0),gaps:versions.filter(v=>v.gaps.length).map(v=>({version:v.version,gaps:v.gaps}))}));
 }

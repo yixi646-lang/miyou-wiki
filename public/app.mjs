@@ -1,3 +1,5 @@
+import { detailHeader } from "./detail-header.mjs";
+import { mountEffects } from "./effect-browser.mjs";
 import { mountMechanisms, disposeMechanisms } from "./mechanisms.mjs";
 import { installUIControls } from "./ui-controls.mjs";
 import { revealSearchTarget } from "./search-target.mjs";
@@ -24,6 +26,7 @@ import { SEARCH_TYPES, SEARCH_SORTS } from "/shared/unified-search.mjs";
 import {
   mountVersionArchives,
   mountVersionSources,
+  entryChanges, changeHistoryHTML,
   loadVersionArchive,
   versionCardHTML,
 } from "./version-archives.mjs";
@@ -583,6 +586,7 @@ function updateChrome() {
       ? entries.find((e) => e.id === state.entryId)?.game
       : null;
   const game = detailGame ?? state.game;
+  document.documentElement.dataset.game = game;
   document.querySelectorAll(".game-switch button").forEach((b) => {
     b.classList.toggle("active", b.dataset.game === game);
     b.setAttribute("aria-pressed", String(b.dataset.game === game));
@@ -604,7 +608,7 @@ function updateChrome() {
     (game === "genshin"
       ? `<a class="nav ${state.screen === "assessment" ? "active" : ""}" href="/?game=genshin&screen=assessment" title="养成与评估">${icon("chart")}<span class="nav-text">养成与评估</span></a>`
       : "") +
-    `<a class="nav ${state.screen === "mechanisms" ? "active" : ""}" href="/?game=${game}&screen=mechanisms" title="机制与术语">${icon("book")}<span class="nav-text">机制与术语</span></a>`;
+    `<a class="nav ${state.screen === "mechanisms" ? "active" : ""}" href="/?game=${game}&screen=mechanisms" title="技能效果反查">${icon("book")}<span class="nav-text">技能效果反查</span></a>`;
   $("#key-dates-nav").href = `/?game=${game}&screen=key-dates`;
   $("#key-dates-nav").classList.toggle("active", state.screen === "key-dates");
   $("#favorites-nav").href = `/?game=${game}&screen=favorites&category=all`;
@@ -754,16 +758,16 @@ function travelerHTML(entry) {
       )
       .join(
         "",
-      )}</div><p class="traveler-note">当前查看${variant.element}元素。七种元素共用角色等级与突破，技能与命之座分别介绍。</p>`,
+      )}</div>`,
   );
 }
 const entryHref = (entry) =>
   `/?game=${entry.game}&entry=${encodeURIComponent(entry.id)}`;
 
-function artworkHTML(entry) {
-  const figure = artworkFigure(entry, escape);
+function artworkHTML(entry, variants) {
+  const figure = artworkFigure(entry, escape, variants);
   return figure
-    ? `<div id="artwork" class="detail-artwork">${figure}<a class="detail-artwork-link" href="/?game=${entry.game}&screen=artwork">角色立绘展示 ↗</a></div>`
+    ? `<div id="artwork" class="detail-artwork">${figure}</div>`
     : "";
 }
 
@@ -829,7 +833,7 @@ function facetsHTML() {
             "",
           )}<button class="chip chip-reset" data-action="reset-filters">清空筛选</button></div>`
       : ""
-  }<div class="filter-hint">同一条件可多选，不同条件同时生效。</div></div>`;
+  }</div>`;
 }
 function renderList() {
   content
@@ -878,6 +882,13 @@ function renderList() {
   const featured = entries.find(
     (e) => e.id === state.featured && e.game === state.game,
   );
+  const latestVersion = entries.filter(e=>e.game===state.game&&e.releaseVersion)
+    .reduce((v,e)=>e.releaseVersion.localeCompare(v,'en',{numeric:true})>0?e.releaseVersion:v,'');
+  const versionCard = item=>{
+    const changeLabel=item.releaseVersion===latestVersion?'新增':
+      entryChanges(item).some(c=>c.version===latestVersion)?'调整':'';
+    return card(changeLabel?{...item,changeLabel}:item);
+  };
   const bannerLayout = groupedBanners ? bannerHistoryLayout(result) : null;
   const automatic = true,
     base = groupedBanners
@@ -902,8 +913,8 @@ function renderList() {
   ${facetsHTML()}
   <div class="result-meta"><span>共 <b>${result.length.toLocaleString("zh-CN")}</b> ${groupedBanners ? "个卡池 · " + displayItems.length + " 组安排" : "个条目"}${state.search ? " · " + escape(state.search) : ""}</span><div class="sort-controls"><label for="columns">每行</label><select id="columns" class="sort-select" aria-label="${groupedBanners ? "每行安排组数" : "每行条目数"}" ${automatic ? `data-layout-key="${layoutKey}"` : ""}>${automatic ? columnOptions(setting, groupedBanners ? 2 : 6) : [1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}" ${n === columns ? "selected" : ""}>${n} 个</option>`).join("")}</select><label for="page-size">每页</label><select id="page-size" class="sort-select" aria-label="${groupedBanners ? "每页安排组数" : "每页条目数"}">${PAGE_SIZES.map((size) => `<option value="${size}" ${size === state.pageSize ? "selected" : ""}>${size === "all" ? "所有" : size + (groupedBanners ? " 组" : " 个")}</option>`).join("")}</select><label for="sort">排序</label><select id="sort" class="sort-select" aria-label="排序依据">${sorts.map((key) => `<option value="${key}" ${state.sort === key ? "selected" : ""}>${SORTS[key]}${["attack", "hp", "defense", "speed"].includes(key) ? "（最高等级）" : ""}</option>`).join("")}</select><button class="direction-button" data-action="direction" aria-label="切换排序方向">${state.direction === "desc" ? (state.sort === "release" ? "最新在前 ↓" : "降序 ↓") : state.sort === "release" ? "最早在前 ↑" : "升序 ↑"}</button></div></div>
   ${featured ? `<div class="active-filters banner-featured-filter">包含：${escape(featured.name)} ${button("clear-featured", "取消限定")}</div>` : ""}
-  ${["attack", "hp", "defense", "speed"].includes(state.sort) ? '<div class="date-note">按各条目最高等级的基础数值比较，详情页可查看等级与计算口径。</div>' : ""}
-  <div class="${groupedBanners ? "banner-history-grid" : "characters"} configurable-grid" style="--columns:${columns}" data-columns="${columns}" ${automatic ? gridLayout(layoutKey, base, { max: groupedBanners ? 2 : 6, minCell: groupedBanners ? 600 : ["weapons", "sets"].includes(state.category) ? 260 : 190 }) : ""}>${items.length ? items.map((item) => (groupedBanners ? bannerPeriodHTML(item, { entries: bannerUnits, escape, href: entryHref, asOf: bannerAsOf }) : card(item))).join("") : `<div class="empty"><strong>${state.screen === "favorites" && !favorites.size ? "还没有收藏" : "没有匹配的条目"}</strong><p>${state.screen === "favorites" && !favorites.size ? "进入详情页，点击“收藏条目”。" : "试试调整筛选条件或搜索词。"}</p>${button("reset-search", "清空搜索与筛选")}</div>`}</div>
+
+  <div class="${groupedBanners ? "banner-history-grid" : "characters"} configurable-grid" style="--columns:${columns}" data-columns="${columns}" ${automatic ? gridLayout(layoutKey, base, { max: groupedBanners ? 2 : 6, minCell: groupedBanners ? 600 : ["weapons", "sets"].includes(state.category) ? 260 : 190 }) : ""}>${items.length ? items.map((item) => (groupedBanners ? bannerPeriodHTML(item, { entries: bannerUnits, escape, href: entryHref, asOf: bannerAsOf }) : versionCard(item))).join("") : `<div class="empty"><strong>${state.screen === "favorites" && !favorites.size ? "还没有收藏" : "没有匹配的条目"}</strong>${button("reset-search", "清空搜索与筛选")}</div>`}</div>
   <div class="pagination"><span>${displayItems.length ? (state.page - 1) * pageSize + 1 + "–" + Math.min(state.page * pageSize, displayItems.length) : "0"} / ${displayItems.length}${groupedBanners ? " 组安排" : ""}</span><div class="pagination-buttons"><button class="page-button" data-action="page" data-page="${state.page - 1}" ${state.page <= 1 ? "disabled" : ""}>上一页</button><span>第 ${state.page} / ${pages} 页</span><button class="page-button" data-action="page" data-page="${state.page + 1}" ${state.page >= pages ? "disabled" : ""}>下一页</button></div></div></div></section>
   </div>`;
 }
@@ -911,6 +922,7 @@ const {
   section,
   skillTable,
   statsHTML,
+  skillTextHTML,
   skillValues,
   coreStatsHTML,
   detailLayoutControl,
@@ -947,6 +959,9 @@ const {
   },
   get detailLayoutKey() {
     return detailLayoutKey;
+  },
+  get effectBody() {
+    return effectBody;
   },
   get entries() {
     return entries;
@@ -1038,7 +1053,7 @@ function renderSourceResults(term = "") {
     sourceEntriesHTML(matches.slice(0, 12)) ||
     '<p class="source-results-note">没有匹配的条目来源。</p>';
   $("#entry-source-count").textContent =
-    `共 ${matches.length} 个条目，最多显示12个；输入名称缩小范围。`;
+    `共 ${matches.length} 个条目${matches.length>12?"，显示前 12 个":""}`;
 }
 
 async function renderDetail() {
@@ -1068,7 +1083,10 @@ async function renderDetail() {
             (error) => ({ error: error.message }),
           )
         : null;
-    const hasCalculator = entry.category === "characters";
+    const isCharacter = entry.category === "characters";
+    const artworkVariants = entry.id === "zenless-characters-1601"
+      ? (await loadArtworkIndex().catch(() => null))?.variants?.[entry.id]
+      : undefined;
     if (generation !== detailGeneration || state.screen !== "detail") return;
     const details = entry.details ?? {},
       isBanner = entry.category === "banners";
@@ -1089,7 +1107,7 @@ async function renderDetail() {
       ),
     ];
     const context = [...(details.skills ?? []), ...(details.upgrades ?? [])];
-    const artwork = artworkHTML(entry);
+    const artwork = artworkHTML(entry, artworkVariants);
     const acquisition =
       entry.category === "materials"
         ? section(
@@ -1116,6 +1134,7 @@ async function renderDetail() {
       bannerHTML(entry) +
       statsHTML(entry) +
       coreStatsHTML(entry) +
+      (entryChanges(entry).length ? section("changes", "强化与调整记录", changeHistoryHTML(entry)) : "") +
       skillsHTML(details.skills, "skills", "技能资料", context) +
       skillsHTML(
         details.upgrades,
@@ -1139,7 +1158,7 @@ async function renderDetail() {
       (details.parts?.length
         ? section("parts", "套装部件", setPartsHTML(details.parts, escape))
         : "") +
-      (hasCalculator
+      (isCharacter
         ? section("materials", "养成计算", characterCalculatorHTML())
         : "") +
       acquisition +
@@ -1150,14 +1169,11 @@ async function renderDetail() {
       historyHTML(entry);
     const saveLabel = () =>
       icon("pin") + (favorites.has(entry.id) ? "已收藏" : "收藏条目");
-    content.innerHTML = `<div class="page-toolbar"><button class="detail-back" data-action="back">${icon("back")}返回资料列表</button></div><div class="detail-layout"><article class="panel article"><div class="article-head ${artwork ? "article-head-with-artwork" : ""}">${isBanner ? "" : `<div class="detail-visual ${rarityClass(entry)}" style="${tile(entry.game)}">${entryImage(entry, true)}</div>`}<div class="article-title"><h1>${escape(entry.name)}</h1>${details.title ? `<div class="detail-subtitle">${escape(details.title)}</div>` : ""}${isBanner ? "" : `<div class="meta"><span>${escape(categoryLabel(entry.game, entry.category))}</span><span>${escape(rarityLabel(entry))}</span>${entry.element ? `<span class="element-meta">${elementBadge(entry)}${escape(entry.element)}</span>` : ""}</div>`}</div>${artwork}</div>${entry.category === "materials" ? (entry.releaseVersion || entry.releaseDate ? `<div class="release-strip">${entry.releaseVersion ? `<span><b>实装版本</b> ${escape(entry.releaseVersion)}</span>` : ""}${entry.releaseDate ? `<span><b>实装日期</b> ${escape(entry.releaseDate)}</span>` : ""}</div>` : "") : `<div class="release-strip"><span><b>实装版本</b> ${escape(entry.releaseVersion ?? "待确认")}</span><span><b>实装日期</b> ${escape(entry.releaseDate ?? "待确认")}</span></div>`}${details.summary ? `<p class="detail-summary">${escape(details.summary)}</p>` : ""}${body}</article><aside class="detail-aside"><div class="panel aside-panel toc"><h3>页面目录</h3>${[...body.matchAll(/<section id="([^"]+)"><h2>([^<]+)<\/h2>/g)].map(([, id, title]) => `<a href="#${id}">${title}</a>`).join("")}<hr class="aside-divider">${button("favorite", saveLabel(), `data-id="${entry.id}" aria-pressed="${favorites.has(entry.id)}"`)}${button("edit", "编辑条目", `data-id="${entry.id}"`)}</div></aside></div>`;
-    if (entry.releaseDateBasis) {
-      const note = document.createElement("div");
-      note.className = "date-basis";
-      note.textContent = entry.releaseDateBasis;
-      content.querySelector(".release-strip").after(note);
-    }
-    if (hasCalculator)
+    const {header,release,intro} = detailHeader(entry, entries, artwork, {
+      escape, categoryLabel, rarityLabel, rarityClass, tile, entryImage, elementBadge
+    });
+    content.innerHTML = `<div class="page-toolbar"><button class="detail-back" data-action="back">${icon("back")}返回资料列表</button></div><div class="detail-layout"><article class="panel article"><div class="article-head${artwork ? " article-head-with-artwork" : ""}">${header}</div>${isCharacter ? "" : release + intro}${body}</article><aside class="detail-aside"><div class="panel aside-panel toc"><h3>页面目录</h3>${[...body.matchAll(/<section id="([^"]+)"><h2>([^<]+)<\/h2>/g)].map(([, id, title]) => `<a href="#${id}">${title}</a>`).join("")}<hr class="aside-divider">${button("favorite", saveLabel(), `data-id="${entry.id}" aria-pressed="${favorites.has(entry.id)}"`)}${button("edit", "编辑条目", `data-id="${entry.id}"`)}</div></aside></div>`;
+    if (isCharacter)
       bindCharacterCalculator(content.querySelector("[data-character-calculator]"), {
         entry, element: state.travelerElement, api, escape,
         weaponEntries: entries.filter((item) => item.game === entry.game && item.category === "weapons"),
@@ -1278,15 +1294,18 @@ async function render({ position } = {}) {
         artworkId: new URLSearchParams(location.search).get("artwork"),
         variantKey: new URLSearchParams(location.search).get("variant"),
       });
-    else if (state.screen === "mechanisms")
-      await mountMechanisms({
+    else if (state.screen === "mechanisms") {
+      const mechanismId = new URLSearchParams(location.search).get("mechanism");
+      const mount = mechanismId ? mountMechanisms : mountEffects;
+      await mount({
         host: content,
         game: state.game,
         entries,
         api,
         query: state.search,
-        mechanismId: new URLSearchParams(location.search).get("mechanism"),
+        mechanismId,
       });
+    }
     else if (state.screen === "manage") renderManage();
     else if (state.screen === "banner-stats")
       await mountBannerStats({
@@ -1489,12 +1508,11 @@ document.addEventListener("change", (event) => {
   }
   if (event.target.matches(".list-effect-rank")) {
     const entry = entries.find((e) => e.id === event.target.dataset.id);
-    const effect = entry?.listEffects?.filter((e) => e.rank)[
-      Number(event.target.value)
-    ];
+    const ranks = entry?.listEffects?.filter((e) => e.rank) ?? [];
+    const effect = ranks[Number(event.target.value)];
     event.target
       .closest(".passive-body")
-      .querySelector(".list-selected-effect").innerHTML = effectBody(effect);
+      .querySelector(".list-selected-effect").innerHTML = effectBody(effect, ranks);
   }
   if (event.target.id === "sort")
     navigate(
@@ -1506,11 +1524,12 @@ document.addEventListener("change", (event) => {
       { scroll: false },
     );
   if (event.target.id === "effect-rank" && currentEntry) {
-    const effect = currentEntry.details.effects.filter((e) => e.rank)[
-      Number(event.target.value)
-    ];
-    $("#selected-effect").innerHTML =
-      `<h3>${escape(effect.name)}</h3><p>${escape(effect.description)}</p>`;
+    const ranks = currentEntry.details.effects.filter((e) => e.rank);
+    $("#selected-effect").innerHTML = effectBody(
+      ranks[Number(event.target.value)],
+      ranks,
+      "h3",
+    );
   }
   if (event.target.matches(".skill-level-select") && currentEntry) {
     const group =
@@ -1518,21 +1537,17 @@ document.addEventListener("change", (event) => {
       details = detailEntry(currentEntry, state.travelerElement).details,
       context = [...(details.skills ?? []), ...(details.upgrades ?? [])];
     const skill = details[group][Number(event.target.dataset.skill)],
-      level = skill.levels[Number(event.target.value)],
+      selected = Number(event.target.value),
       body = event.target.closest(".skill-body");
-    body.querySelector(".description-text").innerHTML = skillDescriptionHTML(
-      level.description,
-      skillExplanations(context, skill, level.level),
-      escape,
-    );
+    body.querySelector(".description-text").innerHTML = skillTextHTML(context, skill, selected);
     body.querySelector(".skill-explanations").innerHTML = skillTermsHTML(
       context,
       skill,
-      Number(event.target.value),
+      selected,
     );
     body.querySelector(".skill-value-output").innerHTML = skillValues(
       skill,
-      Number(event.target.value),
+      selected,
     );
   }
 });

@@ -1,11 +1,192 @@
 {
   "schemaVersion": 1,
   "game": "zenless",
-  "updatedAt": "2026-10-22T12:54:54.289Z",
-  "sourceFetchedAt": "2026-10-22T12:54:54.289Z",
+  "updatedAt": "2026-12-02T15:44:30.491Z",
+  "sourceFetchedAt": "2026-12-02T15:44:30.491Z",
   "sourceBatch": "2026-10-04-4603c579",
   "scope": "档案用于快速了解主要剧情、地图、常驻玩法及重要系统变化；保留具体规则、开放条件与明确数值。新增角色、装备与套装仅关联已收录图鉴，卡池沿用实际记录。版本固定补偿、限时活动、问题修复及指定周期挑战不收录；完整公告保存在来源快照。",
   "versions": [
+    {
+      "version": "3.4",
+      "alias": null,
+      "title": "长日终尽",
+      "titleOriginal": null,
+      "releaseDate": "2026-12-02",
+      "dateBasis": "官方维护开始时间",
+      "maintenance": {
+        "start": "2026-12-02 06:00",
+        "timeZone": "UTC+8",
+        "estimatedHours": 5,
+        "end": "2027-01-13 06:00"
+      },
+      "coverage": "official-notes",
+      "gaps": [],
+      "sections": [
+        {
+          "key": "story",
+          "label": "剧情与任务",
+          "items": [
+            {
+              "name": "主线第三季第五章「长日终尽」",
+              "availability": "permanent",
+              "requirements": [
+                "完成第三季第四章「重返天空的旅程」。"
+              ],
+              "facts": [
+                "第一季第一章·幕间完成晋升后，可使用超前点映提前体验。"
+              ]
+            },
+            {
+              "name": "挽昼的信赖事件与密友同行",
+              "availability": "permanent",
+              "explanation": "包括艾尔妲、林德薇恩和德蕾琪娜各自的事件。",
+              "requirements": [
+                "获取挽昼并完成「合作者档案」列出的前置剧情。"
+              ]
+            },
+            {
+              "name": "挽昼支线委托",
+              "availability": "permanent",
+              "requirements": [
+                "获取挽昼，且三位挽昼的信赖等阶均达「信赖」。"
+              ]
+            },
+            {
+              "name": "隐藏空间探索委托",
+              "availability": "permanent",
+              "explanation": "「拟境寻宝大冒险」在完成「在黎明之前」后开放。「致灯塔」需要完成其余隐藏空间委托。进度可在「像素童话」查看。"
+            }
+          ]
+        },
+        {
+          "key": "map",
+          "label": "地图与探索",
+          "items": [
+            {
+              "name": "罗斯凯利法 · 塔顶密室",
+              "availability": "permanent",
+              "requirements": [
+                "完成主线第三季第五章「长日终尽」。"
+              ]
+            },
+            {
+              "name": "迷宫诡域 · 黑水基地",
+              "explanation": "可启动电力机关打开区域通路，警戒等级上升后面临更强威胁。"
+            }
+          ]
+        },
+        {
+          "key": "outfits",
+          "label": "时装与外观",
+          "items": [
+            {
+              "name": "挽昼 · 晴夜闲游",
+              "explanation": "多形象时装，3.4版本更新后在商城上架。"
+            },
+            {
+              "name": "知更鸟 · 银河律动",
+              "explanation": "3.4版本更新后在商城上架。"
+            }
+          ]
+        },
+        {
+          "key": "gameplay",
+          "label": "玩法与挑战",
+          "items": [
+            {
+              "name": "巢主空洞 · 邦邦加农",
+              "availability": "permanent",
+              "explanation": "与装置交互可选择目标地点并快速前往。"
+            }
+          ]
+        },
+        {
+          "key": "systems",
+          "label": "系统与体验优化",
+          "items": [
+            {
+              "name": "燎源属性与锋御特性",
+              "explanation": "燎源按火属性结算。其特殊灼烧一次性结算火伤，并可积累残痕，同一目标每20秒最多触发一次残痕积累。锋御角色以防御力结算锐化伤害，暴击按锐暴伤害加成结算。"
+            },
+            {
+              "name": "薇薇安、橘福福 · 潜能影像",
+              "explanation": "薇薇安激发潜能后可储存溢出飞羽。橘福福在虎啸期间可提高目标的失衡易伤倍率20%。两人的潜能觉醒均有分阶段数值。"
+            },
+            {
+              "name": "恶名狩猎与专业挑战室新增材料",
+              "explanation": "「新生之结」产出劫日凶刃。「复写体·特里薇亚」产出高维数据：劣梦残纱。"
+            },
+            {
+              "name": "协会物资 · 储值电卡",
+              "explanation": "新增储值电卡兑换，每月最多兑换10次。"
+            },
+            {
+              "name": "快捷手册自动战斗与以太电池",
+              "explanation": "特训目标可消耗以太电池直接完成对应关卡。当前电量不足且储蓄电量充足时，可在合成界面转换电量并直接合成以太电池。"
+            },
+            {
+              "name": "移动端切换上一位代理人",
+              "explanation": "输入设置新增切换上一位代理人的开关，可在战斗自定义按键内调整位置与大小。"
+            },
+            {
+              "name": "不同玩法的手柄独立键位",
+              "explanation": "支持给不同玩法保存独立键位，例如迷宫诡域的拾取与异体刃按键。"
+            },
+            {
+              "name": "迷宫诡域 · 解算拓金",
+              "explanation": "调查获得的迷宫存盘可在解算中心产出数据金。升级解算中心可提高生产与储存容量，存盘耐久耗尽或储存达到上限时停止产出。"
+            },
+            {
+              "name": "迷宫诡域 · 拉力调查与整备",
+              "explanation": "可利用跨区裂隙在多个区域间转移物资。出发前可提前装备助战物资，并可开启撤离时自动出售破损装备与道具。"
+            },
+            {
+              "name": "迷宫诡域 · 佩洛伊斯与日冕遗蜕",
+              "explanation": "大富豪商店新增佩洛伊斯的影画材料和日冕遗蜕的进阶素材兑换。"
+            },
+            {
+              "name": "零号空洞 · 战术棱镜",
+              "explanation": "新增挽昼、知更鸟、卡芙卡的战术棱镜方案及对应探索任务。"
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "name": "绝区零官网 · 3.4版本更新公告",
+          "url": "https://zenless.hoyoverse.com/zh-cn/news/167559",
+          "kind": "official",
+          "language": "zh-cn",
+          "snapshot": "data/sources/zenless/update-3.4-2026-12-02/official-167559.json.gz"
+        },
+        {
+          "name": "绝区零官网 · 3.4版本限时频段",
+          "url": "https://zenless.hoyoverse.com/zh-cn/news/167503",
+          "kind": "official",
+          "language": "zh-cn",
+          "snapshot": "data/sources/zenless/update-3.4-2026-12-02/official-167503.json.gz"
+        },
+        {
+          "name": "绝区零官网 · 3.4前瞻情报总览",
+          "url": "https://zenless.hoyoverse.com/zh-cn/news/167399",
+          "kind": "official",
+          "language": "zh-cn",
+          "snapshot": "data/sources/zenless/update-3.4-2026-12-02/official-167399.json.gz"
+        },
+        {
+          "name": "绝区零官方 · 3.4潜能激发机制",
+          "url": "https://www.miyoushe.com/dby/article/79888528",
+          "kind": "official",
+          "language": "zh-cn"
+        },
+        {
+          "name": "Nanoka · 3.4正式版代理人",
+          "url": "https://static.nanoka.cc/zzz/3.4/zh/character/1601.json",
+          "kind": "community",
+          "snapshot": "data/sources/zenless/update-3.4-2026-12-02/zh-character-1601.json.gz"
+        }
+      ]
+    },
     {
       "version": "3.3",
       "alias": null,

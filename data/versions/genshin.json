@@ -1,11 +1,147 @@
 {
   "schemaVersion": 1,
   "game": "genshin",
-  "updatedAt": "2026-11-05T10:02:41.382Z",
-  "sourceFetchedAt": "2026-11-05T10:02:41.382Z",
+  "updatedAt": "2026-12-17T03:54:05.663Z",
+  "sourceFetchedAt": "2026-12-17T03:54:05.663Z",
   "sourceBatch": "2026-10-04-4603c579",
   "scope": "档案用于快速了解主要剧情、地图、常驻玩法及重要系统变化；保留具体规则、开放条件与明确数值。新增角色、装备与套装仅关联已收录图鉴，卡池沿用实际记录。版本固定补偿、限时活动、问题修复及指定周期挑战不收录；完整公告保存在来源快照。",
   "versions": [
+    {
+      "version": "7.3",
+      "title": "她所眷爱的世界",
+      "alias": null,
+      "titleOriginal": null,
+      "releaseDate": "2026-12-16",
+      "dateBasis": "官方更新说明所列维护日期",
+      "maintenance": {
+        "start": "2026-12-16 06:00",
+        "timeZone": "UTC+8",
+        "estimatedHours": 5,
+        "end": null
+      },
+      "sections": [
+        {
+          "key": "story",
+          "label": "剧情与任务",
+          "items": [
+            {
+              "name": "第七章·第七幕「致无垢的黎明」",
+              "group": "魔神任务",
+              "availability": "permanent",
+              "explanation": "支持任务专注模式。",
+              "requirements": [
+                "冒险等阶 ≥18",
+                "完成第七章·第六幕「寄自彼岸的昨日」"
+              ]
+            },
+            {
+              "name": "第七章·第八幕「她所眷爱的世界」",
+              "group": "魔神任务",
+              "availability": "permanent",
+              "explanation": "支持任务专注模式。",
+              "requirements": [
+                "冒险等阶 ≥18",
+                "完成第七章·第七幕「致无垢的黎明」"
+              ]
+            },
+            {
+              "name": "宫廷女仆的自我修养",
+              "group": "世界任务",
+              "availability": "permanent",
+              "explanation": "支持任务专注模式。",
+              "requirements": [
+                "冒险等阶 ≥18",
+                "完成第七章·第八幕「她所眷爱的世界」",
+                "聚所「皇家轨道运输局」达到2级"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "gameplay",
+          "label": "玩法与挑战",
+          "items": [
+            {
+              "name": "影蚀的遗伤",
+              "group": "祝圣秘境",
+              "availability": "permanent",
+              "explanation": "位于至冬新基捷城，可获取「肇史之遗」和「遥天奉翠华引」。冒险等阶达到10级或完成序章第一幕中的「西风骑士团」即可解锁。"
+            },
+            {
+              "name": "冰宫密令·其三",
+              "group": "冰宫密令",
+              "availability": "permanent",
+              "explanation": "完成本章全部任务可领取武器外观和名片等奖励。"
+            }
+          ]
+        },
+        {
+          "key": "systems",
+          "label": "系统与体验优化",
+          "items": [
+            {
+              "name": "臻冰造物权限",
+              "group": "地图",
+              "availability": "permanent",
+              "explanation": "可从地图的「臻冰造物管理」进入权限设置。"
+            },
+            {
+              "name": "半透明锐化",
+              "group": "移动端图像设置",
+              "availability": "permanent",
+              "explanation": "开启后可提升部分特效的清晰度，图像质量为高及以上时默认开启。"
+            }
+          ]
+        },
+        {
+          "key": "enemies",
+          "label": "敌人与挑战对象",
+          "items": [
+            {
+              "name": "永恒超验统辖矩阵",
+              "group": "永凝冻土",
+              "availability": "permanent",
+              "explanation": "通过生、死、时、空四种权能展开试炼领域，需要逐一破解试炼。"
+            },
+            {
+              "name": "嵌合海盘兽",
+              "group": "新基捷城",
+              "availability": "permanent",
+              "explanation": "受到攻击并两次蓄满怒意后翻身，露出腹足。可在翻身前用星烁反应打断回旋，使其短暂停止行动。"
+            }
+          ]
+        },
+        {
+          "key": "collection",
+          "label": "收集与其他新增",
+          "items": [
+            {
+              "name": "新增食谱与特色料理",
+              "group": "烹饪",
+              "availability": "permanent",
+              "explanation": "任务可获得「浆果酥酥卷」食谱。安娜丝塔夏的特色料理为「永冬的恩典」，达妮卡的为「晨间的秩序」。"
+            },
+            {
+              "name": "新增名片",
+              "group": "名片",
+              "availability": "permanent",
+              "explanation": "安娜丝塔夏、达妮卡好感等级达到10级分别解锁「安娜丝塔夏·奇迹」「达妮卡·栖泊」。"
+            }
+          ]
+        }
+      ],
+      "coverage": "official-notes",
+      "gaps": [],
+      "sourceRefs": [
+        {
+          "name": "原神官网 · 7.3 版本更新说明",
+          "url": "https://ys.mihoyo.com/main/news/detail/168367",
+          "kind": "official",
+          "snapshot": "data/sources/genshin/genshin-7.3-2026-12-17.json.gz",
+          "language": "zh-cn"
+        }
+      ]
+    },
     {
       "version": "7.2",
       "alias": null,
@@ -211,9 +347,7 @@
         }
       ],
       "coverage": "official-notes",
-      "gaps": [
-        "下半已公布兹白、莉奈娅复刻及纳塔集录祈愿，待正式公告确认祈愿时段和完整名单。"
-      ],
+      "gaps": [],
       "sourceRefs": [
         {
           "name": "官方更新说明",
@@ -227,6 +361,13 @@
           "kind": "official",
           "url": "https://www.gamespress.com/uk-UA/Genshin-Impact-Version-72-Arrives-on-November-4-as-Teyvats-Seven-Natio",
           "language": "en"
+        },
+        {
+          "name": "原神官网 · 7.2版本活动祈愿公告第二期",
+          "url": "https://genshin.hoyoverse.com/zh-tw/news/detail/167370",
+          "kind": "official",
+          "language": "zh-tw",
+          "snapshot": "data/sources/banner-updates-2026-11-21.json.gz"
         }
       ]
     },

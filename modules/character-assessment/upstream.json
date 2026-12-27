@@ -1,13 +1,13 @@
 {
   "name": "Genshin Optimizer",
-  "version": "7.1 开发版（PR #3316）",
-  "baseRelease": "10.38.1",
-  "sourceCommit": "0932414ffcd0232e6784ce1c51524360c9313299",
-  "sourceBranch": "van/go/7.1",
-  "pullRequest": "https://github.com/frzyc/genshin-optimizer/pull/3316",
-  "releaseStatus": "development",
-  "deployedAt": "2026-10-02T22:49:10Z",
-  "adaptedAt": "2026-10-05",
+  "version": "10.41.0（原神 7.3）",
+  "baseRelease": "10.41.0",
+  "sourceCommit": "07f25c1f180a9ee9abcb307bcaca3bae25ae82f0",
+  "sourceBranch": "refs/tags/10.41.0",
+  "pullRequest": "https://github.com/frzyc/genshin-optimizer/pull/3367",
+  "releaseStatus": "stable",
+  "deployedAt": "2026-12-24T22:17:10Z",
+  "adaptedAt": "2026-12-26",
   "source": "https://github.com/frzyc/genshin-optimizer",
   "license": "MIT",
   "localChanges": [
@@ -15,22 +15,34 @@
     "Wiki 原生角色、队伍与伤害、圣遗物及武器界面",
     "复用 Wiki 本地素材与简体中文，字段描述保留为纯数据",
     "配装、条件、目标和 GOOD 导入共用独立工作区",
-    "整肃仅强化灵剑，二命强化须解锁一破天赋",
+    "薇斯纳二命强化须解锁一破天赋",
     "领唱与重唱区分普通水冰伤害和流荡风旋下的星扩散伤害",
     "搜索器使用同一固定提交的 GO solver，Wiki 适配全队协调、借用、主词条、套装与双面板限制",
     "接入同提交的 solver-tc 与 upopt，生成结果通过五件次数和档位合法性校验",
     "GO 公式预计算改为指令解释执行，保留 Wiki 的 CSP 与原生界面"
   ],
   "coverage": {
-    "characters": 134,
-    "weapons": 253,
-    "sets": 63
+    "characters": 138,
+    "weapons": 257,
+    "sets": 65
   },
   "integration": "source-native",
   "searchIntegration": {
     "engine": "GO native solver",
-    "sourceCommit": "0932414ffcd0232e6784ce1c51524360c9313299",
+    "sourceCommit": "07f25c1f180a9ee9abcb307bcaca3bae25ae82f0",
     "teamMode": "Wiki finite team coordination",
     "runtime": "CSP-compatible precompiled instruction interpreter"
-  }
+  },
+  "backports": [
+    {
+      "pullRequest": "https://github.com/frzyc/genshin-optimizer/pull/3384",
+      "commit": "25933e335e0cd21c875e17fece9f1218d802814d",
+      "statusAtAdoption": "open"
+    },
+    {
+      "pullRequest": "https://github.com/frzyc/genshin-optimizer/pull/3387",
+      "commit": "ed6988db7a1f3eac479f8a92236339e71c01c7c8",
+      "statusAtAdoption": "open"
+    }
+  ]
 }

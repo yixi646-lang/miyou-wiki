@@ -1,3 +1,128 @@
+/* 图鉴列表、卡片及筛选 */
+.catalog-bar { display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:15px; }
+.catalog-bar>strong { font-size:19px; }
+.catalog-actions { display:flex;gap:16px;align-items:center; }
+.catalog-actions .subtle-action { font-size:12px;padding:7px 12px; }
+.configurable-grid>.entry-card { grid-column:auto;min-width:0; }
+.compact .configurable-grid>.entry-card { min-width:0; }
+.configurable-grid .equipment-card,.configurable-grid .banner-card { padding:16px; }
+.configurable-grid .equipment-head { gap:12px; }
+.configurable-grid .equipment-title strong { font-size:15px;overflow-wrap:anywhere; }
+.configurable-grid .equipment-title .entry-tags { font-size:11px;gap:6px; }
+.configurable-grid .equipment-image { width:60px;height:60px; }
+.configurable-grid .equipment-link { display:none; font-size:11px; }
+.configurable-grid .banner-group { display:block; }
+.configurable-grid .banner-group-label { width:auto;display:block;margin-bottom:6px; }
+.material-usage { margin-top:10px;font-size:12px;color:#60768e;line-height:1.75; }
+.material-users { margin-top:16px; }
+.material-users>summary { font-size:13px;color:#5876a0;cursor:pointer; }
+.usage-links { display:flex;gap:8px;flex-wrap:wrap;padding:14px 0; }
+.usage-links a { background:#f5f7fc;border-radius:5px;padding:5px 9px;font-size:12px; }
+.training-link { display:inline-block;border:1px solid #dbe5f7;background:#f7f9ff;border-radius:7px;padding:12px 16px;font-size:14px; }
+@media (max-width:650px) {
+  .catalog-bar>strong { font-size:17px; }
+  .catalog-actions { gap:8px; }
+  .catalog-actions .subtle-action { padding:6px 8px; }
+  .catalog-actions .view-control { display:none; }
+  .catalog-workspace .configurable-grid { padding:13px; }
+}
+.result-meta { flex-wrap:wrap;gap:14px; }
+.sort-controls { flex-wrap:wrap;gap:8px; }
+.sort-controls label { font-size:12px;color:#8090a7; }
+.sort-select { max-width:155px; }
+.card-acquisition { color:#6b7a90;font-size:12px;line-height:1.8;margin-top:9px;overflow-wrap:anywhere; }
+.card-acquisition>span { color:#99a4b4;margin-right:5px; }
+.entry-info .card-acquisition { display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden; }
+.equipment-card,.banner-card { grid-column:1/-1;padding:20px;display:block;position:relative;overflow:visible;color:var(--ink);min-width:0; }
+.equipment-card:hover,.banner-card:hover { transform:none;text-decoration:none;box-shadow:none;border-color:#d9e1ee; }
+.equipment-head { display:flex;align-items:center;gap:18px;margin-bottom:15px; }
+.equipment-image { display:grid;place-items:center;width:74px;height:74px;background:var(--tile-bg);border-radius:9px;flex:none;overflow:hidden; }
+.equipment-image img { width:100%;height:100%;object-fit:contain; }
+.equipment-title { min-width:0;flex:1; }
+.equipment-title strong { font-size:17px;color:var(--ink); }
+.equipment-title .entry-tags { flex-wrap:wrap;margin-top:8px;justify-content:flex-start; }
+.equipment-link { font-size:12px;white-space:nowrap; }
+.weapon-stats { display:flex;align-items:center;flex-wrap:wrap;gap:12px 26px;border-top:1px solid var(--line);padding-top:13px; }
+.weapon-stats>span { display:flex;align-items:center;gap:9px; }
+.weapon-stats small { color:#8390a6;font-size:12px; }
+.weapon-stats b { font-size:14px; }
+.weapon-stats .stats-level { white-space:nowrap; }
+.set-effect+.set-effect { margin-top:14px; }
+.set-effect h4,.list-selected-effect h4 { font-size:13px;color:#5477bb;margin:0 0 5px; }
+.set-effect p,.list-selected-effect p { font-size:13px;line-height:1.95;margin:0;white-space:pre-line;overflow-wrap:anywhere;color:#526077; }
+.set-effects { border-top:1px solid var(--line);padding-top:15px; }
+.weapon-passive { margin-top:14px;border-top:1px solid var(--line); }
+.weapon-passive>summary { padding:12px 0 0;color:#526d98;font-size:13px;cursor:pointer; }
+.passive-body { padding-top:14px; }
+.list-rank-label { display:block;font-size:12px;color:#8390a6;margin-bottom:12px; }
+.list-rank-label select { margin-left:5px;border:1px solid var(--line);background:white;border-radius:5px;padding:3px 8px; }
+.compact .equipment-card,.compact .banner-card { display:block;min-height:0; }
+.compact .equipment-card .entry-tags { display:flex; }
+.banner-card-head { display:flex;align-items:center;justify-content:space-between;gap:14px; }
+.banner-card-head strong { font-size:17px;color:var(--ink); }
+.banner-period { color:#7d8ba2;font-size:12px;margin:9px 0 17px;line-height:1.8; }
+.banner-period small { color:#9aa6b8; }
+.banner-group { display:flex;gap:16px;margin-top:12px;align-items:flex-start; }
+.banner-group-label { color:#8996aa;font-size:12px;width:78px;flex:none;padding-top:5px; }
+.banner-items { display:flex;gap:7px;flex-wrap:wrap; }
+.banner-item { display:flex;gap:6px;align-items:center;background:#f5f7fb;border:1px solid #edf0f5;border-radius:6px;padding:3px 8px;color:#526682;font-size:12px; }
+.banner-item img { width:27px;height:27px;object-fit:contain; }
+.banner-source-link { display:block;margin-top:16px;font-size:12px; }
+.current-banner { color:#388770;background:#edf7f2; }
+.banner-featured-filter { margin:0 18px 14px; }
+@media (max-width:650px) {
+  .equipment-card,.banner-card { padding:15px; }
+  .equipment-head { gap:10px; }
+  .equipment-image { width:56px;height:56px; }
+  .equipment-title strong,.banner-card-head strong { font-size:15px; }
+  .equipment-link { display:none; }
+  .equipment-title .entry-tags { gap:5px;font-size:11px; }
+  .weapon-stats { gap:9px 18px; }
+  .banner-group { display:block; }
+  .banner-group-label { display:block;width:auto;margin-bottom:6px; }
+  .result-meta { align-items:flex-start; }
+  .pagination { flex-wrap:wrap;gap:10px; }
+  .sort-controls { justify-content:flex-start; }
+  .characters { padding-left:13px;padding-right:13px; }
+}
+.version-minor-panel { margin:6px 0 10px;padding:8px 14px;background:#f7f9fd;border:1px solid var(--line);border-radius:8px; }
+.version-minor-panel .facet-row { padding:5px 0; }
+.version-minor-panel .facet-label { font-size:12px; }
+
+/* 图鉴网格和首次绘制时的列数 */
+.catalog-workspace { display: block; }
+.catalog-workspace .panel {
+  container-type: inline-size;
+  container-name: catalog;
+}
+.catalog-workspace .configurable-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+@container catalog (max-width: 1000px) {
+  .catalog-workspace .configurable-grid:where(:not([data-responsive-columns])):is([data-columns="5"], [data-columns="6"]) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@container catalog (max-width: 760px) {
+  .catalog-workspace .configurable-grid:where(:not([data-responsive-columns])):is([data-columns="4"], [data-columns="5"], [data-columns="6"]) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container catalog (max-width: 590px) {
+  .catalog-workspace .configurable-grid:where(:not([data-responsive-columns])):not([data-columns="1"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .catalog-workspace .compact .configurable-grid:not([data-responsive-columns]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container catalog (max-width: 380px) {
+  .catalog-workspace .configurable-grid:not([data-responsive-columns]) { grid-template-columns: minmax(0, 1fr); }
+}
+
 .rarity-5{--rarity-paper:#fffaf0;--rarity-line:#ddc394;--rarity-visual:linear-gradient(150deg,#9b7346,#e8c788)}
 .rarity-4{--rarity-paper:#f9f4ff;--rarity-line:#cbb5e5;--rarity-visual:linear-gradient(150deg,#725b9e,#c5aae9)}
 .rarity-3{--rarity-paper:#f2f8ff;--rarity-line:#aec9e9;--rarity-visual:linear-gradient(150deg,#466e99,#a5c9ec)}
@@ -7,6 +132,48 @@
 .entry-card[class*="rarity-"]:hover{border-color:#6b8ad7;box-shadow:0 4px 14px #29446714}
 .entry-card[class*="rarity-"] .entry-visual,.entry-card[class*="rarity-"] .equipment-image,.detail-visual[class*="rarity-"]{background:var(--rarity-visual)}
 .entry-card[class*="rarity-"] .monogram,.detail-visual[class*="rarity-"] .monogram{color:#fff9}
+.entry-card.character-entry-card {
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--rarity-line, var(--line)) 75%, white);
+  border-radius: 10px;
+  box-shadow: var(--ui-shadow);
+}
+.entry-card.character-entry-card:hover {
+  border-color: var(--accent-mark);
+  box-shadow: var(--ui-shadow-hover);
+}
+.compact .character-entry-card {
+  align-self: stretch;
+  align-items: stretch;
+}
+.compact .character-entry-card > .entry-visual {
+  height: auto;
+  min-height: 86px;
+}
+.compact .character-entry-card > .entry-info {
+  align-self: center;
+  min-width: 0;
+}
+@media (min-width: 1001px) {
+  .character-entry-card:not(:where(.compact *)) {
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .character-entry-card:not(:where(.compact *)):hover {
+    transform: translateY(-2px);
+  }
+  .character-entry-card:not(:where(.compact *)) > .entry-visual {
+    height: 136px;
+  }
+  .character-entry-card:not(:where(.compact *)) .entry-visual > img {
+    width: 136px;
+    height: 136px;
+    max-width: 100%;
+    mask-image:
+      radial-gradient(ellipse 72% 78% at 50% 42%, #000 58%, transparent 100%),
+      linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+    mask-composite: intersect;
+  }
+}
 .detail-visual{position:relative;overflow:hidden}
 .element-badge{position:static;width:22px;height:22px;flex:none;border-radius:50%;display:inline-grid;place-items:center;background:#263348dc;pointer-events:none;vertical-align:middle}
 .element-badge img{width:17px!important;height:17px!important;object-fit:contain;display:block;filter:none!important;transform:none!important}
@@ -34,3 +201,5 @@
 @media(max-width:1100px){.detail-visual .asset-frame{width:99px;height:99px}}
 @media(max-width:650px){.entry-visual .asset-frame{width:74px;height:74px}.detail-visual .asset-frame{width:82px;height:82px}.character-artwork a{height:360px;min-height:0;padding:8px}}
 @media(max-width:650px){.element-badge{width:20px;height:20px}.element-badge img{width:16px!important;height:16px!important}.traveler-tab{padding:7px 9px;font-size:12px}}
+
+.catalog-workspace .configurable-grid[data-responsive-columns] { grid-template-columns:repeat(var(--columns),minmax(0,1fr)); }

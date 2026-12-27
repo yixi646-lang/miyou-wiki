@@ -1,6 +1,6 @@
 // 由 scripts/build-assessment-recommendations.mjs 生成；来源与快照按角色保存。
 export const recommendationData={
-  "checkedAt": "2026-10-07",
+  "checkedAt": "2026-12-26",
   "records": {
     "KamisatoAyaka": {
       "goal": {
@@ -41380,6 +41380,827 @@ export const recommendationData={
           "version": null
         },
         "intro": "默认星超导输出；星扩散辅助可改逐风/千岩，充能需求与一命、专武、队伍产球有关。"
+      }
+    },
+    "Mitya": {
+      "goal": {
+        "role": "reaction",
+        "level": 90,
+        "ascension": 6,
+        "weaponLevel": 90,
+        "talent": {
+          "auto": 9,
+          "skill": 8,
+          "burst": 8
+        },
+        "effectiveRolls": 20,
+        "weights": {
+          "hp": 0,
+          "hp_": 0,
+          "atk": 0,
+          "atk_": 0,
+          "def": 0,
+          "def_": 0,
+          "eleMas": 1,
+          "enerRech_": 0.35,
+          "critRate_": 1,
+          "critDMG_": 1
+        },
+        "mainStats": {
+          "sands": [
+            "eleMas"
+          ],
+          "goblet": [
+            "eleMas"
+          ],
+          "circlet": [
+            "critRate_",
+            "critDMG_"
+          ]
+        },
+        "sets": [
+          "DisenchantmentInDeepShadow"
+        ],
+        "panel": {},
+        "notes": "站场星超导，以强化重击为主。精通和双暴优先，充能按循环调整；后台玩法可换炉火套，优先战技。 本默认的等级、天赋级数、有效词条目标与数值权重是可修改的本地培养起点，不是攻略公布的统一最优数值。充能面板目标须按队伍另填；西风需要时再增加暴击率权重，达到充能需求后可降低充能权重。"
+      },
+      "source": {
+        "name": "冻梨游研社 · 米提亚培养攻略",
+        "url": "https://www.taptap.cn/moment/867107195630651483?group_id=201765",
+        "checkedAt": "2026-11-21",
+        "type": "guide",
+        "basis": "站场星超导，以强化重击为主。精通和双暴优先，充能按循环调整；后台玩法可换炉火套，优先战技。"
+      },
+      "guide": {
+        "weapons": [
+          {
+            "key": "StarsealedEdict",
+            "category": "五星备选",
+            "note": "提供双暴与元素精通，武器特效可强化星超导。"
+          },
+          {
+            "key": "WintersHeavyHeart",
+            "category": "四星及三星备选",
+            "note": "提供暴击伤害和精通，按队中雷、冰角色配置判断特效覆盖。"
+          },
+          {
+            "key": "DawningFrost",
+            "category": "四星及三星备选",
+            "note": "适合战技与重击交替的站场玩法，按精炼和触发覆盖比较。"
+          },
+          {
+            "key": "SacrificialFragments",
+            "category": "四星及三星备选",
+            "note": "可用精通副属性支持星超导体系，适合缺少专武的后台配置。"
+          }
+        ],
+        "artifactPlans": [
+          {
+            "id": "mitya-stellar",
+            "name": "站场星超导",
+            "mode": "four",
+            "sets": [
+              "DisenchantmentInDeepShadow"
+            ],
+            "mainStats": {
+              "sands": [
+                "eleMas"
+              ],
+              "goblet": [
+                "eleMas"
+              ],
+              "circlet": [
+                "critRate_",
+                "critDMG_"
+              ]
+            },
+            "display": true
+          },
+          {
+            "id": "mitya-em",
+            "name": "双精通两件套",
+            "mode": "two-two",
+            "sets": [
+              "GildedDreams",
+              "WanderersTroupe"
+            ],
+            "mainStats": {
+              "sands": [
+                "eleMas"
+              ],
+              "goblet": [
+                "eleMas"
+              ],
+              "circlet": [
+                "critRate_",
+                "critDMG_"
+              ]
+            },
+            "display": true
+          },
+          {
+            "id": "mitya-off-field",
+            "name": "后台星超导增益",
+            "mode": "four",
+            "sets": [
+              "HeartOfTheFurnace"
+            ],
+            "mainStats": {
+              "sands": [
+                "eleMas"
+              ],
+              "goblet": [
+                "eleMas"
+              ],
+              "circlet": [
+                "critRate_",
+                "critDMG_",
+                "eleMas"
+              ]
+            },
+            "display": true
+          }
+        ],
+        "artifactAdvice": "站场先升普攻，再考虑战技和爆发。后台优先战技，炉火套由能稳定触发反应的队员持有。500 元素精通可吃满米提亚固有天赋的星超导基础伤害增益，继续提高精通仍能增加米提亚自身的精通倍率伤害。",
+        "teams": [
+          {
+            "label": "米提亚 / 奥黛塔 / 瓦列里 / 八重神子",
+            "slots": [
+              {
+                "label": "米提亚",
+                "characters": [
+                  "Mitya"
+                ]
+              },
+              {
+                "label": "奥黛塔",
+                "characters": [
+                  "Odette"
+                ]
+              },
+              {
+                "label": "瓦列里",
+                "characters": [
+                  "Valeriy"
+                ]
+              },
+              {
+                "label": "八重神子",
+                "characters": [
+                  "YaeMiko"
+                ]
+              }
+            ],
+            "note": "米提亚站场，奥黛塔挂冰，瓦列里提供护盾，八重神子补后台输出。"
+          },
+          {
+            "label": "米提亚 / 七七 / 瓦列里 / 砂糖",
+            "slots": [
+              {
+                "label": "米提亚",
+                "characters": [
+                  "Mitya"
+                ]
+              },
+              {
+                "label": "七七",
+                "characters": [
+                  "Qiqi"
+                ]
+              },
+              {
+                "label": "瓦列里",
+                "characters": [
+                  "Valeriy"
+                ]
+              },
+              {
+                "label": "砂糖",
+                "characters": [
+                  "Sucrose"
+                ]
+              }
+            ],
+            "note": "七七提供冰附着和治疗，砂糖分享精通，瓦列里提供护盾与增益。"
+          },
+          {
+            "label": "桑多涅 / 米提亚 / 奥黛塔 / 阿罗夏",
+            "slots": [
+              {
+                "label": "桑多涅",
+                "characters": [
+                  "Sandrone"
+                ]
+              },
+              {
+                "label": "米提亚",
+                "characters": [
+                  "Mitya"
+                ]
+              },
+              {
+                "label": "奥黛塔",
+                "characters": [
+                  "Odette"
+                ]
+              },
+              {
+                "label": "阿罗夏",
+                "characters": [
+                  "Alyosha"
+                ]
+              }
+            ],
+            "note": "桑多涅站场，米提亚切换后台模式，奥黛塔辅助触发星反应，阿罗夏治疗。"
+          }
+        ],
+        "source": {
+          "name": "冻梨游研社 · 米提亚培养攻略",
+          "url": "https://www.taptap.cn/moment/867107195630651483?group_id=201765",
+          "checkedAt": "2026-11-21",
+          "type": "guide",
+          "basis": "站场星超导，以强化重击为主。精通和双暴优先，充能按循环调整；后台玩法可换炉火套，优先战技。",
+          "version": "7.2"
+        },
+        "intro": "站场星超导，以强化重击为主。精通和双暴优先，充能按循环调整；后台玩法可换炉火套，优先战技。"
+      }
+    },
+    "Valeriy": {
+      "goal": {
+        "role": "attackSupport",
+        "level": 90,
+        "ascension": 6,
+        "weaponLevel": 90,
+        "talent": {
+          "auto": 7,
+          "skill": 9,
+          "burst": 6
+        },
+        "effectiveRolls": 15,
+        "weights": {
+          "hp": 0,
+          "hp_": 0,
+          "atk": 0.3,
+          "atk_": 1,
+          "def": 0,
+          "def_": 0,
+          "eleMas": 0,
+          "enerRech_": 0.6,
+          "critRate_": 0,
+          "critDMG_": 0
+        },
+        "mainStats": {
+          "sands": [
+            "atk_",
+            "enerRech_"
+          ],
+          "goblet": [
+            "atk_"
+          ],
+          "circlet": [
+            "atk_"
+          ]
+        },
+        "sets": [
+          "HeartOfTheFurnace"
+        ],
+        "panel": {},
+        "notes": "星超导辅助兼护盾，战技优先，强化重击受普攻等级影响。攻击力强化护盾，充能按循环调整。使用西风剑时可增加暴击率权重。 本默认的等级、天赋级数、有效词条目标与数值权重是可修改的本地培养起点，不是攻略公布的统一最优数值。充能面板目标须按队伍另填；西风需要时再增加暴击率权重，达到充能需求后可降低充能权重。"
+      },
+      "source": {
+        "name": "Genshin Impact Helper Team · 瓦列里养成",
+        "url": "https://genshin-impact-helper-team.github.io/genshin-builds/en/valeriy/",
+        "checkedAt": "2026-11-21",
+        "type": "guide",
+        "basis": "星超导辅助兼护盾，战技优先，强化重击受普攻等级影响。攻击力强化护盾，充能按循环调整。使用西风剑时可增加暴击率权重。"
+      },
+      "guide": {
+        "weapons": [
+          {
+            "key": "SummitShaper",
+            "category": "五星备选",
+            "note": "攻击力副属性有利于提高蓄雷护盾量。"
+          },
+          {
+            "key": "FinaleOfTheDeep",
+            "category": "四星及三星备选",
+            "note": "锻造单手剑，提供攻击力。额外攻击力取决于是否清除生命之契。"
+          },
+          {
+            "key": "FavoniusSword",
+            "category": "四星及三星备选",
+            "note": "队伍缺能量时可用。需要瓦列里在场暴击触发，按精炼配置暴击率。"
+          },
+          {
+            "key": "SapwoodBlade",
+            "category": "四星及三星备选",
+            "note": "高基础攻击和充能；草反应产叶需要队伍具备相应反应。"
+          }
+        ],
+        "artifactPlans": [
+          {
+            "id": "valeriy-stellar",
+            "name": "星反应辅助",
+            "mode": "four",
+            "sets": [
+              "HeartOfTheFurnace"
+            ],
+            "mainStats": {
+              "sands": [
+                "atk_",
+                "enerRech_"
+              ],
+              "goblet": [
+                "atk_"
+              ],
+              "circlet": [
+                "atk_",
+                "critRate_"
+              ]
+            },
+            "display": true
+          },
+          {
+            "id": "valeriy-noblesse",
+            "name": "队伍攻击辅助",
+            "mode": "four",
+            "sets": [
+              "NoblesseOblige"
+            ],
+            "mainStats": {
+              "sands": [
+                "atk_",
+                "enerRech_"
+              ],
+              "goblet": [
+                "atk_"
+              ],
+              "circlet": [
+                "atk_",
+                "critRate_"
+              ]
+            },
+            "display": true
+          },
+          {
+            "id": "valeriy-shield",
+            "name": "双攻击两件套",
+            "mode": "two-two",
+            "sets": [
+              "HeartOfTheFurnace",
+              "GladiatorsFinale"
+            ],
+            "mainStats": {
+              "sands": [
+                "atk_",
+                "enerRech_"
+              ],
+              "goblet": [
+                "atk_"
+              ],
+              "circlet": [
+                "atk_"
+              ]
+            },
+            "display": true
+          }
+        ],
+        "artifactAdvice": "优先战技以强化护盾。炉火套需要瓦列里能稳定触发反应，且同类套装效果不重复叠加。队友已带炉火时，队伍吃攻击增益可改宗室套，单纯加强护盾可用双攻击两件套。暴击率冠主要用于西风剑。",
+        "teams": [
+          {
+            "label": "米提亚 / 奥黛塔 / 瓦列里 / 八重神子",
+            "slots": [
+              {
+                "label": "米提亚",
+                "characters": [
+                  "Mitya"
+                ]
+              },
+              {
+                "label": "奥黛塔",
+                "characters": [
+                  "Odette"
+                ]
+              },
+              {
+                "label": "瓦列里",
+                "characters": [
+                  "Valeriy"
+                ]
+              },
+              {
+                "label": "八重神子",
+                "characters": [
+                  "YaeMiko"
+                ]
+              }
+            ],
+            "note": "瓦列里保护站场雷角色并增强其雷伤与星超导。"
+          },
+          {
+            "label": "米提亚 / 七七 / 瓦列里 / 砂糖",
+            "slots": [
+              {
+                "label": "米提亚",
+                "characters": [
+                  "Mitya"
+                ]
+              },
+              {
+                "label": "七七",
+                "characters": [
+                  "Qiqi"
+                ]
+              },
+              {
+                "label": "瓦列里",
+                "characters": [
+                  "Valeriy"
+                ]
+              },
+              {
+                "label": "砂糖",
+                "characters": [
+                  "Sucrose"
+                ]
+              }
+            ],
+            "note": "可用七七提供冰附着与治疗；瓦列里二命后可再提供全队精通。"
+          },
+          {
+            "label": "赛诺 / 奥黛塔 / 瓦列里 / 阿罗夏",
+            "slots": [
+              {
+                "label": "赛诺",
+                "characters": [
+                  "Cyno"
+                ]
+              },
+              {
+                "label": "奥黛塔",
+                "characters": [
+                  "Odette"
+                ]
+              },
+              {
+                "label": "瓦列里",
+                "characters": [
+                  "Valeriy"
+                ]
+              },
+              {
+                "label": "阿罗夏",
+                "characters": [
+                  "Alyosha"
+                ]
+              }
+            ],
+            "note": "赛诺站场的星超导组合，按实际循环调整护盾和爆发的施放时机。"
+          }
+        ],
+        "source": {
+          "name": "Genshin Impact Helper Team · 瓦列里养成",
+          "url": "https://genshin-impact-helper-team.github.io/genshin-builds/en/valeriy/",
+          "checkedAt": "2026-11-21",
+          "type": "guide",
+          "basis": "星超导辅助兼护盾，战技优先，强化重击受普攻等级影响。攻击力强化护盾，充能按循环调整。使用西风剑时可增加暴击率权重。",
+          "version": "7.2"
+        },
+        "intro": "星超导辅助兼护盾，战技优先，强化重击受普攻等级影响。攻击力强化护盾，充能按循环调整。使用西风剑时可增加暴击率权重。"
+      }
+    },
+    "Anastasya": {
+      "goal": {
+        "role": "attack",
+        "level": 90,
+        "ascension": 6,
+        "weaponLevel": 90,
+        "talent": {
+          "auto": 1,
+          "skill": 9,
+          "burst": 9
+        },
+        "effectiveRolls": 20,
+        "weights": {
+          "hp": 0,
+          "hp_": 0,
+          "atk": 0.15,
+          "atk_": 0.75,
+          "def": 0,
+          "def_": 0,
+          "eleMas": 0,
+          "enerRech_": 0.35,
+          "critRate_": 1,
+          "critDMG_": 1
+        },
+        "mainStats": {
+          "sands": [
+            "atk_"
+          ],
+          "goblet": [
+            "atk_"
+          ],
+          "circlet": [
+            "critRate_",
+            "critDMG_"
+          ]
+        },
+        "sets": [
+          "EpochalAdvent"
+        ],
+        "panel": {},
+        "notes": "荣耀加护站场，优先战技和爆发。计入套装与队友提供的暴击率后再分配双暴，充能按循环调整。 本默认的等级、天赋级数、有效词条目标与数值权重是可修改的本地培养起点，不是攻略公布的统一最优数值。充能面板目标须按队伍另填；西风需要时再增加暴击率权重，达到充能需求后可降低充能权重。"
+      },
+      "source": {
+        "name": "TapTap · 安娜丝塔夏培养一图流",
+        "url": "https://www.taptap.cn/moment/882334004139788621",
+        "checkedAt": "2026-12-26",
+        "type": "guide",
+        "basis": "荣耀加护站场，优先战技和爆发。计入套装与队友提供的暴击率后再分配双暴，充能按循环调整。"
+      },
+      "guide": {
+        "weapons": [
+          {
+            "key": "Silverdawn",
+            "category": "五星备选",
+            "note": "强化攻击力和星烁暴击伤害，触发特效可回能。"
+          },
+          {
+            "key": "SkywardHarp",
+            "category": "五星备选",
+            "note": "补充双暴，注意肇史之遗的暴击率加成。"
+          },
+          {
+            "key": "KingsSquire",
+            "category": "四星及三星备选",
+            "note": "锻造备选，按站场时间比较精通增益。"
+          }
+        ],
+        "artifactPlans": [
+          {
+            "id": "anastasya-0",
+            "name": "肇史之遗",
+            "mode": "four",
+            "sets": [
+              "EpochalAdvent"
+            ],
+            "mainStats": {
+              "sands": [
+                "atk_"
+              ],
+              "goblet": [
+                "atk_"
+              ],
+              "circlet": [
+                "critDMG_",
+                "critRate_"
+              ]
+            },
+            "display": true
+          },
+          {
+            "id": "anastasya-1",
+            "name": "影中沉凝的幻灭",
+            "mode": "four",
+            "sets": [
+              "DisenchantmentInDeepShadow"
+            ],
+            "mainStats": {
+              "sands": [
+                "atk_"
+              ],
+              "goblet": [
+                "atk_"
+              ],
+              "circlet": [
+                "critDMG_",
+                "critRate_"
+              ]
+            },
+            "display": true
+          }
+        ],
+        "teams": [
+          {
+            "label": "安娜丝塔夏 / 奥黛塔 / 达妮卡 / 阿罗夏",
+            "slots": [
+              {
+                "label": "安娜丝塔夏",
+                "characters": [
+                  "Anastasya"
+                ]
+              },
+              {
+                "label": "奥黛塔",
+                "characters": [
+                  "Odette"
+                ]
+              },
+              {
+                "label": "达妮卡",
+                "characters": [
+                  "Danica"
+                ]
+              },
+              {
+                "label": "阿罗夏",
+                "characters": [
+                  "Alyosha"
+                ]
+              }
+            ],
+            "note": "安娜丝塔夏长按战技站场，达妮卡点按战技辅助，按队伍循环调整充能。"
+          }
+        ],
+        "source": {
+          "name": "TapTap · 安娜丝塔夏培养一图流",
+          "url": "https://www.taptap.cn/moment/882334004139788621",
+          "checkedAt": "2026-12-26",
+          "type": "guide",
+          "basis": "荣耀加护站场，优先战技和爆发。计入套装与队友提供的暴击率后再分配双暴，充能按循环调整。",
+          "version": "7.3"
+        },
+        "intro": "荣耀加护站场，优先战技和爆发。计入套装与队友提供的暴击率后再分配双暴，充能按循环调整。"
+      }
+    },
+    "Danica": {
+      "goal": {
+        "role": "attackSupport",
+        "level": 90,
+        "ascension": 6,
+        "weaponLevel": 90,
+        "talent": {
+          "auto": 1,
+          "skill": 9,
+          "burst": 9
+        },
+        "effectiveRolls": 15,
+        "weights": {
+          "hp": 0,
+          "hp_": 0,
+          "atk": 0.3,
+          "atk_": 1,
+          "def": 0,
+          "def_": 0,
+          "eleMas": 0,
+          "enerRech_": 0.8,
+          "critRate_": 0,
+          "critDMG_": 0
+        },
+        "mainStats": {
+          "sands": [
+            "enerRech_",
+            "atk_"
+          ],
+          "goblet": [
+            "atk_"
+          ],
+          "circlet": [
+            "atk_"
+          ]
+        },
+        "sets": [
+          "HeartOfTheFurnace"
+        ],
+        "panel": {},
+        "notes": "御前护卫形态以攻击和充能为主。先保证元素爆发循环，使用西风大剑时补充暴击率。 本默认的等级、天赋级数、有效词条目标与数值权重是可修改的本地培养起点，不是攻略公布的统一最优数值。充能面板目标须按队伍另填；西风需要时再增加暴击率权重，达到充能需求后可降低充能权重。"
+      },
+      "source": {
+        "name": "冻梨游研社 · 达妮卡培养攻略",
+        "url": "https://www.taptap.cn/moment/882664787442403993",
+        "checkedAt": "2026-12-26",
+        "type": "guide",
+        "basis": "御前护卫形态以攻击和充能为主。先保证元素爆发循环，使用西风大剑时补充暴击率。"
+      },
+      "guide": {
+        "weapons": [
+          {
+            "key": "TorrentsOfSpring",
+            "category": "五星备选",
+            "note": "提供攻击力，适用于雷元素攻击。"
+          },
+          {
+            "key": "WolfsGravestone",
+            "category": "五星备选",
+            "note": "提高攻击力，低生命值敌人可触发全队增益。"
+          },
+          {
+            "key": "BlazingLionfang",
+            "category": "四星及三星备选",
+            "note": "活动武器，结合精炼等级比较登场效果。"
+          },
+          {
+            "key": "FavoniusGreatsword",
+            "category": "四星及三星备选",
+            "note": "补充队伍能量，需要一定暴击率。"
+          }
+        ],
+        "artifactPlans": [
+          {
+            "id": "danica-0",
+            "name": "炉火融炼之心",
+            "mode": "four",
+            "sets": [
+              "HeartOfTheFurnace"
+            ],
+            "mainStats": {
+              "sands": [
+                "enerRech_",
+                "atk_"
+              ],
+              "goblet": [
+                "atk_"
+              ],
+              "circlet": [
+                "atk_"
+              ]
+            },
+            "display": true
+          },
+          {
+            "id": "danica-1",
+            "name": "千岩牢固",
+            "mode": "four",
+            "sets": [
+              "TenacityOfTheMillelith"
+            ],
+            "mainStats": {
+              "sands": [
+                "enerRech_",
+                "atk_"
+              ],
+              "goblet": [
+                "atk_"
+              ],
+              "circlet": [
+                "atk_"
+              ]
+            },
+            "display": true
+          },
+          {
+            "id": "danica-2",
+            "name": "昔日宗室之仪",
+            "mode": "four",
+            "sets": [
+              "NoblesseOblige"
+            ],
+            "mainStats": {
+              "sands": [
+                "enerRech_",
+                "atk_"
+              ],
+              "goblet": [
+                "atk_"
+              ],
+              "circlet": [
+                "atk_"
+              ]
+            },
+            "display": true
+          }
+        ],
+        "teams": [
+          {
+            "label": "安娜丝塔夏 / 奥黛塔 / 达妮卡 / 阿罗夏",
+            "slots": [
+              {
+                "label": "安娜丝塔夏",
+                "characters": [
+                  "Anastasya"
+                ]
+              },
+              {
+                "label": "奥黛塔",
+                "characters": [
+                  "Odette"
+                ]
+              },
+              {
+                "label": "达妮卡",
+                "characters": [
+                  "Danica"
+                ]
+              },
+              {
+                "label": "阿罗夏",
+                "characters": [
+                  "Alyosha"
+                ]
+              }
+            ],
+            "note": "安娜丝塔夏长按战技站场，达妮卡点按战技辅助，按队伍循环调整充能。"
+          }
+        ],
+        "source": {
+          "name": "冻梨游研社 · 达妮卡培养攻略",
+          "url": "https://www.taptap.cn/moment/882664787442403993",
+          "checkedAt": "2026-12-26",
+          "type": "guide",
+          "basis": "御前护卫形态以攻击和充能为主。先保证元素爆发循环，使用西风大剑时补充暴击率。",
+          "version": "7.3"
+        },
+        "intro": "御前护卫形态以攻击和充能为主。先保证元素爆发循环，使用西风大剑时补充暴击率。"
       }
     }
   }

@@ -89,6 +89,10 @@ function translateSlot(s,key){
 }
 const missing=[],records={};
 for(const[key,rec]of Object.entries(recommendationData.records)){
+  if(rec.guide?.source?.version==='7.2'&&!archive.pages[rec.source.url]){
+    records[key]=rec.guide;
+    continue;
+  }
   const text=archive.pages[rec.source.url]?.text??'',sections=[...text.matchAll(/\n[^\n]{0,45}\bWeapons[^\n]{0,30}\n/g)].filter(m=>m.index>5000);
   const start=sections[0]?.index??-1,weaponsText=sections.map(m=>{const tail=text.slice(m.index),end=tail.search(/\n\s*(?:Teams|Team[- ]Building|Team Compositions|Example Teams|Notable Teammates|Credits)\s*\n/);return end>=0?tail.slice(0,end):tail;}).join('\n');
   const normalized=norm(weaponsText),weapons=Object.entries(catalog.weapons).filter(([k,m])=>m.weaponType===catalog.characters[key].weaponType&&normalized.includes(norm(k))).map(([k,m])=>({key:k,rarity:m.rarity,position:normalized.indexOf(norm(k))})).sort((a,b)=>a.position-b.position);

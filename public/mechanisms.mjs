@@ -48,7 +48,20 @@ export async function mountMechanisms({ host, game, api, entries = [], query = '
       const group = mechanismGroup(record, characters), newGroup = filters.sort === 'grouped' && group.id !== groupId;
       groupId = group.id;
       const topics = mechanismTopics(record).map(id => MECHANISM_TOPICS.find(topic => topic.id === id).name);
-      return `${newGroup?`<h2 class="mechanism-group-heading">${escape(group.name)}</h2>`:''}<article class="panel mechanism-record" id="${escape(record.id)}"><div class="mechanism-record-heading"><h3>${escape(record.name)}</h3><div class="mechanism-meta">${[record.scope,...topics.slice(0,2)].map(label => `<span class="tag">${escape(label)}</span>`).join('')}</div></div><p>${escape(record.description)}</p>${record.related.length?`<div class="mechanism-links"><span>关联</span>${record.related.map(item => `<a href="${escape(item.href)}">${escape(item.name)}${item.skill?' · '+escape(item.skill):''}</a>`).join('')}</div>`:''}</article>`;
+      const links = record.related.length
+        ? `<div class="mechanism-links"><span>关联角色</span>${record.related.map(item => `<a href="${escape(item.href)}">${escape(item.name)}${item.skill ? ' · '+escape(item.skill) : ''}</a>`).join('')}</div>`
+        : '';
+      return `${newGroup ? `<h2 class="mechanism-group-heading">${escape(group.name)}</h2>` : ''}
+        <article class="panel mechanism-record" id="${escape(record.id)}">
+          <div class="mechanism-record-body">
+            <div class="mechanism-record-heading">
+              <h3>${escape(record.name)}</h3>
+              <div class="mechanism-meta">${[record.scope,...topics.slice(0,2)].map(label => `<span class="tag">${escape(label)}</span>`).join('')}</div>
+            </div>
+            <p>${escape(record.description)}</p>
+          </div>
+          ${links}
+        </article>`;
     }).join('') + (!shown.length?'<div class="empty">没有符合条件的术语。</div>':'') + '</div>' + (shown.length > limit?'<div class="mechanism-more"><button class="subtle-action" type="button" data-mechanism-more>显示更多</button></div>':'');
   }
   function changed() { limit = 40; save(); renderResults(); }

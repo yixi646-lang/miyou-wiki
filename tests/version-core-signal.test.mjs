@@ -14,7 +14,7 @@ test('各栏目先按大版本筛选，再按多个小版本细分；分面计�
  const facets=buildFacets(entries,q);assert.equal(facets.find(f=>f.key==='releaseMajor').values.find(v=>v.value==='1.0').count,3);assert.equal(facets.find(f=>f.key==='releaseMajor').values.find(v=>v.value==='2.0').count,1);
  assert.deepEqual(facets.find(f=>f.key==='releaseVersion').values.map(v=>v.value),['1.10','1.2','1.0']);
  assert.deepEqual(toggleFacet(q.filters,'releaseMajor','2.0').releaseVersion,[]);
- for(const game of ['genshin','starrail','zenless'])for(const category of ['characters','weapons','sets','materials','banners'])assert(facetKeys(game,category).includes('releaseMajor'));
+ for(const game of ['genshin','starrail','zenless']){for(const category of ['characters','weapons','sets','banners'])assert(facetKeys(game,category).includes('releaseMajor'));assert(!facetKeys(game,'materials').includes('releaseMajor'));}
  assert.equal(selectEntries(entries,{filters:{releaseMajor:['unknown']}})[0].id,'u');
 });
 test('原神突破属性在摘要、完整条目和养成条目选择中一致，支持与版本求交集',()=>{

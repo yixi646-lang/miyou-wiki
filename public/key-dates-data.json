@@ -1,5 +1,5 @@
 {
-  "builtDate": "2026-11-05",
+  "builtDate": "2026-12-25",
   "timeZone": "Asia/Hong_Kong",
   "games": [
     {
@@ -7,21 +7,21 @@
       "name": "原神",
       "color": "#2e9278",
       "soft": "#eaf6f0",
-      "nextVersion": "7.3",
+      "nextVersion": "7.4",
       "lastMinor": 8,
-      "anchor": "2026-12-16",
-      "currentVersion": "7.2",
-      "currentStart": "2026-11-04",
+      "anchor": "2027-01-27",
+      "currentVersion": "7.3",
+      "currentStart": "2026-12-16",
       "cycle": 42,
       "phase": 20,
       "phaseTime": "18:00",
       "liveLead": 12,
       "liveTime": "20:00",
-      "basis": "7.2 版本于 2026-11-04 更新；下次更新日期暂按 42 天周期推算。",
+      "basis": "7.3 版本于 2026-12-16 更新，下次更新暂按 42 天周期推算。",
       "sources": [
         {
-          "name": "原神官网 · 7.2 版本更新说明",
-          "url": "https://ys.mihoyo.com/main/m/news/detail/167205"
+          "name": "原神官网 · 7.3 版本更新说明",
+          "url": "https://ys.mihoyo.com/main/news/detail/168367"
         }
       ]
     },
@@ -30,21 +30,21 @@
       "name": "星穹铁道",
       "color": "#8a67bd",
       "soft": "#f2edfa",
-      "nextVersion": "4.7",
+      "nextVersion": "5.0",
       "lastMinor": 8,
-      "anchor": "2026-11-11",
-      "currentVersion": "4.6",
-      "currentStart": "2026-09-28",
+      "anchor": "2027-02-01",
+      "currentVersion": "4.8",
+      "currentStart": "2026-12-23",
       "cycle": 42,
       "phase": 21,
       "phaseTime": "12:00",
       "liveLead": 12,
       "liveTime": "19:30",
-      "basis": "4.6版本公告明示于2026-11-11 06:00结束；接续更新日期暂以该日为基准，后续按42天顺推。",
+      "basis": "官方公告列明 4.8 于 2027-02-01 06:00 结束，暂按此推算 5.0 更新，后续按 42 天估算。",
       "sources": [
         {
-          "name": "4.6版本更新说明",
-          "url": "https://hsr.hoyoverse.com/zh-tw/news/166468"
+          "name": "星穹铁道 · 4.8 官方更新说明",
+          "url": "https://hsr.hoyoverse.com/zh-cn/news/168353"
         }
       ]
     },
@@ -53,21 +53,21 @@
       "name": "绝区零",
       "color": "#ce8340",
       "soft": "#fff3e6",
-      "nextVersion": "3.4",
+      "nextVersion": "3.5",
       "lastMinor": 8,
-      "anchor": "2026-12-02",
-      "currentVersion": "3.3",
-      "currentStart": "2026-10-21",
+      "anchor": "2027-01-13",
+      "currentVersion": "3.4",
+      "currentStart": "2026-12-02",
       "cycle": 42,
       "phase": 21,
       "phaseTime": "12:00",
       "liveLead": 12,
       "liveTime": "19:30",
-      "basis": "3.3版本公告明示于2026-12-02 06:00结束；接续更新日期暂以该日为基准，后续按42天顺推。",
+      "basis": "3.4版本于2026-12-02更新，公告所列结束时间为2027-01-13 06:00。下一版本及后续日期按该基准和42天周期推算。",
       "sources": [
         {
-          "name": "3.3版本更新公告",
-          "url": "https://zenless.hoyoverse.com/m/zh-cn/news/166963"
+          "name": "绝区零官网 · 3.4版本更新公告",
+          "url": "https://zenless.hoyoverse.com/zh-cn/news/167559"
         }
       ]
     }
@@ -104,6 +104,86 @@
       ],
       "basis": "官方前瞻预告所列开播时间。",
       "checkedAt": "2026-11-05"
+    },
+    {
+      "id": "official-zenless-3.4-update",
+      "game": "zenless",
+      "version": "3.4",
+      "kind": "update",
+      "title": "3.4 版本更新",
+      "time": "2026-12-02T06:00:00+08:00",
+      "sources": [
+        {
+          "name": "绝区零官网 · 3.4版本更新公告",
+          "url": "https://zenless.hoyoverse.com/zh-cn/news/167559"
+        }
+      ],
+      "basis": "官方公告所列维护开始时间。",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "official-genshin-7.3-update",
+      "game": "genshin",
+      "version": "7.3",
+      "kind": "update",
+      "title": "7.3 版本更新",
+      "time": "2026-12-16T06:00:00+08:00",
+      "sources": [
+        {
+          "name": "原神官网 · 7.3 版本更新说明",
+          "url": "https://ys.mihoyo.com/main/news/detail/168367"
+        }
+      ],
+      "basis": "原神官网 · 7.3 版本更新说明",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "official-genshin-7.3-live",
+      "game": "genshin",
+      "version": "7.3",
+      "kind": "live",
+      "title": "7.3 前瞻直播",
+      "time": "2026-12-04T20:00:00+08:00",
+      "sources": [
+        {
+          "name": "原神官网 · 7.3 前瞻特别节目预告",
+          "url": "https://ys.mihoyo.com/main/m/news/detail/167571"
+        }
+      ],
+      "basis": "原神官网 · 7.3 前瞻特别节目预告",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "official-starrail-4.8-update",
+      "game": "starrail",
+      "version": "4.8",
+      "kind": "update",
+      "title": "4.8 版本更新",
+      "time": "2026-12-23T06:00:00+08:00",
+      "sources": [
+        {
+          "name": "星穹铁道 · 4.8 官方更新说明",
+          "url": "https://hsr.hoyoverse.com/zh-cn/news/168353"
+        }
+      ],
+      "basis": "星穹铁道 · 4.8 官方更新说明",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "official-starrail-4.8-live",
+      "game": "starrail",
+      "version": "4.8",
+      "kind": "live",
+      "title": "4.8 前瞻直播",
+      "time": "2026-12-11T19:30:00+08:00",
+      "sources": [
+        {
+          "name": "BWIKI · 4.8 前瞻直播总结",
+          "url": "https://wiki.biligame.com/sr/4.8%E7%89%88%E6%9C%AC%E3%80%8C%E6%9D%A5%E8%87%AA%E8%83%B6%E5%8D%B7%E7%9A%84%E6%97%85%E5%AE%A2%E3%80%8D%E5%89%8D%E7%9E%BB%E7%9B%B4%E6%92%AD%E6%80%BB%E7%BB%93"
+        }
+      ],
+      "basis": "BWIKI · 4.8 前瞻直播总结",
+      "checkedAt": "2026-12-25"
     }
   ]
 }

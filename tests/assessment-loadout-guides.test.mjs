@@ -49,8 +49,8 @@ test('全角色攻略关联有效武器和四位置配队，旅行者保持元�
     const guide=recommendationFor(key)?.guide;assert.ok(guide?.weapons.length,key);assert.ok(guide?.teams.length,key);
     for(const w of guide.weapons){assert.equal(catalog.weapons[w.key]?.weaponType,m.weaponType,key+' '+w.key);assert.ok(w.note);}
     for(const t of guide.teams){assert.equal(t.slots.length,4);for(const slot of t.slots){assert.ok(slot.label);assert.doesNotMatch(slot.label,/[a-z]{3,}/i);for(const id of slot.characters)assert.ok(catalog.characters[id],id);}}
-    const html=characterGuideHTML(key,catalog,state.good);assert.match(html,/推荐武器|推荐圣遗物|配队示例/);assert.doesNotMatch(html,/<details[^>]*\bopen\b/);assert.match(html,/keqingmains\.com/);count++;
+    const html=characterGuideHTML(key,catalog,state.good);assert.match(html,/推荐武器|推荐圣遗物|配队示例/);assert.doesNotMatch(html,/<details[^>]*\bopen\b/);assert.ok(html.includes(recommendationFor(key).source.url));count++;
   }
-  assert.equal(count,134);assert.deepEqual(state,original);
+  assert.equal(count,138);assert.deepEqual(state,original);
   for(const key of ['TravelerCryoF','TravelerCryoM'])assert.ok(recommendationFor(key).guide.teams.every(t=>t.slots[0].characters[0]===key));
 });

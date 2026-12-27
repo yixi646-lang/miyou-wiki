@@ -215,7 +215,8 @@
       "radiance": "Radiance effect",
       "gainRadianceSc": "Character gains the <strong>Radiance: Stellar-Conduct</strong> effect",
       "gainRadianceSs": "Character gains the <strong>Radiance: Stellar Swirl</strong> effect",
-      "triggerOrHit": "Character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG"
+      "triggerOrHit": "Character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG",
+      "triggerOrHitSc": "Character triggers a <stellarconduct>Stellar-Conduct</stellarconduct> reaction or deals <stellarconduct>Stellar-Conduct</stellarconduct> reaction DMG"
     },
     "polestar": {
       "inside": "Character inside a Polestar Field",
@@ -223,6 +224,7 @@
       "cond": "Elemental energy released by the Polestar field"
     } ,
     "team": {
+      "any": "After a party member triggers an Elemental Reaction",
       "pyro": "After a party member triggers a <pyro>Pyro-related</pyro> Elemental Reaction",
       "lunar": "After a party member triggers a Lunar Reaction",
       "lunarbloom": "After a party member triggers a <lunarbloom>Lunar-Bloom</lunarbloom> Reaction",

@@ -46,7 +46,11 @@ export function specialReactionDmgNode(
         sum(
           input.total.critRate_,
           input.total[`${variant}_critRate_`],
-          input.total[`${resist}_critRate_`]
+          input.total[`${resist}_critRate_`],
+          ...(resist === 'cryo' &&
+          (variant === 'stellarconduct' || variant === 'stellarswirl')
+            ? [input.total[`${variant}_cryo_critRate_`]]
+            : [])
         ),
         one
       ),
@@ -63,7 +67,10 @@ export function specialReactionDmgNode(
     sum(
       input.total.critDMG_,
       input.total[`${variant}_critDMG_`],
-      input.total[`${resist}_critDMG_`]
+      input.total[`${resist}_critDMG_`],
+      ...(variant === 'stellarconduct' && resist === 'electro'
+        ? [input.total.stellarconduct_electro_critDMG_]
+        : [])
     ),
     {
       ...input.total.critDMG_.info,

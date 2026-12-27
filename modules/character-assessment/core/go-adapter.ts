@@ -4,9 +4,9 @@ import {dataObjForCharacterNew,dataObjForWeapon,dataObjForArtifact,constant,inpu
 import {getSubstatValue} from '@genshin-optimizer/gi/util';
 import {compactArtifacts,optimizeTcUsingNodes} from '@genshin-optimizer/gi/solver-tc';
 import {pruneAll,pruneExclusion,artSetPerm,filterFeasiblePerm,countBuilds,filterArts} from '@genshin-optimizer/gi/solver';
-import {ComputeWorker} from '../vendor/source/libs/gi/solver/src/GOSolver/ComputeWorker';
-import {BNBSplitWorker} from '../vendor/source/libs/gi/solver/src/GOSolver/BNBSplitWorker/index';
-import {DefaultSplitWorker} from '../vendor/source/libs/gi/solver/src/GOSolver/DefaultSplitWorker';
+import {ComputeWorker} from '@genshin-optimizer/gi/solver/GOSolver/ComputeWorker';
+import {BNBSplitWorker} from '@genshin-optimizer/gi/solver/GOSolver/BNBSplitWorker/index';
+import {DefaultSplitWorker} from '@genshin-optimizer/gi/solver/GOSolver/DefaultSplitWorker';
 import {levelUpArtifact,dustReshape,elixirDefinition,expandNodes,makeObjective,evalMarkovNode,accumulateEvaluations,toStats} from '@genshin-optimizer/gi/upopt';
 import {uiDataForTeam} from '@genshin-optimizer/gi/uidata';
 import {allElementWithPhyKeys} from '@genshin-optimizer/gi/consts';

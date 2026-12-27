@@ -122,52 +122,8 @@ const disclosureKey = (detail) =>
   detail.dataset.popupDisclosure ??
   detail.dataset.cardDisclosureTitle ??
   detail.querySelector("summary")?.textContent;
-const inputSelection = (node) =>
-  typeof node?.selectionStart === "number"
-    ? {
-        start: node.selectionStart,
-        end: node.selectionEnd,
-        direction: node.selectionDirection ?? "none",
-        scrollLeft: node.scrollLeft ?? 0,
-      }
-    : null;
-function restoreInputFocus(node, selection) {
-  if (!node) return;
-  node.focus({ preventScroll: true });
-  if (selection && typeof node.setSelectionRange === "function") {
-    node.setSelectionRange(selection.start, selection.end, selection.direction);
-    node.scrollLeft = selection.scrollLeft;
-  }
-}
-
-function refreshFilteredRegions(root, html, selectors) {
-  const targets = selectors.map((selector) => root.querySelector(selector));
-  if (targets.some((node) => !node)) return false;
-  const next = document.createElement("div");
-  next.innerHTML = html;
-  const sources = selectors.map((selector) => next.querySelector(selector));
-  if (sources.some((node) => !node)) return false;
-  for (let i = 0; i < targets.length; i++)
-    targets[i].innerHTML = sources[i].innerHTML;
-  return true;
-}
-
-// 输入法组合期间保留原输入节点，提交文字后再筛选或重绘。
-export function createCompositionInputHandler(onInput) {
-  const composing = new WeakSet();
-  return {
-    isComposing: (node) => composing.has(node),
-    start: (event) => composing.add(event.target),
-    end: (event) => {
-      composing.delete(event.target);
-      return onInput(event);
-    },
-    input: (event) => {
-      if (!event.isComposing && !composing.has(event.target))
-        return onInput(event);
-    },
-  };
-}
+import {inputSelection,restoreInputFocus,refreshFilteredRegions,createCompositionInputHandler} from "./workbench-inputs.mjs";
+export {createCompositionInputHandler};
 import {
   DAMAGE_GROUP_NAMES as groupNames,
   damageResultGroupsHTML,
@@ -230,79 +186,8 @@ const weaponTypes = {
   bow: "弓",
   catalyst: "法器",
 };
-export function weaponMatches(key, m, source, filters) {
-  const terms = (filters.search ?? "")
-      .trim()
-      .toLowerCase()
-      .split(/\s+/)
-      .filter(Boolean),
-    text = [m.name, key, ...(Array.isArray(m.aliases) ? m.aliases : [])]
-      .join(" ")
-      .toLowerCase();
-  return (
-    (!filters.type || m.weaponType === filters.type) &&
-    (!filters.rarity || m.rarity === Number(filters.rarity)) &&
-    (!filters.stat || (source?.subStat?.type ?? "none") === filters.stat) &&
-    terms.every((t) => text.includes(t))
-  );
-}
-export function filterWeaponChoices(catalog, data, filters) {
-  return Object.entries(catalog.weapons)
-    .filter(
-      ([key, m]) =>
-        m.wikiId &&
-        data.weapon.data[key] &&
-        weaponMatches(key, m, data.weapon.data[key], filters),
-    )
-    .sort(
-      (a, b) =>
-        b[1].rarity - a[1].rarity ||
-        a[1].name.localeCompare(b[1].name, "zh-CN"),
-    );
-}
-
-export function filterTeamEquipment(
-  good,
-  member,
-  kind,
-  slot,
-  catalog,
-  data,
-  filters,
-  weights = {},
-) {
-  const location = equipmentLocation(member);
-  if (kind === "artifacts")
-    return filterArtifacts(
-      good.artifacts,
-      catalog,
-      data,
-      { ...filters, slot },
-      weights,
-      location,
-    ).filter(({ a }) => originMatches(a, filters.origin));
-  const items = good.weapons
-    .map((item, i) => ({ item, i }))
-    .filter(
-      ({ item }) =>
-        originMatches(item, filters.origin) &&
-        weaponMatches(
-          item.key,
-          catalog.weapons[item.key] ?? { name: item.key },
-          data.weapon.data[item.key],
-          { ...filters, type: catalog.characters[member]?.weaponType },
-        ) &&
-        matchesEquipment(item, filters.status, filters.lock, location) &&
-        (!filters.minLevel || item.level >= Number(filters.minLevel)) &&
-        (!filters.maxLevel || item.level <= Number(filters.maxLevel)) &&
-        (!filters.refinement || item.refinement >= Number(filters.refinement)),
-    );
-  return sortWeapons(items, catalog, data, filters.sort).map(({ item, i }) => ({
-    a: item,
-    i,
-  }));
-}
-
+import {weaponMatches,filterWeaponChoices,filterTeamEquipment} from "./workbench-filters.mjs";
+export {weaponMatches,filterWeaponChoices,filterTeamEquipment};
 export function createWorkbench({
   pane,
   readState,

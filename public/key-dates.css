@@ -201,3 +201,5 @@
 }
 
 @media(max-width:760px){.key-dates-root .event-copy{grid-column:1 / 3;grid-row:2}.key-dates-root .schedule-table .event-countdown{grid-column:1 / 3;grid-row:3}.key-dates-root .basis-cell{grid-column:3;grid-row:2 / 4}}
+
+.key-dates-root .status-tag.preview{background:#fff2d9;color:#855200}

@@ -43,10 +43,16 @@ test('图片按用途和显式优先级选择，原始登记保留，独立头�
   } finally { await cleanupTestWorkspace(directory); }
 });
 
-test('当前头像登记保留蕾米埃尔修正版和两张临时头像', async () => {
-  const index = registeredMediaIndex(await loadMediaRegistry());
+test('当前头像登记保留蕾米埃尔修正版，3.3新角色已升级正式方形透明头像并保留历史候选', async () => {
+  const registry = await loadMediaRegistry(), index = registeredMediaIndex(registry);
   assert.match(index.get('zenless-characters-1581').avatar.image, /repaired/);
-  for (const id of ['1631', '1641']) assert.equal(index.get('zenless-characters-' + id).avatar.temporary, true);
+  for (const id of ['1631', '1641']) {
+    const entryId = 'zenless-characters-' + id;
+    assert.equal(index.get(entryId).avatar.image, `/assets/zenless/transparent-avatars/${id}.png`);
+    assert.notEqual(index.get(entryId).avatar.temporary, true);
+    const avatarRes = registry.entries.find(e => e.id === entryId).resources.find(r => r.role === 'avatar');
+    assert.ok(avatarRes.candidates.some(c => c.temporary === true));
+  }
 });
 
 test('字段预览区分本地冲突与采用新值；导入只新增，预览不写资料', () => {

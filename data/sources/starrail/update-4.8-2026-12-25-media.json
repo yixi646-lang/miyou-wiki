@@ -1,0 +1,179 @@
+{
+  "fetchedAt": "2026-12-25T12:55:25.562Z",
+  "records": [
+    {
+      "id": "starrail-characters-1514",
+      "name": "艾莲",
+      "image": "/assets/starrail/artwork/1514.webp",
+      "url": "https://patchwiki.biligame.com/images/sr/2/24/4imnfe3cb0hu1cealb94s9no74j6mp1.png",
+      "sourceName": "BWIKI · 星穹铁道 4.8",
+      "avatar": {
+        "image": "/assets/starrail/characters/1514.png",
+        "url": "https://patchwiki.biligame.com/images/sr/2/2f/6fd6pv7al0wlmghwdu8t11975qonmdp.png",
+        "sourceName": "BWIKI · 星穹铁道 4.8"
+      },
+      "eidolons": [
+        {
+          "image": "/assets/starrail/eidolons/1514-1.webp",
+          "url": "https://patchwiki.biligame.com/images/sr/a/a7/5swzf24nisnedhthfgzzs0hnu53tvz8.png",
+          "sourceName": "BWIKI · 星穹铁道 4.8",
+          "rank": 1,
+          "name": "情绪整装待发",
+          "sourceUrl": "https://wiki.biligame.com/sr/%E6%96%87%E4%BB%B6%3A%E8%89%BE%E8%8E%B2-%E6%98%9F%E9%AD%821-%E5%A4%A7.png",
+          "width": 2048,
+          "height": 2048,
+          "alpha": true
+        },
+        {
+          "image": "/assets/starrail/eidolons/1514-2.webp",
+          "url": "https://patchwiki.biligame.com/images/sr/a/a6/433hi67caw31ndpdc2fefjzvrrd4m4p.png",
+          "sourceName": "BWIKI · 星穹铁道 4.8",
+          "rank": 2,
+          "name": "对镜子捏出笑脸",
+          "sourceUrl": "https://wiki.biligame.com/sr/%E6%96%87%E4%BB%B6%3A%E8%89%BE%E8%8E%B2-%E6%98%9F%E9%AD%822-%E5%A4%A7.png",
+          "width": 2048,
+          "height": 2048,
+          "alpha": true
+        },
+        {
+          "image": "/assets/starrail/eidolons/1514-3.webp",
+          "url": "https://patchwiki.biligame.com/images/sr/1/1c/khcrf78e75obuajrz51hmea3cf74b64.png",
+          "sourceName": "BWIKI · 星穹铁道 4.8",
+          "rank": 3,
+          "name": "清晨是糖果味的",
+          "sourceUrl": "https://wiki.biligame.com/sr/%E6%96%87%E4%BB%B6%3A%E8%89%BE%E8%8E%B2-%E6%98%9F%E9%AD%823-%E5%A4%A7.png",
+          "width": 2048,
+          "height": 2048,
+          "alpha": true
+        },
+        {
+          "image": "/assets/starrail/eidolons/1514-4.webp",
+          "url": "https://patchwiki.biligame.com/images/sr/7/7b/szu5978z7udfkjw1qlf15ftvntujpbv.png",
+          "sourceName": "BWIKI · 星穹铁道 4.8",
+          "rank": 4,
+          "name": "总之，将爱心奉上",
+          "sourceUrl": "https://wiki.biligame.com/sr/%E6%96%87%E4%BB%B6%3A%E8%89%BE%E8%8E%B2-%E6%98%9F%E9%AD%824-%E5%A4%A7.png",
+          "width": 2048,
+          "height": 2048,
+          "alpha": true
+        },
+        {
+          "image": "/assets/starrail/eidolons/1514-5.webp",
+          "url": "https://patchwiki.biligame.com/images/sr/c/c5/qwv3x0jx9mlhajqhfbb6th0dl8dmm38.png",
+          "sourceName": "BWIKI · 星穹铁道 4.8",
+          "rank": 5,
+          "name": "放学后，游入海洋",
+          "sourceUrl": "https://wiki.biligame.com/sr/%E6%96%87%E4%BB%B6%3A%E8%89%BE%E8%8E%B2-%E6%98%9F%E9%AD%825-%E5%A4%A7.png",
+          "width": 2048,
+          "height": 2048,
+          "alpha": true
+        },
+        {
+          "image": "/assets/starrail/eidolons/1514-6.webp",
+          "url": "https://patchwiki.biligame.com/images/sr/4/4d/c63k68a1m9pxje7lt8j1q0qf7tryx23.png",
+          "sourceName": "BWIKI · 星穹铁道 4.8",
+          "rank": 6,
+          "name": "吃饱睡饱免打扰",
+          "sourceUrl": "https://wiki.biligame.com/sr/%E6%96%87%E4%BB%B6%3A%E8%89%BE%E8%8E%B2-%E6%98%9F%E9%AD%826-%E5%A4%A7.png",
+          "width": 2048,
+          "height": 2048,
+          "alpha": true
+        }
+      ]
+    },
+    {
+      "id": "starrail-characters-1515",
+      "name": "耀嘉音",
+      "image": "/assets/starrail/artwork/1515.webp",
+      "url": "https://patchwiki.biligame.com/images/sr/2/28/g45mut599i63juw1npsjya6m041kfno.png",
+      "sourceName": "BWIKI · 星穹铁道 4.8",
+      "avatar": {
+        "image": "/assets/starrail/characters/1515.png",
+        "url": "https://patchwiki.biligame.com/images/sr/d/d4/hyu672nrihtb0b1i07kiaxe4tlhm4pz.png",
+        "sourceName": "BWIKI · 星穹铁道 4.8"
+      },
+      "eidolons": [
+        {
+          "image": "/assets/starrail/eidolons/1515-1.webp",
+          "url": "https://patchwiki.biligame.com/images/sr/a/a9/lbmcpeah914qxgbqtzfjhlukvq7dtmu.png",
+          "sourceName": "BWIKI · 星穹铁道 4.8",
+          "rank": 1,
+          "name": "用鼓点，让群星律动",
+          "sourceUrl": "https://wiki.biligame.com/sr/%E6%96%87%E4%BB%B6%3A%E8%80%80%E5%98%89%E9%9F%B3-%E6%98%9F%E9%AD%821-%E5%A4%A7.png",
+          "width": 2048,
+          "height": 2048,
+          "alpha": true
+        },
+        {
+          "image": "/assets/starrail/eidolons/1515-2.webp",
+          "url": "https://patchwiki.biligame.com/images/sr/8/85/2rzvc9o8aytagqq0n1xtap0tuuw6zm4.png",
+          "sourceName": "BWIKI · 星穹铁道 4.8",
+          "rank": 2,
+          "name": "夕阳落入她眼眸",
+          "sourceUrl": "https://wiki.biligame.com/sr/%E6%96%87%E4%BB%B6%3A%E8%80%80%E5%98%89%E9%9F%B3-%E6%98%9F%E9%AD%822-%E5%A4%A7.png",
+          "width": 2048,
+          "height": 2048,
+          "alpha": true
+        },
+        {
+          "image": "/assets/starrail/eidolons/1515-3.webp",
+          "url": "https://patchwiki.biligame.com/images/sr/8/88/bhepp1ce4exeft2aps6mb4ea4xrwbo3.png",
+          "sourceName": "BWIKI · 星穹铁道 4.8",
+          "rank": 3,
+          "name": "嘘~不要告诉风儿",
+          "sourceUrl": "https://wiki.biligame.com/sr/%E6%96%87%E4%BB%B6%3A%E8%80%80%E5%98%89%E9%9F%B3-%E6%98%9F%E9%AD%823-%E5%A4%A7.png",
+          "width": 2048,
+          "height": 2048,
+          "alpha": true
+        },
+        {
+          "image": "/assets/starrail/eidolons/1515-4.webp",
+          "url": "https://patchwiki.biligame.com/images/sr/3/3a/cvubjjui60n2jy5of6ucfhyedm8nhcw.png",
+          "sourceName": "BWIKI · 星穹铁道 4.8",
+          "rank": 4,
+          "name": "一人的日子两面微糊",
+          "sourceUrl": "https://wiki.biligame.com/sr/%E6%96%87%E4%BB%B6%3A%E8%80%80%E5%98%89%E9%9F%B3-%E6%98%9F%E9%AD%824-%E5%A4%A7.png",
+          "width": 2048,
+          "height": 2048,
+          "alpha": true
+        },
+        {
+          "image": "/assets/starrail/eidolons/1515-5.webp",
+          "url": "https://patchwiki.biligame.com/images/sr/8/82/miebhwpq54x4g33057blfxomonltef7.png",
+          "sourceName": "BWIKI · 星穹铁道 4.8",
+          "rank": 5,
+          "name": "刻录灵魂的唱针",
+          "sourceUrl": "https://wiki.biligame.com/sr/%E6%96%87%E4%BB%B6%3A%E8%80%80%E5%98%89%E9%9F%B3-%E6%98%9F%E9%AD%825-%E5%A4%A7.png",
+          "width": 2048,
+          "height": 2048,
+          "alpha": true
+        },
+        {
+          "image": "/assets/starrail/eidolons/1515-6.webp",
+          "url": "https://patchwiki.biligame.com/images/sr/2/2b/i0s9uo4iwnm0356a1u145q2eacazbj7.png",
+          "sourceName": "BWIKI · 星穹铁道 4.8",
+          "rank": 6,
+          "name": "直到舞台亮灯",
+          "sourceUrl": "https://wiki.biligame.com/sr/%E6%96%87%E4%BB%B6%3A%E8%80%80%E5%98%89%E9%9F%B3-%E6%98%9F%E9%AD%826-%E5%A4%A7.png",
+          "width": 2048,
+          "height": 2048,
+          "alpha": true
+        }
+      ]
+    },
+    {
+      "id": "starrail-weapons-23066",
+      "name": "雨天请勿排班",
+      "image": "/assets/starrail/weapons/23066.png",
+      "url": "https://patchwiki.biligame.com/images/sr/f/fe/b2lug5s5mxzl8xeps9y1tuvwlhcj51c.png",
+      "sourceName": "BWIKI · 星穹铁道 4.8"
+    },
+    {
+      "id": "starrail-weapons-23067",
+      "name": "闪亮如她",
+      "image": "/assets/starrail/weapons/23067.png",
+      "url": "https://patchwiki.biligame.com/images/sr/d/d2/232j4iy0avlbczil91g9fjvkurabfkp.png",
+      "sourceName": "BWIKI · 星穹铁道 4.8"
+    }
+  ]
+}

@@ -21,7 +21,7 @@ export function galleryVariants(entry,index,variants={}){
  }
  return choices;
 }
-export function showArtworkPreview(image,alt,trigger){
+export function showArtworkPreview(image,alt,trigger,slides=[]){
  if(!isLocalImage(image))return;
  closeActivePreview?.();
  const dialog=document.createElement('dialog'),picture=document.createElement('img');
@@ -35,7 +35,48 @@ export function showArtworkPreview(image,alt,trigger){
   closeActivePreview=null;if(trigger.isConnected)trigger.focus({preventScroll:true});
  };
  closeActivePreview=close;
- dialog.addEventListener('click',close);
+ let index=slides.findIndex(item=>item.image===image&&item.alt===alt);
+ let zoom=1,x=0,y=0,drag=null,moved=false;
+ function transform(){
+  const maxX=Math.max(0,(picture.clientWidth*zoom-dialog.clientWidth+48)/2);
+  const maxY=Math.max(0,(picture.clientHeight*zoom-dialog.clientHeight+48)/2);
+  x=Math.max(-maxX,Math.min(maxX,x));y=Math.max(-maxY,Math.min(maxY,y));
+  picture.style.transform='translate('+x+'px,'+y+'px) scale('+zoom+')';
+  picture.style.cursor=zoom>1?'grab':'zoom-out';
+ }
+ function step(delta){
+  if(index<0||slides.length<2)return;
+  index=(index+delta+slides.length)%slides.length;
+  const next=slides[index];picture.src=next.image;picture.alt=next.alt;
+  zoom=1;x=y=0;drag=null;transform();
+  dialog.setAttribute('aria-label',next.alt+' '+(index+1)+' / '+slides.length);
+ }
+ dialog.addEventListener('keydown',e=>{
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+  if(e.key==='0'){zoom=1;x=y=0;transform()}
+ });
+ dialog.addEventListener('wheel',e=>{
+  e.preventDefault();
+  const next=Math.max(1,Math.min(5,zoom*Math.exp(-e.deltaY*.002)));
+  const ratio=next/zoom;
+  x=x*ratio+(e.clientX-dialog.clientWidth/2)*(1-ratio);
+  y=y*ratio+(e.clientY-dialog.clientHeight/2)*(1-ratio);
+  zoom=next;transform();
+ },{passive:false});
+ picture.draggable=false;
+ dialog.addEventListener('pointerdown',e=>{
+  moved=false;if(zoom<=1||e.button!==0)return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:x,top:y};
+  dialog.setPointerCapture(e.pointerId);
+ });
+ dialog.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
+  if(moved){x=drag.left+dx;y=drag.top+dy;transform()}
+ });
+ dialog.addEventListener('lostpointercapture',()=>{drag=null});
+ dialog.addEventListener('click',()=>{if(!moved)close()});
  dialog.addEventListener('cancel',event=>{event.preventDefault();close();});
  dialog.addEventListener('close',close);
  window.addEventListener('popstate',close,{once:true});
@@ -97,9 +138,9 @@ export function switchGalleryCard(button,entry,images,variants,{hrefFor}={}){
 }
 
 export async function mountArtworkGallery({host,entries,game,search,filters={},escape,gameName,artworkId='',variantKey=''}){
- host.innerHTML=`<div class="heading artwork-gallery-heading"><div><h1>角色立绘展示</h1><p>${escape(gameName)} · <span class="artwork-gallery-count">正在读取立绘…</span></p></div><div class="artwork-gallery-filters" aria-label="立绘筛选"></div></div><div class="artwork-gallery-root" data-game="${escape(game)}" aria-label="角色立绘"><div class="loading">正在读取立绘…</div></div>`;
+ host.innerHTML=`<div class="heading artwork-gallery-heading"><div><h1>角色立绘展示</h1><p><span class="artwork-gallery-count" title="方向键切换，滚轮缩放，拖动平移">正在读取立绘…</span></p></div><div class="artwork-gallery-filters" aria-label="立绘筛选"></div></div><div class="artwork-gallery-root" data-game="${escape(game)}" aria-label="角色立绘"><div class="loading">正在读取立绘…</div></div>`;
  const root=host.querySelector('.artwork-gallery-root'),count=host.querySelector('.artwork-gallery-count'),filterArea=host.querySelector('.artwork-gallery-filters');
- let images={},variants={};
+ let images={},variants={},slides=[];
  let byId=new Map(entries.map(entry=>[entry.id,entry]));
  root.addEventListener('click',event=>{
   const choiceButton=event.target.closest('[data-artwork-choice]');
@@ -109,7 +150,7 @@ export async function mountArtworkGallery({host,entries,game,search,filters={},e
    return;
   }
   const trigger=event.target.closest('.artwork-gallery-trigger');
-  if(trigger&&root.contains(trigger))showArtworkPreview(trigger.dataset.artwork,trigger.querySelector('img').alt,trigger);
+  if(trigger&&root.contains(trigger))showArtworkPreview(trigger.dataset.artwork,trigger.querySelector('img').alt,trigger,slides);
  });
  try{
   const data=await loadArtworkIndex();if(!root.isConnected)return;
@@ -121,9 +162,12 @@ export async function mountArtworkGallery({host,entries,game,search,filters={},e
   if(linked?.game===game&&galleryVariants(linked,index,variants).some(choice=>choice.key===variantKey))saveVariant(linked.id,variantKey);
   const shown=galleryEntries(catalog,index,game,search,filters,variants);
   filterArea.innerHTML=galleryFiltersHTML(catalog,index,game,filters,escape);
-  const total=shown.reduce((sum,entry)=>sum+galleryVariants(entry,index,variants).length,0);
+  slides=shown.flatMap(entry=>galleryVariants(entry,index,variants).map(choice=>({
+    image:choice.image,alt:entry.name+' · '+choice.label
+  })));
+  const total=slides.length;
   count.textContent=`${shown.length} 个角色 · ${total} 张立绘`;
-  const filtered=search||filters.rarity?.length||filters.element?.length;
-  root.innerHTML=shown.length?`<div class="artwork-gallery-grid">${galleryCards(shown,index,escape,variants)}</div>`:`<div class="panel empty"><strong>${filtered?'没有匹配的角色':'暂无本地立绘'}</strong>${filtered?'<p>试试其他角色名称或调整筛选。</p>':''}</div>`;
+  const filtered=search||filters.hasSkin?.length||filters.rarity?.length||filters.element?.length;
+  root.innerHTML=shown.length?`<div class="artwork-gallery-grid">${galleryCards(shown,index,escape,variants)}</div>`:`<div class="panel empty"><strong>${filtered?'没有匹配的角色':'暂无本地立绘'}</strong></div>`;
  }catch(error){if(root.isConnected){count.textContent='加载失败';root.innerHTML=`<div class="panel empty"><p>${escape(error.message)}</p></div>`;}}
 }

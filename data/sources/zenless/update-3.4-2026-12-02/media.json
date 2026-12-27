@@ -1,0 +1,127 @@
+{
+  "fetchedAt": "2026-12-02T15:44:30.491Z",
+  "records": [
+    {
+      "id": "zenless-characters-1601",
+      "name": "挽昼",
+      "image": "/assets/zenless/characters/1601.webp",
+      "url": "https://static.nanoka.cc/assets/zzz/IconRole1601.webp",
+      "sourceName": "Nanoka · 3.4正式版游戏资源",
+      "avatar": {
+        "image": "/assets/zenless/wiki-avatars/1601-crop.webp",
+        "url": "https://static.nanoka.cc/assets/zzz/IconRoleCrop1601.webp",
+        "sourceName": "Nanoka · 3.4正式版游戏资源"
+      }
+    },
+    {
+      "id": "zenless-weapons-14160",
+      "name": "蜃炎梦火",
+      "image": "/assets/zenless/weapons/14160.webp",
+      "url": "https://static.nanoka.cc/assets/zzz/Weapon_S_1601.webp",
+      "sourceName": "Nanoka · 3.4正式版游戏资源"
+    },
+    {
+      "id": "zenless-characters-1661",
+      "name": "知更鸟",
+      "image": "/assets/zenless/characters/1661.webp",
+      "url": "https://static.nanoka.cc/assets/zzz/IconRole1661.webp",
+      "sourceName": "Nanoka · 3.4正式版游戏资源",
+      "avatar": {
+        "image": "/assets/zenless/wiki-avatars/1661-crop.webp",
+        "url": "https://static.nanoka.cc/assets/zzz/IconRoleCrop1661.webp",
+        "sourceName": "Nanoka · 3.4正式版游戏资源"
+      }
+    },
+    {
+      "id": "zenless-weapons-14166",
+      "name": "星韵流彩",
+      "image": "/assets/zenless/weapons/14166.webp",
+      "url": "https://static.nanoka.cc/assets/zzz/Weapon_S_1661.webp",
+      "sourceName": "Nanoka · 3.4正式版游戏资源"
+    },
+    {
+      "id": "zenless-characters-1651",
+      "name": "卡芙卡",
+      "image": "/assets/zenless/characters/1651.webp",
+      "url": "https://static.nanoka.cc/assets/zzz/IconRole1651.webp",
+      "sourceName": "Nanoka · 3.4正式版游戏资源",
+      "avatar": {
+        "image": "/assets/zenless/wiki-avatars/1651-crop.webp",
+        "url": "https://static.nanoka.cc/assets/zzz/IconRoleCrop1651.webp",
+        "sourceName": "Nanoka · 3.4正式版游戏资源"
+      }
+    },
+    {
+      "id": "zenless-weapons-14165",
+      "name": "蛛蜕遗歌",
+      "image": "/assets/zenless/weapons/14165.webp",
+      "url": "https://static.nanoka.cc/assets/zzz/Weapon_S_1651.webp",
+      "sourceName": "Nanoka · 3.4正式版游戏资源"
+    },
+    {
+      "id": "zenless-sets-34300",
+      "name": "星之碑",
+      "image": "/assets/zenless/sets/34300.webp",
+      "url": "https://static.nanoka.cc/assets/zzz/SuitMonumentoftheStar.webp",
+      "sourceName": "Nanoka · 3.4正式版游戏资源"
+    },
+    {
+      "id": "zenless-sets-34400",
+      "name": "赤翼夜曲",
+      "image": "/assets/zenless/sets/34400.webp",
+      "url": "https://static.nanoka.cc/assets/zzz/SuitBloodwingNocturne.webp",
+      "sourceName": "Nanoka · 3.4正式版游戏资源"
+    },
+    {
+      "id": "zenless-materials-110012",
+      "name": "劫日凶刃",
+      "image": "/assets/zenless/materials/core/110012.webp",
+      "url": "https://static.nanoka.cc/assets/zzz/ExBigBoss012.webp",
+      "sourceName": "Nanoka · 3.4正式版游戏资源",
+      "imageFrame": {
+        "x": 0,
+        "y": 0,
+        "width": 156,
+        "height": 156,
+        "atlasWidth": 2048,
+        "atlasHeight": 2048
+      }
+    },
+    {
+      "id": "zenless-materials-110517",
+      "name": "高维数据：劣梦残纱",
+      "image": "/assets/zenless/materials/core/110517.webp",
+      "url": "https://static.nanoka.cc/assets/zzz/ExSmallBoss017.webp",
+      "sourceName": "Nanoka · 3.4正式版游戏资源",
+      "imageFrame": {
+        "x": 0,
+        "y": 0,
+        "width": 156,
+        "height": 156,
+        "atlasWidth": 2048,
+        "atlasHeight": 2048
+      }
+    },
+    {
+      "id": "zenless-materials-20133",
+      "name": "潜能剪影·薇薇安",
+      "image": "/assets/zenless/materials/20133.webp",
+      "url": "https://static.nanoka.cc/assets/zzz/IconRoleAwaken_1331.webp",
+      "sourceName": "Nanoka · 3.4正式版游戏资源"
+    },
+    {
+      "id": "zenless-materials-20139",
+      "name": "潜能剪影·橘福福",
+      "image": "/assets/zenless/materials/20139.webp",
+      "url": "https://static.nanoka.cc/assets/zzz/IconRoleAwaken_1391.webp",
+      "sourceName": "Nanoka · 3.4正式版游戏资源"
+    },
+    {
+      "id": "zenless-materials-511",
+      "name": "储值电卡",
+      "image": "/assets/zenless/materials/511.webp",
+      "url": "https://static.nanoka.cc/assets/zzz/HollowHangIcon.webp",
+      "sourceName": "Nanoka · 3.4正式版游戏资源"
+    }
+  ]
+}

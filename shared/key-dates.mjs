@@ -19,9 +19,10 @@ function forecastVersion(game,offset){
   return `${major+Math.floor(step/count)}.${step%count}`;
 }
 
-function bannerTime(value,zone){
+export function bannerTime(value,zone){
   if(typeof value!=='string')return NaN;
   if(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})$/.test(value))return Date.parse(value);
+  if(/^国服\s*UTC\+(?:8|08:00)(?:\s*·\s*配置时段)?$/.test(zone))zone='UTC+8';
   if(!['服务器时间','UTC+8','UTC+08:00','Asia/Shanghai','Asia/Hong_Kong','开始 UTC+8 / 结束服务器时间'].includes(zone))return NaN;
   if(!/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(?::\d{2})?$/.test(value))return NaN;
   return Date.parse(value.replace(' ','T')+(value.length===16?':00':'')+'+08:00');
@@ -37,7 +38,14 @@ export function catalogConfirmed(entries){
       const at=bannerTime(b.start,b.timeZone);if(!Number.isFinite(at))continue;
       const key=[e.game,e.releaseVersion,kind,slot,at].join(':');
       if(!groups.has(key))groups.set(key,{id:'catalog-'+key,game:e.game,version:e.releaseVersion,kind,phase:slot,time:new Date(at).toISOString(),status:'confirmed',title:`${e.releaseVersion?e.releaseVersion+' ':''}下半开启`,names:[],sources:[],entryIds:[],basis:'来自 Wiki 已收录下半卡池的实际开启时间；服务器时间按国服 UTC+8 展示。',checkedAt:''});
-      const item=groups.get(key);item.names.push(e.name);item.entryIds.push(e.id);
+      const item=groups.get(key);
+      if(/预告|前瞻|待确认/.test([b.schedule?.label,b.schedule?.basis,b.note].join(' '))){
+        item.status='preview';
+        item.basis='下半安排来自预告，具体时间以正式卡池公告为准。服务器时间按国服 UTC+8 展示。';
+      }else if(b.timePrecision==='estimated'&&item.status!=='preview'){
+        item.status='estimated';item.basis=b.note||'卡池时间为估算值。';
+      }
+      item.names.push(e.name);item.entryIds.push(e.id);
       for(const source of e.sources??[])if(source.url&&!item.sources.some(s=>s.url===source.url))item.sources.push(source);
       const checked=String(e.fetchedAt??e.updatedAt??'').slice(0,10);if(checked>item.checkedAt)item.checkedAt=checked;
     }
@@ -47,7 +55,7 @@ export function catalogConfirmed(entries){
 
 export function buildEvents(data,rules={},now=Date.now()){
   const range=horizon(now),events=[];
-  const official=(data.confirmed??[]).filter(e=>['update','live','phase'].includes(e.kind)).map((e,i)=>({...e,id:e.id??`official-${i}`,at:Date.parse(e.time),status:'confirmed',names:e.names??[],sources:e.sources??[]}));
+  const official=(data.confirmed??[]).filter(e=>['update','live','phase'].includes(e.kind)).map((e,i)=>({...e,id:e.id??`official-${i}`,at:Date.parse(e.time),status:['preview','estimated'].includes(e.status)?e.status:'confirmed',names:e.names??[],sources:e.sources??[]}));
   const push=e=>{if(Number.isFinite(e.at)&&e.at>range.start&&e.at<range.end)events.push(e);};
   for(const e of official)push(e);
   for(const game of data.games){
@@ -78,6 +86,6 @@ export function toICS(events){
   const stamp=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
   const fold=line=>{const parts=[];let chunk='',bytes=0;for(const c of line){const size=new TextEncoder().encode(c).length;if(bytes+size>73){parts.push(chunk);chunk=' '+c;bytes=1+size;}else{chunk+=c;bytes+=size;}}parts.push(chunk);return parts.join('\r\n');};
   const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wiki//Key Dates//ZH','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
-  for(const e of events)lines.push('BEGIN:VEVENT','UID:'+escape(e.id)+'@wiki-local','DTSTAMP:'+stamp(Date.now()),'DTSTART:'+stamp(e.at),'SUMMARY:'+escape(`${e.status==='estimated'?'[预计] ':''}${e.gameName} · ${e.title}`),'DESCRIPTION:'+escape(`${e.status==='estimated'?'推算日期，可能调整。':'已公布日期。'}\n${e.basis}\n${e.sources.map(s=>s.url).join('\n')}`),'END:VEVENT');
+  for(const e of events)lines.push('BEGIN:VEVENT','UID:'+escape(e.id)+'@wiki-local','DTSTAMP:'+stamp(Date.now()),'DTSTART:'+stamp(e.at),'SUMMARY:'+escape(`${e.status==='estimated'?'[预计] ':e.status==='preview'?'[预告] ':''}${e.gameName} · ${e.title}`),'DESCRIPTION:'+escape(`${e.status==='estimated'?'推算日期，可能调整。':e.status==='preview'?'前瞻预告，时间待确认。':'已公布日期。'}\n${e.basis}\n${e.sources.map(s=>s.url).join('\n')}`),'END:VEVENT');
   lines.push('END:VCALENDAR');return lines.map(fold).join('\r\n')+'\r\n';
 }

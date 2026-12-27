@@ -60,9 +60,9 @@ test('装备试算计入移交成员的损失、固定动作合计与独立反�
  const reactions=structuredClone(s);reactions.reaction='vaporize';assert.equal(calculateTeam(original,'Furina',reactions).members.find(m=>m.key==='Barbara').rows.find(r=>r.path==='normal.0')?.reaction,undefined);
 });
 
-test('全120角色与旅行者14元素推荐均可校验、离线使用，区分生命/攻击/防御治疗与反应玩法',()=>{
- const state=blankState();for(const[key,m]of Object.entries(catalog.characters)){const g=recommendedGoal(key,m.element),p=recommendationFor(key);assert.ok(p?.source.url);assert.match(p.source.url,/keqingmains/);assert.ok(g.effectiveRolls>0);assert.notEqual(g.role,'custom');assert.ok(Object.values(g.weights).some(v=>v>0));state.goals[key]=g;}
- assert.equal(Object.keys(state.goals).length,134);validateState(state,data);
+test('全124角色与旅行者14元素推荐均可校验、离线使用，区分生命/攻击/防御治疗与反应玩法',()=>{
+ const state=blankState();for(const[key,m]of Object.entries(catalog.characters)){const g=recommendedGoal(key,m.element),p=recommendationFor(key);assert.ok(p?.source.url);assert.match(p.source.url,/^https:\/\/(?:keqingmains\.com|www\.taptap\.cn|genshin-impact-helper-team\.github\.io)\//);assert.ok(g.effectiveRolls>0);assert.notEqual(g.role,'custom');assert.ok(Object.values(g.weights).some(v=>v>0));state.goals[key]=g;}
+ assert.equal(Object.keys(state.goals).length,138);validateState(state,data);
  assert.equal(state.goals.Charlotte.weights.atk_,1);assert.equal(state.goals.Charlotte.weights.hp_,0);assert.equal(state.goals.Xilonen.weights.def_,1);assert.equal(state.goals.KukiShinobu.weights.critRate_,0);assert.equal(state.goals.Mavuika.weights.enerRech_,0);assert.equal(state.goals.Skirk.weights.enerRech_,0);assert.equal(state.goals.Nahida.weights.critRate_,1);
  const help=goalHelpHTML('Furina');assert.match(help,/7.25|不会改变伤害公式/);assert.match(help,/data-ae="apply-recommendation"/);assert.doesNotMatch(help,/<details[^>]*\bopen\b/);
 });

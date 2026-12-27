@@ -30,8 +30,8 @@ GOOD 先预览后确认，保留未提供的数据与用户目标；原文件未
 
 ## 固定版本与重建
 
-本地采用 GO 原神 7.1 开发版固定源码（[PR #3316](https://github.com/frzyc/genshin-optimizer/pull/3316)），提交 0932414ffcd0232e6784ce1c51524360c9313299，源码日期 2026-10-02，本地适配日期 2026-10-05；正式版基线记录为 10.38.1。这是本地固定版本记录，不表示上游当前发布状态。加入薇斯纳、沃雅妮莎及新武器的计算机制、星扩散与旅行者共鸣条件，并补译新增条件。支持范围以该核心为准，Wiki 资料最高版本不能替代计算机制覆盖范围。
+计算核心固定为 [GO 10.41.0（原神 7.3）](https://github.com/frzyc/genshin-optimizer/releases/tag/10.41.0)，提交 `07f25c1f180a9ee9abcb307bcaca3bae25ae82f0`。支持安娜丝塔夏、达妮卡、银昼、春潮、炎烈狮牙及两套新圣遗物，应用上游 90% 减防上限。适用范围以计算核心收录的机制为准。
 
-安装 vendor/package.json 中的开发依赖后运行 node modules/character-assessment/vendor/build-core.mjs。固定提交读取 upstream.json；--fetch 下载该提交的计算源码与简体中文资料，提交变化时更新已有源码，已有源码可离线重建。sync-native-data.mjs 同步数值索引、Wiki 图片与中文名称，zh-patches.json 保留新增机制补译。engine-patches.mjs 在构建时修正整肃对翔风剑本体的增益、二命的一破前提，以及领唱/重唱的流荡风旋状态与伤害类型；上游原始源码保留。开发依赖不参与 Wiki 日常运行。更新时明确新源码版本、核对必要公式结果，更新版本记录与中文文本；不再寻找压缩脚本变量名。
+安装 vendor/package.json 中的开发依赖后运行 node modules/character-assessment/vendor/build-core.mjs。固定提交读取 upstream.json；--fetch 下载该提交的计算源码与简体中文资料，提交变化时更新已有源码，已有源码可离线重建。sync-native-data.mjs 同步数值索引、Wiki 图片与中文名称，zh-patches.json 保留新增机制补译。engine-patches.mjs 在构建时保留薇斯纳二命的一破前提，以及沃雅妮莎领唱、重唱与流荡风旋的本地适配；上游原始源码保留。开发依赖不参与 Wiki 日常运行。更新时明确新源码版本、核对必要公式结果，更新版本记录与中文文本；不再寻找压缩脚本变量名。
 
 上游：[Genshin Optimizer](https://github.com/frzyc/genshin-optimizer)。MIT 许可保留于 vendor/LICENSE.genshin-optimizer.txt；游戏素材权利归属不因软件许可改变。

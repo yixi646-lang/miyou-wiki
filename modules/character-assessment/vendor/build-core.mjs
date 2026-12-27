@@ -32,6 +32,9 @@ fs.mkdirSync(output,{recursive:true});
 syncNativeData({sourceDirectory:root,outputDirectory:output});
 const {build}=process.env.WIKI_ESBUILD?await import(pathToFileURL(path.resolve(process.env.WIKI_ESBUILD)).href):await import('esbuild');
 const aliases=Object.fromEntries(groups.map(g=>[`@genshin-optimizer/${g}`,path.join(root,`libs/${g}/src/index.ts`)]));
+for(const worker of ['ComputeWorker','BNBSplitWorker/index','DefaultSplitWorker']){
+  aliases['@genshin-optimizer/gi/solver/GOSolver/'+worker]=path.join(root,'libs/gi/solver/src/GOSolver',worker+'.ts');
+}
 const externalNames=new Map();
 function scan(dir){for(const f of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,f.name);if(f.isDirectory())scan(p);else if(/\.tsx?$/.test(p)){
   const text=fs.readFileSync(p,'utf8');for(const m of text.matchAll(/import\s+(?!type\s)([\s\S]*?)\s+from\s+['"]([^'"]+)['"]/g)){

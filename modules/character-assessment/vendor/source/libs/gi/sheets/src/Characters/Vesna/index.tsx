@@ -26,6 +26,7 @@ import {
   customDmgNode,
   dataObjForCharacterSheet,
   dmgNode,
+  hitEle,
   plungingDmgNodes,
   stellarTalentDmgNode,
 } from '../dataUtil'
@@ -206,20 +207,8 @@ const dmgFormulas = {
   plunging: plungingDmgNodes('atk', dm.plunging),
   skill: {
     skillDmg: dmgNode('atk', dm.skill.skillDmg, 'skill'),
-    sword1Dmg: dmgNode(
-      'atk',
-      dm.skill.sword1Dmg,
-      'skill',
-      undefined,
-      a1Stacks_spiritMult_
-    ),
-    sword2Dmg: dmgNode(
-      'atk',
-      dm.skill.sword2Dmg,
-      'skill',
-      undefined,
-      a1Stacks_spiritMult_
-    ),
+    sword1Dmg: dmgNode('atk', dm.skill.sword1Dmg, 'skill'),
+    sword2Dmg: dmgNode('atk', dm.skill.sword2Dmg, 'skill'),
     sword2SpiritDmg: equal(
       condA0StellarRadiance,
       undefined,
@@ -329,7 +318,8 @@ const dmgFormulas = {
       6,
       customDmgNode(
         prod(percent(dm.constellation6.transposeDmg), input.total.atk),
-        'elemental'
+        'elemental',
+        hitEle.anemo
       )
     ),
     swordDmg: greaterEq(
@@ -344,7 +334,8 @@ const dmgFormulas = {
             input.total.atk,
             a1Stacks_spiritMult_
           ),
-          'elemental'
+          'elemental',
+          hitEle.anemo
         )
       )
     ),

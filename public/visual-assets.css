@@ -1,34 +1,161 @@
 .character-artwork{display:flex;align-items:center;justify-content:center;width:fit-content;max-width:100%;margin:0;padding:12px;border:1px solid #dce3ed;border-radius:10px;background:#eef1f6;overflow:hidden}
 .character-artwork img{display:block;width:auto;height:auto;max-width:100%;max-height:360px;object-fit:contain}
-.article-head-with-artwork{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(150px,300px);gap:22px;align-items:start}
+.article-head-with-artwork {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(14px, 1.6vw, 22px);
+  align-items: center;
+  padding: clamp(12px, 1.2vw, 18px) clamp(16px, 1.9vw, 28px);
+  margin: -8px -10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 78% 46%, color-mix(in srgb, var(--accent-mark) 17%, transparent), transparent 57%),
+    linear-gradient(125deg, var(--game-tint), var(--surface) 57%, var(--accent-soft));
+}
+.article-intro { min-width: 0; }
+.article-identity {
+  display: flex;
+  gap: clamp(12px, 1.5vw, 22px);
+  align-items: center;
+}
 .article-title{min-width:0;overflow-wrap:anywhere}
+.article-head-with-artwork .detail-visual {
+  width: 92px;
+  height: 92px;
+  border: 1px solid var(--rarity-line, var(--line));
+  border-radius: 12px;
+  box-shadow: var(--ui-shadow);
+}
+.article-head-with-artwork .detail-visual > :is(img, .asset-frame) {
+  width: 100%;
+  height: 100%;
+}
+.article-head-with-artwork h1 {
+  font-size: 32px;
+  line-height: 1.25;
+  letter-spacing: -.5px;
+}
+.article-head-with-artwork .meta > span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.article-head-with-artwork .meta > .element-meta {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+.article-intro .release-strip { gap: 6px 18px; padding-top: 10px; }
+.article-intro .release-strip b { margin-left: 0; }
 .detail-artwork{width:100%;min-width:0;justify-self:end}
-.detail-artwork .character-artwork{width:100%;height:170px;padding:8px}
-.detail-artwork .character-artwork img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
-.detail-artwork-link{display:block;margin-top:5px;text-align:right;font-size:11px;color:#7385a1}
-.artwork-gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
-.artwork-gallery-heading{align-items:center;justify-content:flex-start;gap:20px clamp(32px,6vw,100px)}
-.artwork-gallery-heading>div:first-child{flex:none}
-.artwork-gallery-filters{display:grid;gap:8px;flex:1;min-width:0}
-.artwork-gallery-filter-row{display:flex;align-items:center;gap:12px}
-.artwork-gallery-filter-label{flex:0 0 52px;font-size:13px;color:#8390a3;white-space:nowrap}
-.artwork-gallery-filter-options{display:flex;flex-wrap:wrap;gap:7px;min-width:0}
+.detail-artwork .character-artwork {
+  width: 100%;
+  height: clamp(150px, 12vw, 192px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.detail-artwork .character-artwork img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 16px #1b284024);
+}
+.artwork-gallery-heading {
+  display: grid;
+  grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px 24px;
+  margin-bottom: 18px;
+}
+.artwork-gallery-filters:not(:empty) {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.artwork-gallery-filter-row {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.artwork-gallery-filter-label { color: var(--ui-label); white-space: nowrap; }
+.artwork-gallery-filter-options { display: flex; flex-wrap: wrap; gap: 5px; }
+.artwork-gallery-filter-options > .chip { padding: 4px 9px; border-radius: 999px; }
 .artwork-gallery-card{min-width:0;margin:0;padding:14px;border:1px solid var(--line);border-radius:10px;background:white}
 .artwork-gallery-image{display:flex;align-items:center;justify-content:center;height:420px;padding:12px;border-radius:7px;background:#eef1f6}
 .artwork-gallery-image img{display:block;width:100%;height:100%;object-fit:contain}
-.artwork-gallery-root[data-game=genshin] .artwork-gallery-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
-.artwork-gallery-root[data-game=genshin] .artwork-gallery-image{height:auto;aspect-ratio:2/1}
-.artwork-gallery-root[data-game=starrail] .artwork-gallery-image{height:auto;aspect-ratio:1/1}
+.artwork-gallery-root { --gallery-min-width: 265px; --gallery-frame: 4 / 5; }
+.artwork-gallery-root[data-game="genshin"] { --gallery-min-width: 355px; --gallery-frame: 2 / 1; }
+.artwork-gallery-root[data-game="starrail"] { --gallery-frame: 1 / 1; }
+.artwork-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--gallery-min-width, 280px)), 1fr));
+  gap: 16px;
+}
+.artwork-gallery-root .artwork-gallery-grid { gap: 14px; }
+.artwork-gallery-root .artwork-gallery-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  padding: 0;
+  background: var(--surface);
+  box-shadow: var(--ui-shadow);
+}
+.artwork-gallery-root .artwork-gallery-image {
+  position: relative;
+  height: auto;
+  aspect-ratio: var(--gallery-frame);
+  padding: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(ellipse at center, var(--surface), var(--game-tint));
+}
+.artwork-gallery-root .artwork-gallery-image img {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 10px;
+}
+.artwork-gallery-root .artwork-gallery-trigger:focus-visible { outline-offset: -3px; }
 .artwork-gallery-trigger{width:100%;min-width:0;border:0;cursor:zoom-in}
 .artwork-gallery-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .artwork-gallery-preview{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:24px;border:0;background:#eef1f6;overflow:hidden;cursor:zoom-out}
 .artwork-gallery-preview[open]{display:flex;align-items:center;justify-content:center}
 .artwork-gallery-preview::backdrop{background:#eef1f6}
-.artwork-gallery-preview img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.artwork-gallery-preview img{touch-action:none;user-select:none;display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
 .artwork-gallery-card figcaption{margin-top:12px;text-align:center;font-size:14px;font-weight:600}
 .artwork-gallery-card figcaption a{color:inherit}
 .artwork-gallery-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
 .artwork-gallery-choices .chip{font-weight:400;font-size:12px}
+.artwork-gallery-root .artwork-gallery-card figcaption {
+  margin: 0;
+  padding: 9px 12px 11px;
+  color: var(--ink);
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.artwork-gallery-root .artwork-gallery-choices {
+  justify-content: flex-start;
+  margin-top: 6px;
+}
+.artwork-gallery-root .artwork-gallery-choices > .chip {
+  max-width: 100%;
+  padding: 3px 8px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .set-part-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
 .set-part-card{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0;margin:0;padding:14px 10px;border:1px solid var(--line);border-radius:9px;background:#f8faff;text-align:center}
 .set-part-card img{display:block;width:100px;height:100px;object-fit:contain}
@@ -43,8 +170,32 @@
 .game-card .game-symbol{display:none}
 .game-card.zzz .game-card-media{background:#454c54}
 @media(max-width:1150px){.game-card-media{margin:-21px -17px 14px}}
-@media(max-width:850px){.artwork-gallery-heading{flex-direction:column;align-items:stretch;gap:18px}}
-@media(max-width:1100px){.article-head-with-artwork{grid-template-columns:auto minmax(0,1fr) minmax(130px,230px);gap:17px}.detail-artwork .character-artwork{height:150px}}
-@media(max-width:760px){.article-head-with-artwork{grid-template-columns:auto minmax(0,1fr)}.detail-artwork{grid-column:1/-1;width:min(100%,260px)}.artwork-gallery-image{height:340px}}
+@media(max-width:850px){.artwork-gallery-heading{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.article-head-with-artwork{grid-template-columns:minmax(0,1fr) minmax(0,.75fr);margin:0 0 18px}.detail-artwork .character-artwork{height:150px}}
+@media(max-width:760px){.article-head-with-artwork{grid-template-columns:minmax(0,1fr)}.article-head-with-artwork h1{font-size:24px}.article-head-with-artwork .detail-visual{width:72px;height:72px}.detail-artwork{width:min(100%,260px);justify-self:center}.artwork-gallery-image{height:340px}}
 @media(max-width:650px){.detail-artwork{justify-self:center}.detail-artwork .character-artwork{height:140px}}
 @media(max-width:650px){.character-artwork{padding:8px}.character-artwork img{max-height:300px}.set-part-grid{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px}.set-part-card{padding:12px 8px}.set-part-card img{width:80px;height:80px}.game-card-media{margin:-16px -10px 11px}.game-card h2{flex-direction:column;align-items:flex-start;gap:4px}.game-card-logo{width:65px;height:36px}}
+.article-head-with-artwork:has(> .detail-artwork > .character-artwork-trio) {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+}
+.detail-artwork .character-artwork-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 16px);
+  height: auto;
+  text-align: center;
+}
+.character-artwork-trio figure { min-width: 0; margin: 0; }
+.detail-artwork .character-artwork-trio img {
+  height: clamp(132px, 13vw, 216px);
+  object-position: center bottom;
+}
+.character-artwork-trio figcaption {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+@media(max-width:760px){
+  .article-head-with-artwork:has(> .detail-artwork > .character-artwork-trio){grid-template-columns:minmax(0,1fr)}
+  .detail-artwork:has(> .character-artwork-trio){width:min(100%,440px)}
+}

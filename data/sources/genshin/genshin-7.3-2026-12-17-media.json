@@ -1,0 +1,166 @@
+{
+  "records": [
+    {
+      "id": "genshin-materials-113094",
+      "name": "光溢幻象的甲胄",
+      "image": "/assets/genshin/materials/113094.png",
+      "url": "https://cdn.gachabase.net/gi/assets/9b908f2f11465ca9191f685b22b87a18.png",
+      "sourceName": "GachaBase · 原神游戏资源"
+    },
+    {
+      "id": "genshin-materials-113095",
+      "name": "光溢幻象的冠冕",
+      "image": "/assets/genshin/materials/113095.png",
+      "url": "https://cdn.gachabase.net/gi/assets/0255126c584ed40c1d055ba8af6cedac.png",
+      "sourceName": "GachaBase · 原神游戏资源"
+    },
+    {
+      "id": "genshin-materials-113096",
+      "name": "光溢幻象的根源",
+      "image": "/assets/genshin/materials/113096.png",
+      "url": "https://cdn.gachabase.net/gi/assets/00427123ae2a180c6f15ee24b9338962.png",
+      "sourceName": "GachaBase · 原神游戏资源"
+    },
+    {
+      "id": "genshin-materials-113097",
+      "name": "破损的燧石",
+      "image": "/assets/genshin/materials/113097.png",
+      "url": "https://cdn.gachabase.net/gi/assets/a35ad96d21880eb9aec440abc04424db.png",
+      "sourceName": "GachaBase · 原神游戏资源"
+    },
+    {
+      "id": "genshin-characters-10000149",
+      "name": "安娜丝塔夏",
+      "image": "/assets/genshin/artwork/10000149.png",
+      "url": "https://cdn.gachabase.net/gi/assets/7d45a97221f1bab0b57a641ff1a25710.png",
+      "sourceName": "GachaBase · 原神游戏资源",
+      "avatar": {
+        "image": "/assets/genshin/characters/10000149.png",
+        "url": "https://cdn.gachabase.net/gi/assets/e5337e123927ed861e5863dcaf027702.png",
+        "sourceName": "GachaBase · 原神游戏资源"
+      }
+    },
+    {
+      "id": "genshin-characters-10000147",
+      "name": "达妮卡",
+      "image": "/assets/genshin/artwork/10000147.png",
+      "url": "https://cdn.gachabase.net/gi/assets/511fe3f27cd0857f3d7592d370fabddb.png",
+      "sourceName": "GachaBase · 原神游戏资源",
+      "avatar": {
+        "image": "/assets/genshin/characters/10000147.png",
+        "url": "https://cdn.gachabase.net/gi/assets/86c4cbe06ed7831ea555f4545fd62413.png",
+        "sourceName": "GachaBase · 原神游戏资源"
+      }
+    },
+    {
+      "id": "genshin-weapons-15517",
+      "name": "银昼",
+      "image": "/assets/genshin/weapons/15517.png",
+      "url": "https://cdn.gachabase.net/gi/assets/9c428fdbc855770065d5fe8884442bca.png",
+      "sourceName": "GachaBase · 原神游戏资源"
+    },
+    {
+      "id": "genshin-weapons-12517",
+      "name": "春潮",
+      "image": "/assets/genshin/weapons/12517.png",
+      "url": "https://cdn.gachabase.net/gi/assets/605176a218e52bb70a54892735796cae.png",
+      "sourceName": "GachaBase · 原神游戏资源"
+    },
+    {
+      "id": "genshin-weapons-12438",
+      "name": "炎烈狮牙",
+      "image": "/assets/genshin/weapons/12438.png",
+      "url": "https://cdn.gachabase.net/gi/assets/45fe7ac04d0eda78d45070a074afc26c.png",
+      "sourceName": "GachaBase · 原神游戏资源"
+    },
+    {
+      "id": "genshin-sets-15049",
+      "name": "肇史之遗",
+      "image": "/assets/genshin/set-parts/15049-0.png",
+      "url": "https://cdn.gachabase.net/gi/assets/2d58bee5b5b1824edf89884545b643e5.png",
+      "sourceName": "GachaBase · 原神游戏资源",
+      "parts": [
+        {
+          "name": "恩典之华",
+          "type": "生之花",
+          "image": "/assets/genshin/set-parts/15049-0.png",
+          "url": "https://cdn.gachabase.net/gi/assets/2d58bee5b5b1824edf89884545b643e5.png",
+          "sourceName": "GachaBase · 原神游戏资源"
+        },
+        {
+          "name": "承命之翎",
+          "type": "死之羽",
+          "image": "/assets/genshin/set-parts/15049-1.png",
+          "url": "https://cdn.gachabase.net/gi/assets/165db1fff6d28cd1935429bc6a1bd5f3.png",
+          "sourceName": "GachaBase · 原神游戏资源"
+        },
+        {
+          "name": "含信之晷",
+          "type": "时之沙",
+          "image": "/assets/genshin/set-parts/15049-2.png",
+          "url": "https://cdn.gachabase.net/gi/assets/ae681cbef8d86e9559150b95724df8c1.png",
+          "sourceName": "GachaBase · 原神游戏资源"
+        },
+        {
+          "name": "坚贞之盏",
+          "type": "空之杯",
+          "image": "/assets/genshin/set-parts/15049-3.png",
+          "url": "https://cdn.gachabase.net/gi/assets/9d25c0d973692578b59053984cd728b9.png",
+          "sourceName": "GachaBase · 原神游戏资源"
+        },
+        {
+          "name": "公义之冕",
+          "type": "理之冠",
+          "image": "/assets/genshin/set-parts/15049-4.png",
+          "url": "https://cdn.gachabase.net/gi/assets/02d9f168e5c40d67fd143dd29b8146ac.png",
+          "sourceName": "GachaBase · 原神游戏资源"
+        }
+      ]
+    },
+    {
+      "id": "genshin-sets-15050",
+      "name": "遥天奉翠华引",
+      "image": "/assets/genshin/set-parts/15050-0.png",
+      "url": "https://cdn.gachabase.net/gi/assets/25be738264db60aa35af49bc255f36d7.png",
+      "sourceName": "GachaBase · 原神游戏资源",
+      "parts": [
+        {
+          "name": "尘露一捻",
+          "type": "生之花",
+          "image": "/assets/genshin/set-parts/15050-0.png",
+          "url": "https://cdn.gachabase.net/gi/assets/25be738264db60aa35af49bc255f36d7.png",
+          "sourceName": "GachaBase · 原神游戏资源"
+        },
+        {
+          "name": "清溪拾羽",
+          "type": "死之羽",
+          "image": "/assets/genshin/set-parts/15050-1.png",
+          "url": "https://cdn.gachabase.net/gi/assets/9900a1f8bb0b39db49b72bbee07c236c.png",
+          "sourceName": "GachaBase · 原神游戏资源"
+        },
+        {
+          "name": "玉漏眠迟",
+          "type": "时之沙",
+          "image": "/assets/genshin/set-parts/15050-2.png",
+          "url": "https://cdn.gachabase.net/gi/assets/9c41e974aaa7aa7d8ba2da3d79f512b2.png",
+          "sourceName": "GachaBase · 原神游戏资源"
+        },
+        {
+          "name": "韶景倾杯",
+          "type": "空之杯",
+          "image": "/assets/genshin/set-parts/15050-3.png",
+          "url": "https://cdn.gachabase.net/gi/assets/b661afaf106d3574001e1ae1410eb93f.png",
+          "sourceName": "GachaBase · 原神游戏资源"
+        },
+        {
+          "name": "晴云选冠",
+          "type": "理之冠",
+          "image": "/assets/genshin/set-parts/15050-4.png",
+          "url": "https://cdn.gachabase.net/gi/assets/74edb2dc0d381dd111c08ce6280b0b96.png",
+          "sourceName": "GachaBase · 原神游戏资源"
+        }
+      ]
+    }
+  ],
+  "fetchedAt": "2026-12-17T03:54:05.663Z"
+}

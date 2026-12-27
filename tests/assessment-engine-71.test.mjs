@@ -15,7 +15,7 @@ const row=(result,path)=>{const r=result.rows.find(r=>r.path===path);assert(r,`�
 const stars={conditional:{Vesna:{a0StellarRadiance:'ss'}}};
 
 test('7.1角色与五种导入武器有中文、Wiki素材及可计算的机制，计算不改写资料',()=>{
-  assert.match(calculatorVersion,/7\.1.*开发版/);
+  assert.match(calculatorVersion,/GO 10\.41\.0.*7\.3/);
   const newWeapons=['BeyondTheChrysalis','SilverLight','BreezeborneRefrain','WintersHeavyHeart','NewBough'];
   const roster=['Vesna','Vodyanitsa','Fischl'].map(key=>character(key));
   for(const [key,meta] of [...['Vesna','Vodyanitsa'].map(k=>[k,catalog.characters[k]]),...newWeapons.map(k=>[k,catalog.weapons[k]])]){
@@ -104,10 +104,10 @@ test('领唱与重唱的前后台门控、流荡风旋切换不叠加普通水�
 });
 
 test('原生界面展示新机制与六命伤害，条件启用后再取消能够恢复原数值',async()=>{
-  const previousDocument=globalThis.document;globalThis.document={activeElement:null};
+  const previousDocument=globalThis.document;globalThis.document={activeElement:null,querySelector:()=>null};
   try{
     const state=blankState();state.good=good([character('Vesna',6)]);let changed=0;
-    const pane={innerHTML:'',querySelectorAll:()=>[]};
+    const pane={innerHTML:'',querySelectorAll:()=>[],querySelector:()=>null,contains:()=>false};
     const workbench=createWorkbench({pane,readState:()=>state,readSelected:()=> 'Vesna',catalog,data,selectionHTML:()=>'',buildHTML:()=>'',changed:()=>changed++,toast:()=>{},selectCharacter:()=>{}});
     workbench.render();assert.match(pane.innerHTML,/翔风剑·变移伤害/);
     const original=row(workbench.getResult(),'skill.sword2SpiritDmg').average;

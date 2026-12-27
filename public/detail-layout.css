@@ -1,3 +1,41 @@
+/* 详情正文、技能和基础属性 */
+.effect-box p { white-space:pre-line; }
+.article .table-note { font-size:12px;line-height:1.85;color:#97a3b7; }
+.materials-stage h3 { font-size:13px;font-weight:500;color:#7b8aa2; }
+.signature-card span { color:#637ca5; }
+.detail-inline-actions { margin-top:12px; }
+.detail-inline-actions .subtle-action { margin-top:6px; }
+.detail-subtitle { font-size:13px;color:#8d9ab0;margin-bottom:10px; }
+.skill-card summary>span:first-child { min-width:0; }
+.skill-card summary { flex-wrap:wrap; }
+.skill-card .skill-type { white-space:nowrap; }
+.article a { overflow-wrap:anywhere; }
+.date-basis { color:#9aa6b9;font-size:11px;margin-top:6px; }
+.stats-fold>summary { cursor:pointer;color:#637fa8;background:#f6f8fc;border:1px solid var(--line);padding:13px 16px;border-radius:7px;font-size:13px; }
+.stats-fold[open]>summary { margin-bottom:12px; }
+.skill-layout-control { display:flex;justify-content:flex-end;margin-top:-37px;margin-bottom:15px;font-size:12px;color:#8996aa; }
+.skill-layout-control select { border:1px solid var(--line);border-radius:5px;padding:4px 9px;background:white;color:#6a7e9b; }
+.skill-grid { display:grid;grid-template-columns:repeat(var(--skill-columns),minmax(0,1fr));gap:13px;align-items:start; }
+.skill-grid .skill-card { margin:0;min-width:0; }
+.skill-group+.skill-group { margin-top:22px; }
+.skill-group>h3 { font-size:13px;color:#7385a0;font-weight:500;margin:0 0 11px; }
+.skill-values { margin-top:16px;border-top:1px solid var(--line); }
+.skill-values>summary { cursor:pointer;padding:12px 0 0!important;background:transparent!important;font-size:12px!important;color:#5f7cad;display:list-item!important; }
+.skill-values>summary:after { display:none; }
+.skill-values .skill-level-row { margin-top:14px; }
+.skill-values .data-table th,.skill-values .data-table td { padding:10px 12px; }
+.skill-body .description-text { font-size:14px;line-height:1.9; }
+@media (max-width:1000px) {
+  .skill-grid { grid-template-columns:repeat(min(2,var(--skill-columns)),minmax(0,1fr)); }
+}
+@media (max-width:650px) {
+  .skill-grid:not([data-responsive-columns]) { grid-template-columns:minmax(0,1fr); }
+  .skill-layout-control { margin-top:-36px;font-size:10px; }
+  .skill-layout-control select { font-size:10px;padding:3px 5px; }
+}
+.core-stats-summary { display:block;margin-top:6px;font-size:12px;color:#8292aa; }
+.core-stats-table td small { display:block;font-size:11px;color:#8795aa;margin-top:5px; }
+
 .sidebar-heading{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .material-inventory{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:#637c9e}
 .material-inventory a{margin-left:auto;font-size:12px}
@@ -11,29 +49,107 @@ html[data-sidebar=narrow] .sidebar-heading{flex-direction:column;gap:9px}
 html[data-sidebar=narrow] .sidebar-heading .brand{padding:0;flex:none}
 .detail-layout-control,.page-fold-controls{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;font-size:12px;color:#8594a9}
 .detail-layout-control{margin:0 0 12px}
-.detail-layout-control label{margin-right:auto;display:flex;gap:6px;align-items:center}
 .detail-layout-control select,.detail-layout-control button,.page-fold-controls button{border:1px solid var(--line);border-radius:5px;background:white;padding:4px 9px;color:#637c9e;font-size:12px;white-space:nowrap}
+.detail-column-menu { position: relative; }
+.detail-column-menu > summary {
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ui-label);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.detail-column-menu[open] > summary {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.detail-column-menu > label {
+  position: absolute;
+  top: calc(100% + 5px);
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--ui-shadow);
+  background: var(--surface);
+  color: var(--ui-label);
+  white-space: nowrap;
+}
 .page-fold-controls{margin:0 0 15px}
 .catalog-actions .page-fold-controls{margin:0;align-self:center}
 .catalog-actions .subtle-action{margin-top:0}
 .catalog-title{display:flex;align-items:center;gap:18px;flex-wrap:wrap;min-width:0}
 .catalog-title>strong{font-size:19px;white-space:nowrap}
 .catalog-title .history-view{display:flex}
-.catalog-workspace .configurable-grid[data-responsive-columns]{grid-template-columns:repeat(var(--columns),minmax(0,1fr))!important}
-.basic-table[data-responsive-columns]{grid-template-columns:repeat(var(--basic-columns),minmax(0,1fr))!important}
-.stat-grid[data-responsive-columns]{grid-template-columns:repeat(var(--stat-columns),minmax(0,1fr))!important}
+.basic-table[data-responsive-columns]{grid-template-columns:repeat(var(--basic-columns),minmax(0,1fr))}
 .banner-schedule{font-size:11px;color:#637c9e;background:#eef3fb;border:1px solid #dde6f3;border-radius:4px;padding:3px 6px;white-space:nowrap}
 .page-fold-controls>span{margin-right:3px;color:#99a6b8;font-size:11px}
-.facet-label{flex-basis:7em;width:auto!important;white-space:nowrap}
+
 .article .skill-layout-control{margin-top:0}
 .article .skill-grid{gap:10px;grid-template-columns:repeat(var(--skill-columns,2),minmax(0,1fr))}
 .article .skill-grid>.skill-card{margin:0}
 .skill-grid>.skill-card>summary{padding:12px 14px;gap:8px;align-items:center}
 .skill-grid>.skill-card>summary>span:first-child{flex:1;line-height:1.6}
+.skill-artwork{display:block;width:100%;height:auto;margin-top:12px;border-radius:8px}
 .skill-grid .skill-type{font-size:11px}
-.basic-table{grid-template-columns:repeat(var(--basic-columns,2),minmax(0,1fr));gap:1px;background:var(--line)}
-.basic-table .basic-field{border:0;min-width:0;padding:12px 14px}
-.basic-field span{min-width:0;overflow-wrap:anywhere}
+.basic-table {
+  display: grid;
+  overflow: hidden;
+  grid-template-columns: repeat(var(--basic-columns, 2), minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.basic-table .basic-field {
+  display: flex;
+  align-items: start;
+  font-size: 14px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 0;
+  outline: 1px solid #edf1f7;
+  background: var(--surface);
+}
+.basic-table .basic-field label {
+  flex-shrink: 0;
+  min-width: 55px;
+  color: #8f98a8;
+  font-size: 12px;
+}
+.basic-table .basic-field span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+@media (min-width: 1001px) {
+  .article section:has(> .detail-layout-control) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px 12px;
+  }
+  .article section:has(> .detail-layout-control) > h2 {
+    margin: 0;
+  }
+  .detail-layout-control { margin: 0; }
+  .detail-layout-control + :is(.basic-table, .skill-grid) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 1000px) {
+  .detail-column-menu > label { position: static; margin-top: 5px; }
+}
 .character-artwork .artwork-trigger{display:flex;width:100%;height:500px;min-height:320px;align-items:center;justify-content:center;padding:12px;background:none;border:0;cursor:zoom-in}
 .artwork-preview{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:radial-gradient(ellipse at center,#e9edf4,#cfd8e5);overflow:hidden}
 .artwork-preview::backdrop{background:#cfd8e5}
@@ -68,7 +184,8 @@ body.artwork-preview-open{overflow:hidden}
   .article .skill-grid{grid-template-columns:repeat(min(2,var(--skill-columns,2)),minmax(0,1fr))}
 }
 @media(max-width:650px){
-  .article .skill-grid,.basic-table,.entry-source-results{grid-template-columns:minmax(0,1fr)!important}
+  .article .skill-grid:not([data-responsive-columns]),.basic-table:not([data-responsive-columns]),.entry-source-results{grid-template-columns:minmax(0,1fr)}
+  .basic-table .basic-field { font-size: 13px; }
   .detail-layout-control{justify-content:flex-start}
   .detail-layout-control button,.page-fold-controls button{font-size:11px;padding:4px 7px}
   .character-artwork .artwork-trigger{height:360px;min-height:0;padding:8px}
@@ -76,7 +193,7 @@ body.artwork-preview-open{overflow:hidden}
   .equipment-card{--equipment-padding:15px}
 }
 
-.article .skill-grid[data-responsive-columns]{grid-template-columns:repeat(var(--skill-columns),minmax(0,1fr))!important}
+.article .skill-grid[data-responsive-columns]{grid-template-columns:repeat(var(--skill-columns),minmax(0,1fr))}
 
 .skill-terms{margin-top:12px;border-top:1px solid #e6ebf3;padding-top:10px}.skill-terms>summary{font-size:12px;color:#6281ab}.skill-term{margin:8px 0;border:1px solid #e6ebf3;border-radius:7px;padding:8px 10px}.skill-term>summary{font-size:13px;font-weight:600}.skill-term .description-text{margin:10px 0;font-size:13px}.term-origin{font-size:11px;color:#8b99b0}
 .skill-term-reference{display:inline;border:0;padding:0;background:none;font:inherit;color:#466ed1;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}.skill-term-reference:hover,.skill-term-reference:focus-visible{color:#264daf;text-decoration-style:solid}
@@ -151,3 +268,14 @@ html:has(.character-calc-weapon-dialog[open]){overflow:hidden}
 .material-route-field{display:flex;gap:12px;font-size:12px;line-height:1.8}.material-route-field>span{flex:0 0 4em;color:var(--muted,#7c8da5)}
 .material-route-field>strong{font-weight:400;overflow-wrap:anywhere;min-width:0}.material-route-levels{margin-top:9px}
 .material-route-levels>summary{font-size:12px;color:var(--accent);cursor:pointer}.material-route-levels .data-table-wrap{margin-top:9px}
+
+.linked-weapons,.linked-weapons a,.up-track {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.linked-weapons {font-size:14px;margin-top:8px}
+.linked-weapons a {gap:5px;color:var(--accent);font-weight:650}
+.linked-weapons img {width:32px;height:32px;object-fit:contain}
+.up-summary {margin:14px 0 8px;font-size:14px}
+.up-track {padding:0;list-style:none;margin:12px 0;align-items:stretch}
+.up-track li {border-top:2px solid var(--accent,currentColor);min-width:116px}
+.up-track a {display:grid;gap:4px;padding:9px 6px;font-size:14px}
+.up-track small,.up-track time {color:var(--muted)}
+.up-track a:hover,.linked-weapons a:hover {text-decoration:underline}

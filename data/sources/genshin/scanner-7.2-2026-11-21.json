@@ -1,0 +1,42 @@
+{
+  "version": "7.2.0",
+  "updatedAt": "2026-11-21T10:14:27.823055+00:00",
+  "scanner": {
+    "name": "Inventory Kamera",
+    "release": "v1.4.5",
+    "assemblyVersion": "1.4.5.20986",
+    "releaseUrl": "https://github.com/taiwenlee/Inventory_Kamera/releases/tag/v1.4.5",
+    "exeSha256": "86397871306b790fb5076c028593b0e4aadc13ee7a6812d7a437c0539be5819b"
+  },
+  "upstream": {
+    "repository": "https://gitlab.com/Dimbreath/AnimeGameData2",
+    "commit": "a311cd77d7dafbd2bedc7d3cac4e986c6125b586",
+    "url": "https://gitlab.com/Dimbreath/AnimeGameData2/-/commit/a311cd77d7dafbd2bedc7d3cac4e986c6125b586"
+  },
+  "method": "原版 Inventory Kamera v1.4.5 内置资料更新，输出原样同步",
+  "targets": [
+    "原神库存扫描器/中文界面预览/inventorylists",
+    "原神库存扫描器/v1.4.5/inventorylists"
+  ],
+  "files": {
+    "characters.json": {
+      "sha256": "015eb4586878f280c1c0954df25abb736f8b8a960899a0ea5a3d927af366512e",
+      "entries": 123
+    },
+    "weapons.json": {
+      "sha256": "0ce2f7ba54292e8fd2121b7f38c524115fc45088090d7ce65952d875e503a924",
+      "entries": 266
+    },
+    "artifacts.json": {
+      "sha256": "3d58182970620f2fb276db5ab3362ac5ce50e9a6d7a16154953581accc1089dc",
+      "entries": 63
+    },
+    "materials.json": {
+      "sha256": "d925013aca4f70b5b4e6ca4b0b7d113b28535722a9578d0666fc95e01176fd79",
+      "entries": 779
+    },
+    "version.txt": {
+      "sha256": "3d0b10f4bb0dea69f8bc1ce2c10c6b275a6d2fe95810dadec9d6aaefaa218189"
+    }
+  }
+}

@@ -55,6 +55,77 @@ export function getSubstatRolls(
   )
 }
 
+// The roll table contains only one representative per roll count, which may
+// not include a known initial roll. Enumerate complete sequences using the
+// same float32 arithmetic as the table generator, retaining one representative
+// for each initial tier and roll count.
+export function getSubstatRollsByInitial(
+  substatKey: SubstatKey,
+  substatValue: number,
+  rarity: ArtifactRarity,
+  initialValue?: number
+): number[][] {
+  const tableRolls = getSubstatRolls(substatKey, substatValue, rarity)
+  if (!tableRolls.length) return []
+
+  const unit = getUnitStr(substatKey)
+  const rawTiers = allStats.art.sub[rarity][substatKey]
+  const tiers = rawTiers.map((roll) =>
+    unit === '%' ? Math.fround(Math.fround(roll) * 100) : roll
+  )
+  const rollValues = getSubstatValuesPercent(substatKey, rarity)
+  const display = (value: number) =>
+    unit === '%'
+      ? (Math.round(Math.fround(value * 10)) / 10).toFixed(1)
+      : Math.round(value).toFixed(0)
+  const target = artDisplayValue(substatValue, unit)
+  const initialTarget =
+    initialValue === undefined ? undefined : artDisplayValue(initialValue, unit)
+  const lengths = new Set(tableRolls.map((roll) => roll.length))
+  const maxRolls = Math.max(...lengths)
+  const representatives = new Map<
+    string,
+    { rolls: number[]; fastMatch: boolean }
+  >()
+  const sequence: number[] = []
+
+  const visit = (sum: number, fastSum: number, initialIndex: number) => {
+    if (lengths.has(sequence.length) && display(sum) === target) {
+      const id = `${initialIndex},${sequence.length}`
+      const fastMatch = artDisplayValue(fastSum, unit) === target
+      const previous = representatives.get(id)
+      if (!previous || (fastMatch && !previous.fastMatch))
+        representatives.set(id, { rolls: [...sequence], fastMatch })
+    }
+    if (sequence.length === maxRolls) return
+    tiers.forEach((tier, i) => {
+      sequence.push(rollValues[i])
+      visit(Math.fround(sum + tier), fastSum + rollValues[i], initialIndex)
+      sequence.pop()
+    })
+  }
+
+  tiers.forEach((tier, i) => {
+    const sum = Math.fround(tier)
+    if (initialTarget !== undefined && display(sum) !== initialTarget) return
+    sequence.push(rollValues[i])
+    visit(sum, rollValues[i], i)
+    sequence.pop()
+  })
+  return [...representatives.values()].map(({ rolls }) => rolls)
+}
+
+// Sorts substat rolls for display; keeps initial value first if it exists.
+export function sortedSubstatRolls(
+  rolls: readonly number[],
+  hasInitialValue: boolean
+): number[] {
+  if (!hasInitialValue || rolls.length <= 1)
+    return [...rolls].sort((a, b) => a - b)
+  const [initial, ...rest] = rolls
+  return [initial, ...rest.sort((a, b) => a - b)]
+}
+
 export function getSubstatSummedRolls(
   rarity: ArtifactRarity,
   key: SubstatKey
@@ -172,6 +243,15 @@ const maxSubstatRollEfficiency = objKeyMap(allArtifactRarityKeys, (rarity) =>
   )
 )
 
+/**
+ * Computes the current and maximum possible substat efficiency ("Roll Value")
+ * of an artifact, relative to the given `filter` of useful substat keys.
+ *
+ * `currentEfficiency` sums the efficiency of the substats that already match
+ * the filter. `maxEfficiency` additionally counts the remaining upgrades as
+ * if they all roll into matched (or unlockable, filter-matched) slots. An
+ * unactivated substat is only counted when its key is selected by the filter.
+ */
 export function getArtifactEfficiency(
   artifact: IArtifact,
   filter: Set<SubstatKey> = new Set(allSubstatKeys)
@@ -188,11 +268,24 @@ export function getArtifactEfficiency(
   )
 
   const rollsRemaining = getRollsRemaining(level, rarity)
-  const emptySlotCount = substats.filter((s) => !s.key).length
+  // An unactivated substat (the dimmed 4th line of an artifact below +4) is
+  // stored outside of `substats`, but it still occupies the fourth substat
+  // slot: the slot is not empty, since the line already has a known key and
+  // can never be unlocked into a different stat.
+  const hasUnactivatedSubstat = !!unactivatedSubstats?.some(({ key }) => key)
+  const emptySlotCount = Math.max(
+    0,
+    substats.filter((s) => !s.key).length - (hasUnactivatedSubstat ? 1 : 0)
+  )
 
-  const matchedSlotCount = substats.filter(
-    (s) => s.key && filter.has(s.key)
-  ).length
+  const matchedUnactivatedSubstat =
+    hasUnactivatedSubstat &&
+    unactivatedSubstats!.some(({ key }) => key && filter.has(key))
+      ? 1
+      : 0
+  const matchedSlotCount =
+    substats.filter((s) => s.key && filter.has(s.key)).length +
+    matchedUnactivatedSubstat
   const unusedFilterCount =
     filter.size -
     matchedSlotCount -
@@ -200,8 +293,12 @@ export function getArtifactEfficiency(
   const unactivatedSubstatRoll =
     unactivatedSubstats?.filter((s) => s.key).length ?? 0
 
-  let maxEfficiency =
-    currentEfficiency + (artifactMeta.unactivatedSubstats[0]?.efficiency ?? 0)
+  let maxEfficiency = currentEfficiency
+  // The value of the unactivated substat only counts towards max efficiency
+  // when its stat is selected by the filter.
+  const unactivatedSubstatKey = unactivatedSubstats?.find(({ key }) => key)?.key
+  if (unactivatedSubstatKey && filter.has(unactivatedSubstatKey))
+    maxEfficiency += artifactMeta.unactivatedSubstats[0]?.efficiency ?? 0
   const maxRollEff = maxSubstatRollEfficiency[rarity]
   // Rolls into good empty slots, assuming max-level artifacts have no empty slots
   maxEfficiency += maxRollEff * Math.min(emptySlotCount, unusedFilterCount)

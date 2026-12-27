@@ -11,6 +11,7 @@
     "start": "node --disable-warning=ExperimentalWarning scripts/launch.mjs",
     "serve": "node --disable-warning=ExperimentalWarning server.mjs",
     "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.mjs",
+    "check:game": "node --disable-warning=ExperimentalWarning scripts/check-game-update.mjs",
     "test:list": "node scripts/test-groups.mjs --list",
     "test:search": "node scripts/test-groups.mjs search",
     "test:catalog": "node scripts/test-groups.mjs catalog",

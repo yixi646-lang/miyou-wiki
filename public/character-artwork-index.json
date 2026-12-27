@@ -119,9 +119,13 @@
     "genshin-characters-10000131": "/assets/genshin/artwork/10000131.webp",
     "genshin-characters-10000132": "/assets/genshin/artwork/10000132.webp",
     "genshin-characters-10000133": "/assets/genshin/artwork/10000133.webp",
+    "genshin-characters-10000136": "/assets/genshin/artwork/10000136.webp",
+    "genshin-characters-10000137": "/assets/genshin/artwork/10000137.webp",
     "genshin-characters-10000140": "/assets/genshin/artwork/10000140.webp",
     "genshin-characters-10000143": "/assets/genshin/artwork/10000143.webp",
+    "genshin-characters-10000147": "/assets/genshin/artwork/10000147.png",
     "genshin-characters-10000148": "/assets/genshin/artwork/10000148.webp",
+    "genshin-characters-10000149": "/assets/genshin/artwork/10000149.png",
     "genshin-characters-10000150": "/assets/genshin/artwork/10000150.webp",
     "starrail-characters-1001": "/assets/starrail/artwork/1001.webp",
     "starrail-characters-1002": "/assets/starrail/artwork/1002.webp",
@@ -209,8 +213,11 @@
     "starrail-characters-1508": "/assets/starrail/artwork/1508.webp",
     "starrail-characters-1509": "/assets/starrail/artwork/1509.webp",
     "starrail-characters-1510": "/assets/starrail/artwork/1510.webp",
+    "starrail-characters-1511": "/assets/starrail/artwork/1511.webp",
     "starrail-characters-1512": "/assets/starrail/artwork/1512.webp",
     "starrail-characters-1513": "/assets/starrail/artwork/1513.webp",
+    "starrail-characters-1514": "/assets/starrail/artwork/1514.webp",
+    "starrail-characters-1515": "/assets/starrail/artwork/1515.webp",
     "starrail-characters-8001": "/assets/starrail/artwork/8001.webp",
     "starrail-characters-8002": "/assets/starrail/artwork/8002.webp",
     "starrail-characters-8003": "/assets/starrail/artwork/8003.webp",
@@ -279,14 +286,15 @@
     "zenless-characters-1571": "/assets/zenless/characters/1571.webp",
     "zenless-characters-1581": "/assets/zenless/characters/1581.webp",
     "zenless-characters-1591": "/assets/zenless/characters/1591.webp",
+    "zenless-characters-1601": "/assets/zenless/characters/1601.webp",
     "zenless-characters-1611": "/assets/zenless/characters/1611.webp",
     "zenless-characters-1621": "/assets/zenless/characters/1621.webp",
     "zenless-characters-1631": "/assets/zenless/characters/1631.webp",
     "zenless-characters-1641": "/assets/zenless/characters/1641.webp",
+    "zenless-characters-1651": "/assets/zenless/characters/1651.webp",
+    "zenless-characters-1661": "/assets/zenless/characters/1661.webp",
     "zenless-artwork-belle": "/assets/zenless/artwork-skins/belle-skin-01.png",
-    "zenless-artwork-wise": "/assets/zenless/artwork-skins/wise-skin-01.png",
-    "genshin-characters-10000136": "/assets/genshin/artwork/10000136.webp",
-    "genshin-characters-10000137": "/assets/genshin/artwork/10000137.webp"
+    "zenless-artwork-wise": "/assets/zenless/artwork-skins/wise-skin-01.png"
   },
   "variants": {
     "genshin-characters-10000002": [
@@ -1049,6 +1057,19 @@
         "type": "skin"
       }
     ],
+    "starrail-characters-1502": [
+      {
+        "key": "main",
+        "label": "主立绘",
+        "image": "/assets/starrail/artwork/1502.webp"
+      },
+      {
+        "key": "skin-01",
+        "label": "皮肤·时若浮光",
+        "image": "/assets/starrail/artwork-skins/1502-skin-01.webp",
+        "type": "skin"
+      }
+    ],
     "starrail-characters-1505": [
       {
         "key": "main",
@@ -1059,6 +1080,19 @@
         "key": "skin-01",
         "label": "皮肤·月待花时",
         "image": "/assets/starrail/artwork-skins/1505-skin-01.png",
+        "type": "skin"
+      }
+    ],
+    "starrail-characters-1511": [
+      {
+        "key": "main",
+        "label": "主立绘",
+        "image": "/assets/starrail/artwork/1511.webp"
+      },
+      {
+        "key": "skin-01",
+        "label": "皮肤·群星乐透",
+        "image": "/assets/starrail/artwork-skins/1511-skin-01.png",
         "type": "skin"
       }
     ],
@@ -1345,6 +1379,41 @@
         "type": "skin"
       }
     ],
+    "zenless-characters-1601": [
+      {
+        "key": "main",
+        "label": "主立绘",
+        "image": "/assets/zenless/characters/1601.webp"
+      },
+      {
+        "key": "lindverne",
+        "label": "林德薇恩·挽昼",
+        "image": "/assets/zenless/artwork-extra/1601-lindverne.png"
+      },
+      {
+        "key": "dracaene",
+        "label": "德蕾琪娜·挽昼",
+        "image": "/assets/zenless/artwork-extra/1601-dracaene.png"
+      },
+      {
+        "key": "skin-3116011",
+        "label": "晴夜闲游·艾尔妲",
+        "image": "/assets/zenless/artwork-extra/1601-3116011.webp",
+        "type": "skin"
+      },
+      {
+        "key": "skin-3116011-lindverne",
+        "label": "晴夜闲游·林德薇恩",
+        "image": "/assets/zenless/artwork-extra/1601-lindverne-3116011.png",
+        "type": "skin"
+      },
+      {
+        "key": "skin-3116011-dracaene",
+        "label": "晴夜闲游·德蕾琪娜",
+        "image": "/assets/zenless/artwork-extra/1601-dracaene-3116011.png",
+        "type": "skin"
+      }
+    ],
     "zenless-characters-1631": [
       {
         "key": "main",
@@ -1374,6 +1443,19 @@
         "key": "skin-3116412",
         "label": "空想症候",
         "image": "/assets/zenless/artwork-extra/1641-3116412.webp",
+        "type": "skin"
+      }
+    ],
+    "zenless-characters-1661": [
+      {
+        "key": "main",
+        "label": "主立绘",
+        "image": "/assets/zenless/characters/1661.webp"
+      },
+      {
+        "key": "skin-3116611",
+        "label": "银河律动",
+        "image": "/assets/zenless/artwork-extra/1661-3116611.webp",
         "type": "skin"
       }
     ],

@@ -112,7 +112,7 @@ export async function mountUnifiedSearch({
   if (!query.trim()) {
     root.innerHTML =
       heading +
-      '<div class="panel empty">输入名称、别名、版本号或关键词，搜索已收录的资料。</div>';
+      '<div class="panel empty">输入名称、别名、版本或关键词</div>';
     return;
   }
   root.innerHTML = heading + '<div class="panel loading">正在搜索…</div>';
@@ -356,7 +356,7 @@ export async function mountUnifiedSearch({
           return `<section class="panel search-card-group ${category === "artwork" ? "artwork-gallery-root" : ""}" data-game="${game}" data-search-category="${category}"><div class="search-group-heading"><h2>${scope === "all" ? escape(GAMES[game].short) + " · " : ""}${escape(title)} <small>${detail}</small></h2><label>每行 <select data-layout-key="${layoutKey}" aria-label="${escape(GAMES[game].short + " " + title)}每行数量">${columnOptions(setting, max)}</select></label></div><div class="${className}" ${gridLayout(layoutKey, base, { max, minCell })}>${cards}</div>${limit < items.length ? `<button type="button" class="subtle-action" data-search-more="${key}">显示更多（剩余 ${items.length - limit}${category === "artwork" ? " 位角色" : category === "banners" ? " 组" : " 项"}）</button>` : ""}</section>`;
         })
         .join("") ||
-      '<div class="panel empty">没有匹配的资料，试试其他关键词或资料类别。</div>';
+      '<div class="panel empty">没有匹配的资料。</div>';
   }
   root.addEventListener("click", (event) => {
     const choice = event.target.closest("[data-artwork-choice]");

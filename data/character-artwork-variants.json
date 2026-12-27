@@ -770,6 +770,102 @@
           "url": "https://static.nanoka.cc/assets/zzz/IconRole1641_02.webp"
         }
       }
+    ],
+    "starrail-characters-1511": [
+      {
+        "key": "skin-01",
+        "label": "皮肤·群星乐透",
+        "image": "/assets/starrail/artwork-skins/1511-skin-01.png",
+        "type": "skin",
+        "source": {
+          "name": "Gachabase · 正式服 4.7 时装立绘",
+          "url": "https://hsr.gachabase.net/characters/1511/aeon-aha/release/4.7.0/17128178?lang=chs",
+          "imageUrl": "https://cdn.gachabase.net/hsr/assets/44128d83f45f0c28615b49b4ba030e9f.png"
+        }
+      }
+    ],
+    "zenless-characters-1601": [
+      {
+        "key": "lindverne",
+        "label": "林德薇恩·挽昼",
+        "image": "/assets/zenless/artwork-extra/1601-lindverne.png",
+        "source": {
+          "name": "Bangumi · 林德薇恩角色立绘",
+          "url": "https://bgm.tv/character/213320",
+          "imageUrl": "https://lain.bgm.tv/pic/crt/l/9e/fa/213320_crt_FiRpf.jpg",
+          "originalImage": "/assets/zenless/artwork-extra/1601-lindverne.jpg",
+          "note": "白底立绘去背景，处理为透明 PNG。"
+        }
+      },
+      {
+        "key": "dracaene",
+        "label": "德蕾琪娜·挽昼",
+        "image": "/assets/zenless/artwork-extra/1601-dracaene.png",
+        "source": {
+          "name": "Bangumi · 德蕾琪娜角色立绘",
+          "url": "https://bgm.tv/character/210069",
+          "imageUrl": "https://lain.bgm.tv/pic/crt/l/94/46/210069_crt_zGIM0.jpg",
+          "originalImage": "/assets/zenless/artwork-extra/1601-dracaene.jpg",
+          "note": "白底立绘去背景，处理为透明 PNG。"
+        }
+      },
+      {
+        "key": "skin-3116011",
+        "type": "skin",
+        "label": "晴夜闲游·艾尔妲",
+        "image": "/assets/zenless/artwork-extra/1601-3116011.webp",
+        "source": {
+          "name": "Nanoka · 3.4正式版游戏资源",
+          "url": "https://static.nanoka.cc/assets/zzz/IconRole1601_01.webp"
+        }
+      },
+      {
+        "key": "skin-3116011-lindverne",
+        "type": "skin",
+        "label": "晴夜闲游·林德薇恩",
+        "image": "/assets/zenless/artwork-extra/1601-lindverne-3116011.png",
+        "source": {
+          "name": "Gachabase · 正式服 3.4 林德薇恩时装立绘",
+          "url": "https://zzz.gachabase.net/agents/1601/sunbringer/release?lang=chs",
+          "imageUrl": "https://cdn.gachabase.net/zzz/assets/fc653178d9b54dbc5567cb4a6e55466e.png"
+        }
+      },
+      {
+        "key": "skin-3116011-dracaene",
+        "type": "skin",
+        "label": "晴夜闲游·德蕾琪娜",
+        "image": "/assets/zenless/artwork-extra/1601-dracaene-3116011.png",
+        "source": {
+          "name": "Gachabase · 正式服 3.4 德蕾琪娜时装立绘",
+          "url": "https://zzz.gachabase.net/agents/1601/sunbringer/release?lang=chs",
+          "imageUrl": "https://cdn.gachabase.net/zzz/assets/c5fc8059c827d27bf3b6792aba6bfcef.png"
+        }
+      }
+    ],
+    "zenless-characters-1661": [
+      {
+        "key": "skin-3116611",
+        "type": "skin",
+        "label": "银河律动",
+        "image": "/assets/zenless/artwork-extra/1661-3116611.webp",
+        "source": {
+          "name": "Nanoka · 3.4正式版游戏资源",
+          "url": "https://static.nanoka.cc/assets/zzz/IconRole1661_01.webp"
+        }
+      }
+    ],
+    "starrail-characters-1502": [
+      {
+        "key": "skin-01",
+        "label": "皮肤·时若浮光",
+        "image": "/assets/starrail/artwork-skins/1502-skin-01.webp",
+        "type": "skin",
+        "source": {
+          "name": "BWIKI · 时若浮光",
+          "url": "https://wiki.biligame.com/sr/%E6%97%B6%E8%8B%A5%E6%B5%AE%E5%85%89",
+          "imageUrl": "https://patchwiki.biligame.com/images/sr/e/ec/mymfh0tjpuxpytnm2v324vptttlyb2t.png"
+        }
+      }
     ]
   },
   "galleryEntries": [

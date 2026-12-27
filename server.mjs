@@ -1,3 +1,4 @@
+import { buildEffects } from "./shared/effect-index.mjs";
 import {
   createPublicJSONCache,
   staticCacheHeaders,
@@ -341,6 +342,11 @@ const server = http.createServer(async (req, res) => {
           entries: gameSummaries(game),
         }),
       );
+    }
+    if (url.pathname === "/api/effect-index" && ["GET","HEAD"].includes(req.method)) {
+      const game = url.searchParams.get("game");
+      if (!Object.hasOwn(GAMES,game)) throw Error("请选择有效的游戏。");
+      return publicJSON(req,res,"effects:"+game,library.signature(game),()=>buildEffects(library.all(game)));
     }
     if (
       url.pathname === "/api/research-index" &&

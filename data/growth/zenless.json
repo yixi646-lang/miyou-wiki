@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "game": "zenless",
-  "version": "3.3",
-  "fetchedAt": "2026-10-22T12:54:54.289Z",
+  "version": "3.4",
+  "fetchedAt": "2026-12-02T15:44:30.491Z",
   "profiles": {
     "zenless-characters-1011": {
       "id": "zenless-characters-1011",
@@ -27038,12 +27038,70 @@
               }
             ]
           ]
+        },
+        {
+          "id": "potential",
+          "name": "潜能影像",
+          "group": "潜能影像",
+          "min": 0,
+          "max": 6,
+          "labels": [
+            "未激发",
+            "憧憬的轮廓 I",
+            "憧憬的轮廓 II",
+            "憧憬的轮廓 III",
+            "憧憬的轮廓 IV",
+            "憧憬的轮廓 V",
+            "憧憬的轮廓 VI"
+          ],
+          "steps": [
+            [
+              {
+                "id": "zenless-materials-20133",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-20133",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-20133",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-20133",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-20133",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-20133",
+                "count": 1
+              }
+            ]
+          ]
         }
       ],
       "sources": [
         {
           "name": "Nanoka · 正式版养成数据",
           "url": "https://static.nanoka.cc/zzz/3.2/zh/character/1331.json"
+        },
+        {
+          "name": "Nanoka · 3.4正式版代理人",
+          "url": "https://static.nanoka.cc/zzz/3.4/zh/character/1331.json"
         }
       ],
       "xp": [
@@ -32120,12 +32178,70 @@
               }
             ]
           ]
+        },
+        {
+          "id": "potential",
+          "name": "潜能影像",
+          "group": "潜能影像",
+          "min": 0,
+          "max": 6,
+          "labels": [
+            "未激发",
+            "猛虎下山 I",
+            "猛虎下山 II",
+            "猛虎下山 III",
+            "猛虎下山 IV",
+            "猛虎下山 V",
+            "猛虎下山 VI"
+          ],
+          "steps": [
+            [
+              {
+                "id": "zenless-materials-20139",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-20139",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-20139",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-20139",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-20139",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-20139",
+                "count": 1
+              }
+            ]
+          ]
         }
       ],
       "sources": [
         {
           "name": "Nanoka · 正式版养成数据",
           "url": "https://static.nanoka.cc/zzz/3.2/zh/character/1391.json"
+        },
+        {
+          "name": "Nanoka · 3.4正式版代理人",
+          "url": "https://static.nanoka.cc/zzz/3.4/zh/character/1391.json"
         }
       ],
       "xp": [
@@ -67555,6 +67671,2985 @@
         35600,
         37200
       ]
+    },
+    "zenless-characters-1601": {
+      "id": "zenless-characters-1601",
+      "entryId": "zenless-characters-1601",
+      "name": "挽昼",
+      "category": "characters",
+      "element": "燎源",
+      "type": "锋御",
+      "rarity": 5,
+      "minLevel": 1,
+      "maxLevel": 60,
+      "caps": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60
+      ],
+      "currencyId": "zenless-materials-10",
+      "currencyPerExp": 0,
+      "expItem": {
+        "id": "zenless-materials-300003",
+        "value": 3000
+      },
+      "tracks": [
+        {
+          "id": "basic",
+          "name": "普通攻击",
+          "group": "技能",
+          "min": 1,
+          "max": 12,
+          "steps": [
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 2000
+              },
+              {
+                "id": "zenless-materials-100111",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 3000
+              },
+              {
+                "id": "zenless-materials-100111",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 6000
+              },
+              {
+                "id": "zenless-materials-100121",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 9000
+              },
+              {
+                "id": "zenless-materials-100121",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 12000
+              },
+              {
+                "id": "zenless-materials-100121",
+                "count": 4
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 18000
+              },
+              {
+                "id": "zenless-materials-100121",
+                "count": 6
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 45000
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 5
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 67500
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 8
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 90000
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 10
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 112500
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 12
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 135000
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 15
+              },
+              {
+                "id": "zenless-materials-100941",
+                "count": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "dodge",
+          "name": "闪避",
+          "group": "技能",
+          "min": 1,
+          "max": 12,
+          "steps": [
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 2000
+              },
+              {
+                "id": "zenless-materials-100111",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 3000
+              },
+              {
+                "id": "zenless-materials-100111",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 6000
+              },
+              {
+                "id": "zenless-materials-100121",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 9000
+              },
+              {
+                "id": "zenless-materials-100121",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 12000
+              },
+              {
+                "id": "zenless-materials-100121",
+                "count": 4
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 18000
+              },
+              {
+                "id": "zenless-materials-100121",
+                "count": 6
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 45000
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 5
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 67500
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 8
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 90000
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 10
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 112500
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 12
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 135000
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 15
+              },
+              {
+                "id": "zenless-materials-100941",
+                "count": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "special",
+          "name": "特殊技",
+          "group": "技能",
+          "min": 1,
+          "max": 12,
+          "steps": [
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 2000
+              },
+              {
+                "id": "zenless-materials-100111",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 3000
+              },
+              {
+                "id": "zenless-materials-100111",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 6000
+              },
+              {
+                "id": "zenless-materials-100121",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 9000
+              },
+              {
+                "id": "zenless-materials-100121",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 12000
+              },
+              {
+                "id": "zenless-materials-100121",
+                "count": 4
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 18000
+              },
+              {
+                "id": "zenless-materials-100121",
+                "count": 6
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 45000
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 5
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 67500
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 8
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 90000
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 10
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 112500
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 12
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 135000
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 15
+              },
+              {
+                "id": "zenless-materials-100941",
+                "count": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "chain",
+          "name": "连携技 / 终结技",
+          "group": "技能",
+          "min": 1,
+          "max": 12,
+          "steps": [
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 2000
+              },
+              {
+                "id": "zenless-materials-100111",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 3000
+              },
+              {
+                "id": "zenless-materials-100111",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 6000
+              },
+              {
+                "id": "zenless-materials-100121",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 9000
+              },
+              {
+                "id": "zenless-materials-100121",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 12000
+              },
+              {
+                "id": "zenless-materials-100121",
+                "count": 4
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 18000
+              },
+              {
+                "id": "zenless-materials-100121",
+                "count": 6
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 45000
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 5
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 67500
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 8
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 90000
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 10
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 112500
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 12
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 135000
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 15
+              },
+              {
+                "id": "zenless-materials-100941",
+                "count": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "assist",
+          "name": "支援技",
+          "group": "技能",
+          "min": 1,
+          "max": 12,
+          "steps": [
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 2000
+              },
+              {
+                "id": "zenless-materials-100111",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 3000
+              },
+              {
+                "id": "zenless-materials-100111",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 6000
+              },
+              {
+                "id": "zenless-materials-100121",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 9000
+              },
+              {
+                "id": "zenless-materials-100121",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 12000
+              },
+              {
+                "id": "zenless-materials-100121",
+                "count": 4
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 18000
+              },
+              {
+                "id": "zenless-materials-100121",
+                "count": 6
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 45000
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 5
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 67500
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 8
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 90000
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 10
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 112500
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 12
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 135000
+              },
+              {
+                "id": "zenless-materials-100131",
+                "count": 15
+              },
+              {
+                "id": "zenless-materials-100941",
+                "count": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "core",
+          "name": "核心技",
+          "group": "核心技",
+          "min": 0,
+          "max": 6,
+          "labels": [
+            "未强化",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "steps": [
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 5000
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 12000
+              },
+              {
+                "id": "zenless-materials-110517",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 28000
+              },
+              {
+                "id": "zenless-materials-110517",
+                "count": 4
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 60000
+              },
+              {
+                "id": "zenless-materials-110012",
+                "count": 2
+              },
+              {
+                "id": "zenless-materials-110517",
+                "count": 9
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 100000
+              },
+              {
+                "id": "zenless-materials-110012",
+                "count": 3
+              },
+              {
+                "id": "zenless-materials-110517",
+                "count": 15
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 200000
+              },
+              {
+                "id": "zenless-materials-110012",
+                "count": 4
+              },
+              {
+                "id": "zenless-materials-110517",
+                "count": 30
+              }
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Nanoka · 3.4正式版代理人",
+          "url": "https://static.nanoka.cc/zzz/3.4/zh/character/1601.json"
+        }
+      ],
+      "xp": [
+        50,
+        150,
+        250,
+        400,
+        600,
+        800,
+        1000,
+        1250,
+        1500,
+        1800,
+        1935,
+        2065,
+        2200,
+        2335,
+        2465,
+        2600,
+        2735,
+        2865,
+        3000,
+        4680,
+        4975,
+        5265,
+        5560,
+        5855,
+        6145,
+        6440,
+        6735,
+        7025,
+        7320,
+        10800,
+        11400,
+        12000,
+        12600,
+        13200,
+        13800,
+        14400,
+        15000,
+        15600,
+        16200,
+        17100,
+        18300,
+        19500,
+        20700,
+        21900,
+        23100,
+        24300,
+        25500,
+        26700,
+        27900,
+        34200,
+        36600,
+        39000,
+        41400,
+        43800,
+        46200,
+        48600,
+        51000,
+        53400,
+        55800
+      ],
+      "ascensions": [
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 24000
+          },
+          {
+            "id": "zenless-materials-100217",
+            "count": 4
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 56000
+          },
+          {
+            "id": "zenless-materials-100227",
+            "count": 12
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 120000
+          },
+          {
+            "id": "zenless-materials-100227",
+            "count": 20
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 200000
+          },
+          {
+            "id": "zenless-materials-100237",
+            "count": 10
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 400000
+          },
+          {
+            "id": "zenless-materials-100237",
+            "count": 20
+          }
+        ]
+      ]
+    },
+    "zenless-weapons-14160": {
+      "id": "zenless-weapons-14160",
+      "entryId": "zenless-weapons-14160",
+      "name": "蜃炎梦火",
+      "category": "weapons",
+      "element": null,
+      "type": "锋御",
+      "rarity": 5,
+      "minLevel": 0,
+      "maxLevel": 60,
+      "caps": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60
+      ],
+      "currencyId": "zenless-materials-10",
+      "currencyPerExp": 0,
+      "expItem": {
+        "id": "zenless-materials-301003",
+        "value": 3000
+      },
+      "tracks": [],
+      "sources": [
+        {
+          "name": "Nanoka · 3.4正式版音擎",
+          "url": "https://static.nanoka.cc/zzz/3.4/zh/weapon/14160.json"
+        }
+      ],
+      "xp": [
+        50,
+        100,
+        150,
+        200,
+        300,
+        400,
+        500,
+        600,
+        750,
+        950,
+        1200,
+        1290,
+        1380,
+        1465,
+        1555,
+        1640,
+        1735,
+        1825,
+        1910,
+        2000,
+        3120,
+        3315,
+        3510,
+        3705,
+        3900,
+        4100,
+        4295,
+        4490,
+        4685,
+        4880,
+        7200,
+        7600,
+        8000,
+        8400,
+        8800,
+        9200,
+        9600,
+        10000,
+        10400,
+        10800,
+        11400,
+        12200,
+        13000,
+        13800,
+        14600,
+        15400,
+        16200,
+        17000,
+        17800,
+        18600,
+        22800,
+        24400,
+        26000,
+        27600,
+        29200,
+        30800,
+        32400,
+        34000,
+        35600,
+        37200
+      ],
+      "ascensions": [
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 12000
+          },
+          {
+            "id": "zenless-materials-101016",
+            "count": 4
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 28000
+          },
+          {
+            "id": "zenless-materials-101026",
+            "count": 12
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 60000
+          },
+          {
+            "id": "zenless-materials-101026",
+            "count": 20
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 100000
+          },
+          {
+            "id": "zenless-materials-101036",
+            "count": 10
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 200000
+          },
+          {
+            "id": "zenless-materials-101036",
+            "count": 20
+          }
+        ]
+      ]
+    },
+    "zenless-characters-1661": {
+      "id": "zenless-characters-1661",
+      "entryId": "zenless-characters-1661",
+      "name": "知更鸟",
+      "category": "characters",
+      "element": "以太",
+      "type": "防护",
+      "rarity": 5,
+      "minLevel": 1,
+      "maxLevel": 60,
+      "caps": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60
+      ],
+      "currencyId": "zenless-materials-10",
+      "currencyPerExp": 0,
+      "expItem": {
+        "id": "zenless-materials-300003",
+        "value": 3000
+      },
+      "tracks": [
+        {
+          "id": "basic",
+          "name": "普通攻击",
+          "group": "技能",
+          "min": 1,
+          "max": 12,
+          "steps": [
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 2000
+              },
+              {
+                "id": "zenless-materials-100115",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 3000
+              },
+              {
+                "id": "zenless-materials-100115",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 6000
+              },
+              {
+                "id": "zenless-materials-100125",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 9000
+              },
+              {
+                "id": "zenless-materials-100125",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 12000
+              },
+              {
+                "id": "zenless-materials-100125",
+                "count": 4
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 18000
+              },
+              {
+                "id": "zenless-materials-100125",
+                "count": 6
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 45000
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 5
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 67500
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 8
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 90000
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 10
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 112500
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 12
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 135000
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 15
+              },
+              {
+                "id": "zenless-materials-100941",
+                "count": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "dodge",
+          "name": "闪避",
+          "group": "技能",
+          "min": 1,
+          "max": 12,
+          "steps": [
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 2000
+              },
+              {
+                "id": "zenless-materials-100115",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 3000
+              },
+              {
+                "id": "zenless-materials-100115",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 6000
+              },
+              {
+                "id": "zenless-materials-100125",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 9000
+              },
+              {
+                "id": "zenless-materials-100125",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 12000
+              },
+              {
+                "id": "zenless-materials-100125",
+                "count": 4
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 18000
+              },
+              {
+                "id": "zenless-materials-100125",
+                "count": 6
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 45000
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 5
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 67500
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 8
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 90000
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 10
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 112500
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 12
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 135000
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 15
+              },
+              {
+                "id": "zenless-materials-100941",
+                "count": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "special",
+          "name": "特殊技",
+          "group": "技能",
+          "min": 1,
+          "max": 12,
+          "steps": [
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 2000
+              },
+              {
+                "id": "zenless-materials-100115",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 3000
+              },
+              {
+                "id": "zenless-materials-100115",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 6000
+              },
+              {
+                "id": "zenless-materials-100125",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 9000
+              },
+              {
+                "id": "zenless-materials-100125",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 12000
+              },
+              {
+                "id": "zenless-materials-100125",
+                "count": 4
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 18000
+              },
+              {
+                "id": "zenless-materials-100125",
+                "count": 6
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 45000
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 5
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 67500
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 8
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 90000
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 10
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 112500
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 12
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 135000
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 15
+              },
+              {
+                "id": "zenless-materials-100941",
+                "count": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "chain",
+          "name": "连携技 / 终结技",
+          "group": "技能",
+          "min": 1,
+          "max": 12,
+          "steps": [
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 2000
+              },
+              {
+                "id": "zenless-materials-100115",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 3000
+              },
+              {
+                "id": "zenless-materials-100115",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 6000
+              },
+              {
+                "id": "zenless-materials-100125",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 9000
+              },
+              {
+                "id": "zenless-materials-100125",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 12000
+              },
+              {
+                "id": "zenless-materials-100125",
+                "count": 4
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 18000
+              },
+              {
+                "id": "zenless-materials-100125",
+                "count": 6
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 45000
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 5
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 67500
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 8
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 90000
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 10
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 112500
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 12
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 135000
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 15
+              },
+              {
+                "id": "zenless-materials-100941",
+                "count": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "assist",
+          "name": "支援技",
+          "group": "技能",
+          "min": 1,
+          "max": 12,
+          "steps": [
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 2000
+              },
+              {
+                "id": "zenless-materials-100115",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 3000
+              },
+              {
+                "id": "zenless-materials-100115",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 6000
+              },
+              {
+                "id": "zenless-materials-100125",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 9000
+              },
+              {
+                "id": "zenless-materials-100125",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 12000
+              },
+              {
+                "id": "zenless-materials-100125",
+                "count": 4
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 18000
+              },
+              {
+                "id": "zenless-materials-100125",
+                "count": 6
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 45000
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 5
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 67500
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 8
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 90000
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 10
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 112500
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 12
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 135000
+              },
+              {
+                "id": "zenless-materials-100135",
+                "count": 15
+              },
+              {
+                "id": "zenless-materials-100941",
+                "count": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "core",
+          "name": "核心技",
+          "group": "核心技",
+          "min": 0,
+          "max": 6,
+          "labels": [
+            "未强化",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "steps": [
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 5000
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 12000
+              },
+              {
+                "id": "zenless-materials-110517",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 28000
+              },
+              {
+                "id": "zenless-materials-110517",
+                "count": 4
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 60000
+              },
+              {
+                "id": "zenless-materials-110012",
+                "count": 2
+              },
+              {
+                "id": "zenless-materials-110517",
+                "count": 9
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 100000
+              },
+              {
+                "id": "zenless-materials-110012",
+                "count": 3
+              },
+              {
+                "id": "zenless-materials-110517",
+                "count": 15
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 200000
+              },
+              {
+                "id": "zenless-materials-110012",
+                "count": 4
+              },
+              {
+                "id": "zenless-materials-110517",
+                "count": 30
+              }
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Nanoka · 3.4正式版代理人",
+          "url": "https://static.nanoka.cc/zzz/3.4/zh/character/1661.json"
+        }
+      ],
+      "xp": [
+        50,
+        150,
+        250,
+        400,
+        600,
+        800,
+        1000,
+        1250,
+        1500,
+        1800,
+        1935,
+        2065,
+        2200,
+        2335,
+        2465,
+        2600,
+        2735,
+        2865,
+        3000,
+        4680,
+        4975,
+        5265,
+        5560,
+        5855,
+        6145,
+        6440,
+        6735,
+        7025,
+        7320,
+        10800,
+        11400,
+        12000,
+        12600,
+        13200,
+        13800,
+        14400,
+        15000,
+        15600,
+        16200,
+        17100,
+        18300,
+        19500,
+        20700,
+        21900,
+        23100,
+        24300,
+        25500,
+        26700,
+        27900,
+        34200,
+        36600,
+        39000,
+        41400,
+        43800,
+        46200,
+        48600,
+        51000,
+        53400,
+        55800
+      ],
+      "ascensions": [
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 24000
+          },
+          {
+            "id": "zenless-materials-100215",
+            "count": 4
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 56000
+          },
+          {
+            "id": "zenless-materials-100225",
+            "count": 12
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 120000
+          },
+          {
+            "id": "zenless-materials-100225",
+            "count": 20
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 200000
+          },
+          {
+            "id": "zenless-materials-100235",
+            "count": 10
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 400000
+          },
+          {
+            "id": "zenless-materials-100235",
+            "count": 20
+          }
+        ]
+      ]
+    },
+    "zenless-weapons-14166": {
+      "id": "zenless-weapons-14166",
+      "entryId": "zenless-weapons-14166",
+      "name": "星韵流彩",
+      "category": "weapons",
+      "element": null,
+      "type": "防护",
+      "rarity": 5,
+      "minLevel": 0,
+      "maxLevel": 60,
+      "caps": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60
+      ],
+      "currencyId": "zenless-materials-10",
+      "currencyPerExp": 0,
+      "expItem": {
+        "id": "zenless-materials-301003",
+        "value": 3000
+      },
+      "tracks": [],
+      "sources": [
+        {
+          "name": "Nanoka · 3.4正式版音擎",
+          "url": "https://static.nanoka.cc/zzz/3.4/zh/weapon/14166.json"
+        }
+      ],
+      "xp": [
+        50,
+        100,
+        150,
+        200,
+        300,
+        400,
+        500,
+        600,
+        750,
+        950,
+        1200,
+        1290,
+        1380,
+        1465,
+        1555,
+        1640,
+        1735,
+        1825,
+        1910,
+        2000,
+        3120,
+        3315,
+        3510,
+        3705,
+        3900,
+        4100,
+        4295,
+        4490,
+        4685,
+        4880,
+        7200,
+        7600,
+        8000,
+        8400,
+        8800,
+        9200,
+        9600,
+        10000,
+        10400,
+        10800,
+        11400,
+        12200,
+        13000,
+        13800,
+        14600,
+        15400,
+        16200,
+        17000,
+        17800,
+        18600,
+        22800,
+        24400,
+        26000,
+        27600,
+        29200,
+        30800,
+        32400,
+        34000,
+        35600,
+        37200
+      ],
+      "ascensions": [
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 12000
+          },
+          {
+            "id": "zenless-materials-101014",
+            "count": 4
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 28000
+          },
+          {
+            "id": "zenless-materials-101024",
+            "count": 12
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 60000
+          },
+          {
+            "id": "zenless-materials-101024",
+            "count": 20
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 100000
+          },
+          {
+            "id": "zenless-materials-101034",
+            "count": 10
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 200000
+          },
+          {
+            "id": "zenless-materials-101034",
+            "count": 20
+          }
+        ]
+      ]
+    },
+    "zenless-characters-1651": {
+      "id": "zenless-characters-1651",
+      "entryId": "zenless-characters-1651",
+      "name": "卡芙卡",
+      "category": "characters",
+      "element": "电属性",
+      "type": "异常",
+      "rarity": 5,
+      "minLevel": 1,
+      "maxLevel": 60,
+      "caps": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60
+      ],
+      "currencyId": "zenless-materials-10",
+      "currencyPerExp": 0,
+      "expItem": {
+        "id": "zenless-materials-300003",
+        "value": 3000
+      },
+      "tracks": [
+        {
+          "id": "basic",
+          "name": "普通攻击",
+          "group": "技能",
+          "min": 1,
+          "max": 12,
+          "steps": [
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 2000
+              },
+              {
+                "id": "zenless-materials-100113",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 3000
+              },
+              {
+                "id": "zenless-materials-100113",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 6000
+              },
+              {
+                "id": "zenless-materials-100123",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 9000
+              },
+              {
+                "id": "zenless-materials-100123",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 12000
+              },
+              {
+                "id": "zenless-materials-100123",
+                "count": 4
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 18000
+              },
+              {
+                "id": "zenless-materials-100123",
+                "count": 6
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 45000
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 5
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 67500
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 8
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 90000
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 10
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 112500
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 12
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 135000
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 15
+              },
+              {
+                "id": "zenless-materials-100941",
+                "count": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "dodge",
+          "name": "闪避",
+          "group": "技能",
+          "min": 1,
+          "max": 12,
+          "steps": [
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 2000
+              },
+              {
+                "id": "zenless-materials-100113",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 3000
+              },
+              {
+                "id": "zenless-materials-100113",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 6000
+              },
+              {
+                "id": "zenless-materials-100123",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 9000
+              },
+              {
+                "id": "zenless-materials-100123",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 12000
+              },
+              {
+                "id": "zenless-materials-100123",
+                "count": 4
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 18000
+              },
+              {
+                "id": "zenless-materials-100123",
+                "count": 6
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 45000
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 5
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 67500
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 8
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 90000
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 10
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 112500
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 12
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 135000
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 15
+              },
+              {
+                "id": "zenless-materials-100941",
+                "count": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "special",
+          "name": "特殊技",
+          "group": "技能",
+          "min": 1,
+          "max": 12,
+          "steps": [
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 2000
+              },
+              {
+                "id": "zenless-materials-100113",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 3000
+              },
+              {
+                "id": "zenless-materials-100113",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 6000
+              },
+              {
+                "id": "zenless-materials-100123",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 9000
+              },
+              {
+                "id": "zenless-materials-100123",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 12000
+              },
+              {
+                "id": "zenless-materials-100123",
+                "count": 4
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 18000
+              },
+              {
+                "id": "zenless-materials-100123",
+                "count": 6
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 45000
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 5
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 67500
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 8
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 90000
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 10
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 112500
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 12
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 135000
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 15
+              },
+              {
+                "id": "zenless-materials-100941",
+                "count": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "chain",
+          "name": "连携技 / 终结技",
+          "group": "技能",
+          "min": 1,
+          "max": 12,
+          "steps": [
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 2000
+              },
+              {
+                "id": "zenless-materials-100113",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 3000
+              },
+              {
+                "id": "zenless-materials-100113",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 6000
+              },
+              {
+                "id": "zenless-materials-100123",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 9000
+              },
+              {
+                "id": "zenless-materials-100123",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 12000
+              },
+              {
+                "id": "zenless-materials-100123",
+                "count": 4
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 18000
+              },
+              {
+                "id": "zenless-materials-100123",
+                "count": 6
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 45000
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 5
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 67500
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 8
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 90000
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 10
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 112500
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 12
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 135000
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 15
+              },
+              {
+                "id": "zenless-materials-100941",
+                "count": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "assist",
+          "name": "支援技",
+          "group": "技能",
+          "min": 1,
+          "max": 12,
+          "steps": [
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 2000
+              },
+              {
+                "id": "zenless-materials-100113",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 3000
+              },
+              {
+                "id": "zenless-materials-100113",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 6000
+              },
+              {
+                "id": "zenless-materials-100123",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 9000
+              },
+              {
+                "id": "zenless-materials-100123",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 12000
+              },
+              {
+                "id": "zenless-materials-100123",
+                "count": 4
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 18000
+              },
+              {
+                "id": "zenless-materials-100123",
+                "count": 6
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 45000
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 5
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 67500
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 8
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 90000
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 10
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 112500
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 12
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 135000
+              },
+              {
+                "id": "zenless-materials-100133",
+                "count": 15
+              },
+              {
+                "id": "zenless-materials-100941",
+                "count": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "core",
+          "name": "核心技",
+          "group": "核心技",
+          "min": 0,
+          "max": 6,
+          "labels": [
+            "未强化",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "steps": [
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 5000
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 12000
+              },
+              {
+                "id": "zenless-materials-110511",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 28000
+              },
+              {
+                "id": "zenless-materials-110511",
+                "count": 4
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 60000
+              },
+              {
+                "id": "zenless-materials-110009",
+                "count": 2
+              },
+              {
+                "id": "zenless-materials-110511",
+                "count": 9
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 100000
+              },
+              {
+                "id": "zenless-materials-110009",
+                "count": 3
+              },
+              {
+                "id": "zenless-materials-110511",
+                "count": 15
+              }
+            ],
+            [
+              {
+                "id": "zenless-materials-10",
+                "count": 200000
+              },
+              {
+                "id": "zenless-materials-110009",
+                "count": 4
+              },
+              {
+                "id": "zenless-materials-110511",
+                "count": 30
+              }
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Nanoka · 3.4正式版代理人",
+          "url": "https://static.nanoka.cc/zzz/3.4/zh/character/1651.json"
+        }
+      ],
+      "xp": [
+        50,
+        150,
+        250,
+        400,
+        600,
+        800,
+        1000,
+        1250,
+        1500,
+        1800,
+        1935,
+        2065,
+        2200,
+        2335,
+        2465,
+        2600,
+        2735,
+        2865,
+        3000,
+        4680,
+        4975,
+        5265,
+        5560,
+        5855,
+        6145,
+        6440,
+        6735,
+        7025,
+        7320,
+        10800,
+        11400,
+        12000,
+        12600,
+        13200,
+        13800,
+        14400,
+        15000,
+        15600,
+        16200,
+        17100,
+        18300,
+        19500,
+        20700,
+        21900,
+        23100,
+        24300,
+        25500,
+        26700,
+        27900,
+        34200,
+        36600,
+        39000,
+        41400,
+        43800,
+        46200,
+        48600,
+        51000,
+        53400,
+        55800
+      ],
+      "ascensions": [
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 24000
+          },
+          {
+            "id": "zenless-materials-100213",
+            "count": 4
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 56000
+          },
+          {
+            "id": "zenless-materials-100223",
+            "count": 12
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 120000
+          },
+          {
+            "id": "zenless-materials-100223",
+            "count": 20
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 200000
+          },
+          {
+            "id": "zenless-materials-100233",
+            "count": 10
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 400000
+          },
+          {
+            "id": "zenless-materials-100233",
+            "count": 20
+          }
+        ]
+      ]
+    },
+    "zenless-weapons-14165": {
+      "id": "zenless-weapons-14165",
+      "entryId": "zenless-weapons-14165",
+      "name": "蛛蜕遗歌",
+      "category": "weapons",
+      "element": null,
+      "type": "异常",
+      "rarity": 5,
+      "minLevel": 0,
+      "maxLevel": 60,
+      "caps": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60
+      ],
+      "currencyId": "zenless-materials-10",
+      "currencyPerExp": 0,
+      "expItem": {
+        "id": "zenless-materials-301003",
+        "value": 3000
+      },
+      "tracks": [],
+      "sources": [
+        {
+          "name": "Nanoka · 3.4正式版音擎",
+          "url": "https://static.nanoka.cc/zzz/3.4/zh/weapon/14165.json"
+        }
+      ],
+      "xp": [
+        50,
+        100,
+        150,
+        200,
+        300,
+        400,
+        500,
+        600,
+        750,
+        950,
+        1200,
+        1290,
+        1380,
+        1465,
+        1555,
+        1640,
+        1735,
+        1825,
+        1910,
+        2000,
+        3120,
+        3315,
+        3510,
+        3705,
+        3900,
+        4100,
+        4295,
+        4490,
+        4685,
+        4880,
+        7200,
+        7600,
+        8000,
+        8400,
+        8800,
+        9200,
+        9600,
+        10000,
+        10400,
+        10800,
+        11400,
+        12200,
+        13000,
+        13800,
+        14600,
+        15400,
+        16200,
+        17000,
+        17800,
+        18600,
+        22800,
+        24400,
+        26000,
+        27600,
+        29200,
+        30800,
+        32400,
+        34000,
+        35600,
+        37200
+      ],
+      "ascensions": [
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 12000
+          },
+          {
+            "id": "zenless-materials-101012",
+            "count": 4
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 28000
+          },
+          {
+            "id": "zenless-materials-101022",
+            "count": 12
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 60000
+          },
+          {
+            "id": "zenless-materials-101022",
+            "count": 20
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 100000
+          },
+          {
+            "id": "zenless-materials-101032",
+            "count": 10
+          }
+        ],
+        [
+          {
+            "id": "zenless-materials-10",
+            "count": 200000
+          },
+          {
+            "id": "zenless-materials-101032",
+            "count": 20
+          }
+        ]
+      ]
     }
   },
   "materials": {
@@ -68429,6 +71524,58 @@
       "image": "/assets/zenless/materials/101036.webp",
       "purposes": [
         "装备突破"
+      ]
+    },
+    "zenless-materials-110012": {
+      "id": "zenless-materials-110012",
+      "name": "劫日凶刃",
+      "rarity": 5,
+      "image": "/assets/zenless/materials/core/110012.webp",
+      "imageFrame": {
+        "x": 0,
+        "y": 0,
+        "width": 156,
+        "height": 156,
+        "atlasWidth": 2048,
+        "atlasHeight": 2048
+      },
+      "purposes": [
+        "核心技强化"
+      ]
+    },
+    "zenless-materials-110517": {
+      "id": "zenless-materials-110517",
+      "name": "高维数据：劣梦残纱",
+      "rarity": 4,
+      "image": "/assets/zenless/materials/core/110517.webp",
+      "imageFrame": {
+        "x": 0,
+        "y": 0,
+        "width": 156,
+        "height": 156,
+        "atlasWidth": 2048,
+        "atlasHeight": 2048
+      },
+      "purposes": [
+        "核心技强化"
+      ]
+    },
+    "zenless-materials-20133": {
+      "id": "zenless-materials-20133",
+      "name": "潜能剪影·薇薇安",
+      "rarity": 5,
+      "image": "/assets/zenless/materials/20133.webp",
+      "purposes": [
+        "潜能影像"
+      ]
+    },
+    "zenless-materials-20139": {
+      "id": "zenless-materials-20139",
+      "name": "潜能剪影·橘福福",
+      "rarity": 5,
+      "image": "/assets/zenless/materials/20139.webp",
+      "purposes": [
+        "潜能影像"
       ]
     }
   },

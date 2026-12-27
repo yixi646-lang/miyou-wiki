@@ -3,6 +3,8 @@
 .detail-aside{display:block;position:sticky;top:16px;align-self:start;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;min-width:0}
 .detail-aside .toc{margin:0}
 .detail-aside .toc a{overflow-wrap:anywhere}
+.detail-aside .source-card{font-size:12px;line-height:1.9}
+.detail-aside .subtle-action{justify-content:center;width:100%}
 .detail-aside .subtle-action+.subtle-action{margin-top:8px}
 .sidebar-edge{display:none}
 @media(max-width:1000px){

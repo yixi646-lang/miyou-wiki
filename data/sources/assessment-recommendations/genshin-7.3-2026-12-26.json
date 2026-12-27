@@ -1,0 +1,197 @@
+{
+  "version": "7.3",
+  "records": {
+    "Anastasya": {
+      "source": {
+        "status": "guide-reviewed",
+        "sourceName": "TapTap · 安娜丝塔夏培养一图流",
+        "sourceType": "guide",
+        "url": "https://www.taptap.cn/moment/882334004139788621",
+        "checkedAt": "2026-12-26"
+      },
+      "guide": {
+        "weapons": [
+          {
+            "key": "Silverdawn",
+            "category": "五星备选",
+            "note": "强化攻击力和星烁暴击伤害，触发特效可回能。"
+          },
+          {
+            "key": "SkywardHarp",
+            "category": "五星备选",
+            "note": "补充双暴，注意肇史之遗的暴击率加成。"
+          },
+          {
+            "key": "KingsSquire",
+            "category": "四星及三星备选",
+            "note": "锻造备选，按站场时间比较精通增益。"
+          }
+        ],
+        "artifactPlans": [
+          {
+            "id": "anastasya-0",
+            "name": "肇史之遗",
+            "mode": "four",
+            "sets": [
+              "EpochalAdvent"
+            ],
+            "mainStats": {
+              "sands": [
+                "atk_"
+              ],
+              "goblet": [
+                "atk_"
+              ],
+              "circlet": [
+                "critDMG_",
+                "critRate_"
+              ]
+            },
+            "display": true
+          },
+          {
+            "id": "anastasya-1",
+            "name": "影中沉凝的幻灭",
+            "mode": "four",
+            "sets": [
+              "DisenchantmentInDeepShadow"
+            ],
+            "mainStats": {
+              "sands": [
+                "atk_"
+              ],
+              "goblet": [
+                "atk_"
+              ],
+              "circlet": [
+                "critDMG_",
+                "critRate_"
+              ]
+            },
+            "display": true
+          }
+        ],
+        "teams": [
+          {
+            "characters": [
+              "Anastasya",
+              "Odette",
+              "Danica",
+              "Alyosha"
+            ],
+            "note": "安娜丝塔夏长按战技站场，达妮卡点按战技辅助，按队伍循环调整充能。"
+          }
+        ]
+      }
+    },
+    "Danica": {
+      "source": {
+        "status": "guide-reviewed",
+        "sourceName": "冻梨游研社 · 达妮卡培养攻略",
+        "sourceType": "guide",
+        "url": "https://www.taptap.cn/moment/882664787442403993",
+        "checkedAt": "2026-12-26"
+      },
+      "guide": {
+        "weapons": [
+          {
+            "key": "TorrentsOfSpring",
+            "category": "五星备选",
+            "note": "提供攻击力，适用于雷元素攻击。"
+          },
+          {
+            "key": "WolfsGravestone",
+            "category": "五星备选",
+            "note": "提高攻击力，低生命值敌人可触发全队增益。"
+          },
+          {
+            "key": "BlazingLionfang",
+            "category": "四星及三星备选",
+            "note": "活动武器，结合精炼等级比较登场效果。"
+          },
+          {
+            "key": "FavoniusGreatsword",
+            "category": "四星及三星备选",
+            "note": "补充队伍能量，需要一定暴击率。"
+          }
+        ],
+        "artifactPlans": [
+          {
+            "id": "danica-0",
+            "name": "炉火融炼之心",
+            "mode": "four",
+            "sets": [
+              "HeartOfTheFurnace"
+            ],
+            "mainStats": {
+              "sands": [
+                "enerRech_",
+                "atk_"
+              ],
+              "goblet": [
+                "atk_"
+              ],
+              "circlet": [
+                "atk_"
+              ]
+            },
+            "display": true
+          },
+          {
+            "id": "danica-1",
+            "name": "千岩牢固",
+            "mode": "four",
+            "sets": [
+              "TenacityOfTheMillelith"
+            ],
+            "mainStats": {
+              "sands": [
+                "enerRech_",
+                "atk_"
+              ],
+              "goblet": [
+                "atk_"
+              ],
+              "circlet": [
+                "atk_"
+              ]
+            },
+            "display": true
+          },
+          {
+            "id": "danica-2",
+            "name": "昔日宗室之仪",
+            "mode": "four",
+            "sets": [
+              "NoblesseOblige"
+            ],
+            "mainStats": {
+              "sands": [
+                "enerRech_",
+                "atk_"
+              ],
+              "goblet": [
+                "atk_"
+              ],
+              "circlet": [
+                "atk_"
+              ]
+            },
+            "display": true
+          }
+        ],
+        "teams": [
+          {
+            "characters": [
+              "Anastasya",
+              "Odette",
+              "Danica",
+              "Alyosha"
+            ],
+            "note": "安娜丝塔夏长按战技站场，达妮卡点按战技辅助，按队伍循环调整充能。"
+          }
+        ]
+      }
+    }
+  }
+}

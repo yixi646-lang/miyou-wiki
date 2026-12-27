@@ -1,3 +1,5 @@
+import { changingNumberRanges, renderNumberRanges } from "./varying-numbers.mjs";
+
 const quotes=/「([^」\n]{1,40})」|【([^】\n]{1,40})】|\[([^\]\n]{1,40})\]|〖([^〗\n]{1,40})〗|“([^”\n]{1,40})”|"([^"\n]{1,40})"|\*\*([^*\n]{1,40})\*\*/g;
 const cleanName=value=>String(value??'').replace(/\*\*/g,'').trim();
 const termName=value=>cleanName(value).replace(/[\u200b-\u200d\u2060\ufeff]/g,'').replace(/^[「“"【〖\[]|[」”"】〗\]]$/g,'').trim();
@@ -83,13 +85,14 @@ function skillDefinitionFor(skills,name,level){
   return candidates.sort((a,b)=>b.score-a.score)[0];
 }
 
-export function skillDescriptionHTML(text,terms,escape){
+export function skillDescriptionHTML(text,terms,escape,variants=[]){
   const names=[...new Set(validTerms(terms).map(term=>term.name))].sort((a,b)=>b.length-a.length),source=cleanName(text);
+  const ranges=changingNumberRanges(source,variants.map(cleanName));
   let output='',offset=0;
   while(offset<source.length){
     let position=source.length,match='';
     for(const name of names){const found=source.indexOf(name,offset);if(found>=0&&found<position){position=found;match=name;}}
-    output+=escape(source.slice(offset,position));if(!match)break;
+    output+=renderNumberRanges(source,ranges,escape,offset,position);if(!match)break;
     output+=`<button type="button" class="skill-term-reference" data-skill-term="${escape(match)}">${escape(match)}</button>`;
     offset=position+match.length;
   }

@@ -6,7 +6,11 @@ const excluded={
  starrail:/王棋|忘却之庭|虚构叙事|混沌[会回][议忆]|末日幻影|Pure Fiction|Memory of Chaos|Apocalyptic Shadow/i,
  zenless:/式舆防卫(?:战)?|剧变节点|激变节点|突入禁区|式舆守卫者|我即式舆|危局强袭战|Shiyu Defense|Deadly Assault/i
 };
-export const outsideArchive=(text,game)=>/邦布|Bangboo|停服.{0,4}补偿|问题修复|BUG修复/i.test(text)||excluded[game].test(text);
+export function excludesBangboo(text,game){
+ const subject=game==='zenless'?text.replace(/邦布机甲(?!\s*(?:(?:专属|专用|限时|限定)\s*)?(?:频道|券|调频|卡池))/g,''):text;
+ return /邦布|Bangboo/i.test(subject);
+}
+export const outsideArchive=(text,game)=>excludesBangboo(text,game)||/停服.{0,4}补偿|问题修复|BUG修复/i.test(text)||excluded[game].test(text);
 const feature=/体力|树脂|电量|开拓力|储备|储蓄|以太电池|背包|圣遗物|遗器|驱动盘|词条|合成|分解|拆解|自塑尘脂|启圣之尘|锁定|弃置|筛选|预备编队|编队|配队|队伍|养成|强化|培养|特训|喧响|属性异常|紊乱|元素反应|月曜|月感电|月绽放|月结晶|地图|传送|导航|追踪|专注模式|剧情回顾|跳过|回顾|终末视界|快速体验|快速挑战|扫荡|快速代行|Fairy代行|勘域|历程|冒险之证|历练点|支援角色|好友支援|模拟宇宙|差分宇宙|货币战争|零号空洞|潜能影像|丽都周纪|绳匠前哨站|天赋|命途|旅行者.*元素|欢愉|阿哈时刻|世界等级|冒险等阶|区域巡防|恶名狩猎|定期清剿|实战模拟|专业挑战|难度|存档|队伍配置/;
 const trivia=/语音|音频|音效|台词|本地化|韩语|日语|英语|表情|名片|头像|合影|拍照|光效|光照|全局照明|图像质量|模型显示|美术表现|显示顺序|仅.*文本|文本.*(?:修正|描述)|不影响.*实际|不涉及.*实际|文本描述|时装预览|动态高精度|分数上限展示|红点|入口排布|人群密度|防盗标识|音量|光线追踪|实时阴影|反应区|摇杆|拉杆|生效提示|推送|Fairy精选|邂逅|妮可-\[|铭记之谷|切换.*背景|成就|角色牌|天赋牌|牌手名录|酒馆牌局|调频动画|异常失效|修复|修正|\b调整[前后]：|\b新增[前后]：/;
 const effect=/可以|支持|能够|一键|批量|自动|新增|增加|开放|解锁|上限|从.+(?:至|到|为)|由.+(?:至|到|为)|将.+(?:改|为)|会持续|可(?:以|在|通过|选择|使用|设置|将|获得|直接|快速)|无需|不再|消耗|降低|提升|提高|减少|返还|重置|推荐|调整为|调整至|扩充|扩展|移除|保存|跳过|缩短|保留|取消|分配|回收|刷新|超出/;
@@ -27,7 +31,7 @@ function systemName(item){
 function important(item){
  const explanation=[item.explanation,...(item.facts??[])].filter(Boolean).join(' ');
  const subject=item.explanation??item.facts?.[0]??'';
- return feature.test(item.name+' '+subject)&&!trivia.test(subject)&&(subject.length>=20||subject.length>=12&&/(?:从|由)\d+.*(?:至|到|为)\d+/.test(subject))&&effect.test(subject)
+ return (feature.test(item.name+' '+subject)||item.name.includes('邦布机甲'))&&!trivia.test(subject)&&(subject.length>=20||subject.length>=12&&/(?:从|由)\d+.*(?:至|到|为)\d+/.test(subject))&&effect.test(subject)
   &&!/详情可关注官方公告|调整了大量|部分其他内容|^增加了领取活动奖励/.test(subject)
   &&!/^(?:优化|改善|调整)(?:了)?[^。；]{0,100}(?:体验|表现|显示|逻辑|方式|效果|顺序|布局|规则)[。；;.]?$/.test(explanation)
   &&!/^(?:调整|新增)[前后]：/.test(subject);
@@ -51,13 +55,14 @@ export function curateSections(sections,game){
  const result=new Map();
  for(const section of sections){
   if(['characters','equipment','events','fixes'].includes(section.key))continue;
-  let key=section.key;
-  if(key==='collection')key='systems';
   for(const original of section.items){
    if(outsideArchive([original.name,original.group].filter(Boolean).join(' '),game))continue;
+   const permanentRecipes=game==='genshin'&&original.name==='新增食谱与特色料理'&&original.availability==='permanent';
+   const key=section.key==='collection'&&!permanentRecipes?'systems':section.key;
    if(original.availability==='limited'&&key!=='outfits')continue;
    const item=cleanItem(original,key,game);
    if(/(?:限时(?:活动|开放|奖励|出售|玩法|挑战|获取|内容)|活动期间|本期|赛季活动|活动场景|领取.*信件|信件.*发放|版本固定补偿)/.test(item.name+' '+(item.explanation??'')))continue;
+   if(key==='collection'&&!item.explanation&&!item.facts?.length)continue;
    if(key==='systems'&&!important(item))continue;
    if(key==='enemies'&&!/首领|强敌|征讨|Boss|boss/.test([item.group,...(item.facts??[])].join(' ')))continue;
    if(!/[\u3400-\u9fff]/.test(item.name))continue;

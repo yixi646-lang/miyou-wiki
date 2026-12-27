@@ -264,6 +264,7 @@ test('更新红点点击即清除，刷新和同一发布不重复亮起，新�
       if(route.endsWith('/check'))return {...software,channels:{software,content}};
       return structuredClone(route==='updates/status'?software:content);
     }});
+    assert.equal(children.length, 1, '更新提醒仅由顶栏按钮展示');
     const dialog=children[0];
     return {trigger,dialog,hasDot:()=>trigger.classes.has('has-update'),check:()=>dialog.handlers.click({currentTarget:dialog,target:{dataset:{update:'check'},closest:selector=>selector==='[data-update]'?{dataset:{update:'check'}}:null}})};
   }
@@ -278,6 +279,7 @@ test('更新红点点击即清除，刷新和同一发布不重复亮起，新�
   content={...content,latest:{key:'content-2',version:'D20261025000000'}};
   await page.check(); assert.equal(page.hasDot(),true);
   page.dialog.close(); page.trigger.handlers.click(); assert.equal(page.hasDot(),false);
+  assert.match(page.dialog.innerHTML, /data-update-channel="content" aria-pressed="true"/);
 });
 
 test('真实 ZIP 解压支持中文并拒绝路径越界', async () => {

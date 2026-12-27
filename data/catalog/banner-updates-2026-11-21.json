@@ -1,0 +1,805 @@
+{
+  "fetchedAt": "2026-11-21T09:06:35.150Z",
+  "sourceSnapshot": "data/sources/banner-updates-2026-11-21.json.gz",
+  "entries": [
+    {
+      "id": "genshin-banners-official-167370-1",
+      "sourceId": "official-167370-1",
+      "game": "genshin",
+      "category": "banners",
+      "name": "华黍由仪 · 兹白",
+      "aliases": [],
+      "rarity": null,
+      "type": "角色活动祈愿",
+      "releaseVersion": "7.2",
+      "releaseDate": "2026-11-24",
+      "fetchedAt": "2026-11-21T09:06:35.150Z",
+      "origin": "snapshot",
+      "sources": [
+        {
+          "name": "原神官网 · 7.2版本活动祈愿公告第二期",
+          "url": "https://genshin.hoyoverse.com/zh-tw/news/detail/167370",
+          "note": "已核对的名单与时段见 data/sources/banner-updates-2026-11-21.json.gz"
+        }
+      ],
+      "details": {
+        "title": "华黍由仪",
+        "facts": {
+          "卡池类型": "角色活动祈愿"
+        }
+      },
+      "banner": {
+        "mode": "event",
+        "sourceType": "Character Event",
+        "start": "2026-11-24 18:00:00",
+        "end": "2026-12-15 14:59:00",
+        "timeZone": "国服 UTC+8",
+        "timePrecision": "minute",
+        "groups": [
+          {
+            "name": "5 星 角色",
+            "sourceKey": "character_5_F",
+            "role": "up",
+            "items": [
+              {
+                "id": "genshin-characters-10000126",
+                "name": "兹白",
+                "rarity": 5,
+                "category": "characters"
+              }
+            ]
+          },
+          {
+            "name": "4 星 角色",
+            "sourceKey": "character_4_F",
+            "role": "up",
+            "items": [
+              {
+                "id": "genshin-characters-10000127",
+                "name": "叶洛亚",
+                "rarity": 4,
+                "category": "characters"
+              },
+              {
+                "id": "genshin-characters-10000121",
+                "name": "爱诺",
+                "rarity": 4,
+                "category": "characters"
+              },
+              {
+                "id": "genshin-characters-10000027",
+                "name": "凝光",
+                "rarity": 4,
+                "category": "characters"
+              }
+            ]
+          }
+        ],
+        "schedule": {
+          "key": "lower",
+          "label": "下半",
+          "basis": "官方第二期公告所列时段。",
+          "derived": false
+        }
+      }
+    },
+    {
+      "id": "genshin-banners-official-167370-2",
+      "sourceId": "official-167370-2",
+      "game": "genshin",
+      "category": "banners",
+      "name": "呀吼吼博物志 · 莉奈娅",
+      "aliases": [],
+      "rarity": null,
+      "type": "角色活动祈愿",
+      "releaseVersion": "7.2",
+      "releaseDate": "2026-11-24",
+      "fetchedAt": "2026-11-21T09:06:35.150Z",
+      "origin": "snapshot",
+      "sources": [
+        {
+          "name": "原神官网 · 7.2版本活动祈愿公告第二期",
+          "url": "https://genshin.hoyoverse.com/zh-tw/news/detail/167370",
+          "note": "已核对的名单与时段见 data/sources/banner-updates-2026-11-21.json.gz"
+        }
+      ],
+      "details": {
+        "title": "呀吼吼博物志",
+        "facts": {
+          "卡池类型": "角色活动祈愿"
+        }
+      },
+      "banner": {
+        "mode": "event",
+        "sourceType": "Character Event",
+        "start": "2026-11-24 18:00:00",
+        "end": "2026-12-15 14:59:00",
+        "timeZone": "国服 UTC+8",
+        "timePrecision": "minute",
+        "groups": [
+          {
+            "name": "5 星 角色",
+            "sourceKey": "character_5_F",
+            "role": "up",
+            "items": [
+              {
+                "id": "genshin-characters-10000130",
+                "name": "莉奈娅",
+                "rarity": 5,
+                "category": "characters"
+              }
+            ]
+          },
+          {
+            "name": "4 星 角色",
+            "sourceKey": "character_4_F",
+            "role": "up",
+            "items": [
+              {
+                "id": "genshin-characters-10000127",
+                "name": "叶洛亚",
+                "rarity": 4,
+                "category": "characters"
+              },
+              {
+                "id": "genshin-characters-10000121",
+                "name": "爱诺",
+                "rarity": 4,
+                "category": "characters"
+              },
+              {
+                "id": "genshin-characters-10000027",
+                "name": "凝光",
+                "rarity": 4,
+                "category": "characters"
+              }
+            ]
+          }
+        ],
+        "schedule": {
+          "key": "lower",
+          "label": "下半",
+          "basis": "官方第二期公告所列时段。",
+          "derived": false
+        }
+      }
+    },
+    {
+      "id": "genshin-banners-official-167370-3",
+      "sourceId": "official-167370-3",
+      "game": "genshin",
+      "category": "banners",
+      "name": "神铸赋形 · 朏魄含光 / 霜结的誓金枝",
+      "aliases": [],
+      "rarity": null,
+      "type": "武器活动祈愿",
+      "releaseVersion": "7.2",
+      "releaseDate": "2026-11-24",
+      "fetchedAt": "2026-11-21T09:06:35.150Z",
+      "origin": "snapshot",
+      "sources": [
+        {
+          "name": "原神官网 · 7.2版本活动祈愿公告第二期",
+          "url": "https://genshin.hoyoverse.com/zh-tw/news/detail/167370",
+          "note": "已核对的名单与时段见 data/sources/banner-updates-2026-11-21.json.gz"
+        }
+      ],
+      "details": {
+        "title": "神铸赋形",
+        "facts": {
+          "卡池类型": "武器活动祈愿"
+        }
+      },
+      "banner": {
+        "mode": "event",
+        "sourceType": "Weapon Event",
+        "start": "2026-11-24 18:00:00",
+        "end": "2026-12-15 14:59:00",
+        "timeZone": "国服 UTC+8",
+        "timePrecision": "minute",
+        "groups": [
+          {
+            "name": "5 星 武器",
+            "sourceKey": "weapon_5_F",
+            "role": "up",
+            "items": [
+              {
+                "id": "genshin-weapons-11519",
+                "name": "朏魄含光",
+                "rarity": 5,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-15516",
+                "name": "霜结的誓金枝",
+                "rarity": 5,
+                "category": "weapons"
+              }
+            ]
+          },
+          {
+            "name": "4 星 武器",
+            "sourceKey": "weapon_4_F",
+            "role": "up",
+            "items": [
+              {
+                "id": "genshin-weapons-12427",
+                "name": "便携动力锯",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-15427",
+                "name": "测距规",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-11403",
+                "name": "祭礼剑",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-13407",
+                "name": "西风长枪",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-14409",
+                "name": "昭心",
+                "rarity": 4,
+                "category": "weapons"
+              }
+            ]
+          }
+        ],
+        "schedule": {
+          "key": "lower",
+          "label": "下半",
+          "basis": "官方第二期公告所列时段。",
+          "derived": false
+        }
+      }
+    },
+    {
+      "id": "genshin-banners-official-167370-4",
+      "sourceId": "official-167370-4",
+      "game": "genshin",
+      "category": "banners",
+      "name": "炎天铸名 · 纳塔集录",
+      "aliases": [],
+      "rarity": null,
+      "type": "集录祈愿",
+      "releaseVersion": "7.2",
+      "releaseDate": "2026-11-24",
+      "fetchedAt": "2026-11-21T09:06:35.150Z",
+      "origin": "snapshot",
+      "sources": [
+        {
+          "name": "原神官网 · 7.2版本活动祈愿公告第二期",
+          "url": "https://genshin.hoyoverse.com/zh-tw/news/detail/167370",
+          "note": "已核对的名单与时段见 data/sources/banner-updates-2026-11-21.json.gz"
+        }
+      ],
+      "details": {
+        "title": "炎天铸名",
+        "facts": {
+          "卡池类型": "集录祈愿"
+        }
+      },
+      "banner": {
+        "mode": "selection",
+        "sourceType": "Chronicled",
+        "start": "2026-11-24 18:00:00",
+        "end": "2026-12-15 14:59:00",
+        "timeZone": "国服 UTC+8",
+        "timePrecision": "minute",
+        "groups": [
+          {
+            "name": "5 星 角色",
+            "sourceKey": "character_5",
+            "role": "selectable",
+            "items": [
+              {
+                "id": "genshin-characters-10000111",
+                "name": "瓦雷莎",
+                "rarity": 5,
+                "category": "characters"
+              },
+              {
+                "id": "genshin-characters-10000104",
+                "name": "恰斯卡",
+                "rarity": 5,
+                "category": "characters"
+              },
+              {
+                "id": "genshin-characters-10000103",
+                "name": "希诺宁",
+                "rarity": 5,
+                "category": "characters"
+              },
+              {
+                "id": "genshin-characters-10000102",
+                "name": "玛拉妮",
+                "rarity": 5,
+                "category": "characters"
+              },
+              {
+                "id": "genshin-characters-10000101",
+                "name": "基尼奇",
+                "rarity": 5,
+                "category": "characters"
+              }
+            ]
+          },
+          {
+            "name": "4 星 角色",
+            "sourceKey": "character_4",
+            "role": "pool",
+            "items": [
+              {
+                "id": "genshin-characters-10000113",
+                "name": "伊法",
+                "rarity": 4,
+                "category": "characters"
+              },
+              {
+                "id": "genshin-characters-10000110",
+                "name": "伊安珊",
+                "rarity": 4,
+                "category": "characters"
+              },
+              {
+                "id": "genshin-characters-10000105",
+                "name": "欧洛伦",
+                "rarity": 4,
+                "category": "characters"
+              },
+              {
+                "id": "genshin-characters-10000100",
+                "name": "卡齐娜",
+                "rarity": 4,
+                "category": "characters"
+              }
+            ]
+          },
+          {
+            "name": "5 星 武器",
+            "sourceKey": "weapon_5",
+            "role": "selectable",
+            "items": [
+              {
+                "id": "genshin-weapons-14519",
+                "name": "溢彩心念",
+                "rarity": 5,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-15514",
+                "name": "星鹫赤羽",
+                "rarity": 5,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-11516",
+                "name": "岩峰巡歌",
+                "rarity": 5,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-14516",
+                "name": "冲浪时光",
+                "rarity": 5,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-12513",
+                "name": "山王长牙",
+                "rarity": 5,
+                "category": "weapons"
+              }
+            ]
+          },
+          {
+            "name": "4 星 武器",
+            "sourceKey": "weapon_4",
+            "role": "pool",
+            "items": [
+              {
+                "id": "genshin-weapons-15430",
+                "name": "缀花之翎",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-14430",
+                "name": "乘浪的回旋",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-13430",
+                "name": "镇山之钉",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-12430",
+                "name": "硕果钩",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-11430",
+                "name": "弥坚骨",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-15405",
+                "name": "弓藏",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-15403",
+                "name": "祭礼弓",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-15402",
+                "name": "绝弦",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-15401",
+                "name": "西风猎弓",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-14409",
+                "name": "昭心",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-14403",
+                "name": "祭礼残章",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-14402",
+                "name": "流浪乐章",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-14401",
+                "name": "西风秘典",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-13407",
+                "name": "西风长枪",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-13401",
+                "name": "匣里灭辰",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-12405",
+                "name": "雨裁",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-12403",
+                "name": "祭礼大剑",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-12402",
+                "name": "钟剑",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-12401",
+                "name": "西风大剑",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-11405",
+                "name": "匣里龙吟",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-11403",
+                "name": "祭礼剑",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-11402",
+                "name": "笛剑",
+                "rarity": 4,
+                "category": "weapons"
+              },
+              {
+                "id": "genshin-weapons-11401",
+                "name": "西风剑",
+                "rarity": 4,
+                "category": "weapons"
+              }
+            ]
+          }
+        ],
+        "note": "可定轨一名五星角色或一件五星武器；集录祈愿与溯光祈愿共享保底。",
+        "schedule": {
+          "key": "lower",
+          "label": "下半",
+          "basis": "官方第二期公告所列时段。",
+          "derived": false
+        }
+      }
+    },
+    {
+      "id": "zenless-banners-official-167288-1",
+      "sourceId": "official-167288-1",
+      "game": "zenless",
+      "category": "banners",
+      "name": "答案在风中 · 赛维里安",
+      "aliases": [],
+      "rarity": null,
+      "type": "独家频道",
+      "releaseVersion": "3.3",
+      "releaseDate": "2026-11-11",
+      "fetchedAt": "2026-11-21T09:06:35.150Z",
+      "origin": "snapshot",
+      "sources": [
+        {
+          "name": "绝区零官网 · 3.3版本限时频段（下期）",
+          "url": "https://zzz.mihoyo.com/news/167288",
+          "note": "已核对的名单与时段见 data/sources/banner-updates-2026-11-21.json.gz"
+        },
+        {
+          "name": "绝区零官方 · 3.3版本限时频段（下期）完整公告",
+          "url": "https://a.4399.cn/gl/54593358_235905.html"
+        }
+      ],
+      "details": {
+        "title": "答案在风中",
+        "facts": {
+          "卡池类型": "独家频道"
+        }
+      },
+      "banner": {
+        "mode": "event",
+        "sourceType": "Exclusive Channel",
+        "start": "2026-11-11 12:00:00",
+        "end": "2026-12-01 14:59:00",
+        "timeZone": "服务器时间",
+        "timePrecision": "minute",
+        "groups": [
+          {
+            "name": "S 级 代理人",
+            "sourceKey": "agent_S_F",
+            "role": "up",
+            "items": [
+              {
+                "id": "zenless-characters-1631",
+                "name": "赛维里安",
+                "rarity": 5,
+                "category": "characters"
+              }
+            ]
+          }
+        ],
+        "note": "A级概率提升信号可自选2项。公告未列默认A级名单。",
+        "schedule": {
+          "key": "lower",
+          "label": "下半",
+          "basis": "官方第二期公告所列时段。",
+          "derived": false
+        }
+      }
+    },
+    {
+      "id": "zenless-banners-official-167288-2",
+      "sourceId": "official-167288-2",
+      "game": "zenless",
+      "category": "banners",
+      "name": "禁罪囚笼 · 禁罪囚笼",
+      "aliases": [],
+      "rarity": null,
+      "type": "音擎频道",
+      "releaseVersion": "3.3",
+      "releaseDate": "2026-11-11",
+      "fetchedAt": "2026-11-21T09:06:35.150Z",
+      "origin": "snapshot",
+      "sources": [
+        {
+          "name": "绝区零官网 · 3.3版本限时频段（下期）",
+          "url": "https://zzz.mihoyo.com/news/167288",
+          "note": "已核对的名单与时段见 data/sources/banner-updates-2026-11-21.json.gz"
+        },
+        {
+          "name": "绝区零官方 · 3.3版本限时频段（下期）完整公告",
+          "url": "https://a.4399.cn/gl/54593358_235905.html"
+        }
+      ],
+      "details": {
+        "title": "禁罪囚笼",
+        "facts": {
+          "卡池类型": "音擎频道"
+        }
+      },
+      "banner": {
+        "mode": "event",
+        "sourceType": "W-Engine Channel",
+        "start": "2026-11-11 12:00:00",
+        "end": "2026-12-01 14:59:00",
+        "timeZone": "服务器时间",
+        "timePrecision": "minute",
+        "groups": [
+          {
+            "name": "S 级 音擎",
+            "sourceKey": "w-engine_S_F",
+            "role": "up",
+            "items": [
+              {
+                "id": "zenless-weapons-14163",
+                "name": "禁罪囚笼",
+                "rarity": 5,
+                "category": "weapons"
+              }
+            ]
+          }
+        ],
+        "note": "A级概率提升信号可自选2项。公告未列默认A级名单。",
+        "schedule": {
+          "key": "lower",
+          "label": "下半",
+          "basis": "官方第二期公告所列时段。",
+          "derived": false
+        }
+      }
+    },
+    {
+      "id": "zenless-banners-official-167288-3",
+      "sourceId": "official-167288-3",
+      "game": "zenless",
+      "category": "banners",
+      "name": "天才不等式 · 诺姆",
+      "aliases": [],
+      "rarity": null,
+      "type": "独家频道",
+      "releaseVersion": "3.3",
+      "releaseDate": "2026-11-11",
+      "fetchedAt": "2026-11-21T09:06:35.150Z",
+      "origin": "snapshot",
+      "sources": [
+        {
+          "name": "绝区零官网 · 3.3版本限时频段（下期）",
+          "url": "https://zzz.mihoyo.com/news/167288",
+          "note": "已核对的名单与时段见 data/sources/banner-updates-2026-11-21.json.gz"
+        },
+        {
+          "name": "绝区零官方 · 3.3版本限时频段（下期）完整公告",
+          "url": "https://a.4399.cn/gl/54593358_235905.html"
+        }
+      ],
+      "details": {
+        "title": "天才不等式",
+        "facts": {
+          "卡池类型": "独家频道"
+        }
+      },
+      "banner": {
+        "mode": "event",
+        "sourceType": "Exclusive Channel",
+        "start": "2026-11-11 12:00:00",
+        "end": "2026-12-01 14:59:00",
+        "timeZone": "服务器时间",
+        "timePrecision": "minute",
+        "groups": [
+          {
+            "name": "S 级 代理人",
+            "sourceKey": "agent_S_F",
+            "role": "up",
+            "items": [
+              {
+                "id": "zenless-characters-1571",
+                "name": "诺姆",
+                "rarity": 5,
+                "category": "characters"
+              }
+            ]
+          }
+        ],
+        "note": "A级概率提升信号可自选2项。公告未列默认A级名单。",
+        "schedule": {
+          "key": "lower",
+          "label": "下半",
+          "basis": "官方第二期公告所列时段。",
+          "derived": false
+        }
+      }
+    },
+    {
+      "id": "zenless-banners-official-167288-4",
+      "sourceId": "official-167288-4",
+      "game": "zenless",
+      "category": "banners",
+      "name": "首席跟班 · 首席跟班",
+      "aliases": [],
+      "rarity": null,
+      "type": "音擎频道",
+      "releaseVersion": "3.3",
+      "releaseDate": "2026-11-11",
+      "fetchedAt": "2026-11-21T09:06:35.150Z",
+      "origin": "snapshot",
+      "sources": [
+        {
+          "name": "绝区零官网 · 3.3版本限时频段（下期）",
+          "url": "https://zzz.mihoyo.com/news/167288",
+          "note": "已核对的名单与时段见 data/sources/banner-updates-2026-11-21.json.gz"
+        },
+        {
+          "name": "绝区零官方 · 3.3版本限时频段（下期）完整公告",
+          "url": "https://a.4399.cn/gl/54593358_235905.html"
+        }
+      ],
+      "details": {
+        "title": "首席跟班",
+        "facts": {
+          "卡池类型": "音擎频道"
+        }
+      },
+      "banner": {
+        "mode": "event",
+        "sourceType": "W-Engine Channel",
+        "start": "2026-11-11 12:00:00",
+        "end": "2026-12-01 14:59:00",
+        "timeZone": "服务器时间",
+        "timePrecision": "minute",
+        "groups": [
+          {
+            "name": "S 级 音擎",
+            "sourceKey": "w-engine_S_F",
+            "role": "up",
+            "items": [
+              {
+                "id": "zenless-weapons-14157",
+                "name": "首席跟班",
+                "rarity": 5,
+                "category": "weapons"
+              }
+            ]
+          }
+        ],
+        "note": "A级概率提升信号可自选2项。公告未列默认A级名单。",
+        "schedule": {
+          "key": "lower",
+          "label": "下半",
+          "basis": "官方第二期公告所列时段。",
+          "derived": false
+        }
+      }
+    }
+  ]
+}

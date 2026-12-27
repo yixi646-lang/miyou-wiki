@@ -21,7 +21,7 @@ export function updatePanelHTML(info, loading = false) {
     ${job && ['downloading','extracting','ready','installing','failed'].includes(job.phase) ? `<div class="update-progress" role="status"><strong>${escape(job.message)}</strong>${active(job) ? `<progress max="100" value="${Math.max(0, Math.min(100, Number(job.percent) || 0))}"></progress>` : ''}${job.phase === 'downloading' ? `<small>${sizeText(job.downloaded)} / ${sizeText(job.total)}</small>` : ''}</div>` : ''}
     ${available && info.latest.notes ? `<details class="update-notes" open><summary>更新内容</summary><div>${escape(info.latest.notes)}</div></details>` : ''}
     <label class="update-preference"><input type="checkbox" data-update-preference ${info.preferences.autoCheck ? 'checked' : ''}>启动时检查并提醒更新</label>
-    <small class="update-policy">${content ? '资料更新不改变软件版本。' : ''}检查不会下载或安装，确认安装后会短暂重启 Wiki。</small>
+    <small class="update-policy">确认安装后将重启 Wiki。</small>
     ${info.checkedAt ? `<small class="update-checked">上次成功检查：${escape(new Date(info.checkedAt).toLocaleString('zh-CN'))}</small>` : ''}</div>
     ${manualCooling ? `<small class="update-checked update-cooldown">下次可手动检查：${escape(new Date(info.nextManualCheckAt).toLocaleString('zh-CN'))}</small>` : ''}
     <div class="update-actions"><button type="button" data-update="check" ${loading || active(job) || manualCooling ? 'disabled' : ''}>${loading ? '正在检查…' : '检查更新'}</button><span class="update-action-spacer"></span>
@@ -51,12 +51,11 @@ export function createUpdateActions({ api, confirm = message => window.confirm(m
 export async function mountOnlineUpdates({ api, toast, document = globalThis.document, window = globalThis.window }) {
   const trigger = document.getElementById('wiki-updates'); if (!trigger) return;
   const dialog = document.createElement('dialog'); dialog.className = 'online-update-dialog'; dialog.setAttribute('aria-labelledby', 'online-update-title'); document.body.append(dialog);
-  const reminder = document.createElement('aside'); reminder.className = 'update-reminder'; reminder.hidden = true; reminder.setAttribute('role', 'status'); document.body.append(reminder);
   const states = { software: await api('updates/status'), content: { channel: 'content', current: { version: '随软件内置' }, preferences: { autoCheck: false }, github: 'https://github.com/yixi646-lang/miyou-wiki/releases/tag/wiki-content', checkError: null } };
   const [contentInfo, contentStatus] = await Promise.allSettled([api('content-updates/status'), api('content-status')]);
   if (contentInfo.status === 'fulfilled') states.content = contentInfo.value; else states.content.checkError = contentInfo.reason.message;
   if (contentStatus.status === 'fulfilled') states.content.contentVersions = contentStatus.value.versions;
-  let selected = 'software', reminderChannel = 'software', loading = false, originalPid = states.software.pid, offlineSince = 0, polling = false, stopped = false;
+  let selected = 'software', loading = false, originalPid = states.software.pid, offlineSince = 0, polling = false, stopped = false;
   const seenStorageKey = 'wiki-update-seen-v1';
   let seenUpdates = {};
   try { const saved = JSON.parse(window.localStorage.getItem(seenStorageKey) ?? '{}'); if (saved && typeof saved === 'object' && !Array.isArray(saved)) seenUpdates = saved; } catch {}
@@ -66,13 +65,12 @@ export async function mountOnlineUpdates({ api, toast, document = globalThis.doc
     for (const [channel, state] of Object.entries(states)) if (state.available && updateKey(state)) seenUpdates[channel] = updateKey(state);
     try { window.localStorage.setItem(seenStorageKey, JSON.stringify(seenUpdates)); } catch {}
   }
-  const shownReminder = state => state.available && state.preferences.autoCheck && !active(state.job) && !(state.preferences.deferredKey === state.latest?.key && state.preferences.remindAfter > Date.now());
   function draw() {
-    trigger.classList.toggle('has-update', Object.entries(states).some(unreadUpdate)); trigger.title = '检查软件与游戏资料更新';
+    const hasUnread = Object.entries(states).some(unreadUpdate);
+    trigger.classList.toggle('has-update', hasUnread);
+    trigger.title = hasUnread ? '查看 Wiki 更新（有未读更新）' : '检查软件与游戏资料更新';
+    trigger.setAttribute('aria-label', hasUnread ? '更新，有未读更新' : '更新');
     if (dialog.open) dialog.innerHTML = updatePanelHTML(states[selected], loading);
-    reminderChannel = Object.keys(states).find(channel => shownReminder(states[channel])) ?? 'software';
-    const info = states[reminderChannel]; reminder.hidden = !shownReminder(info);
-    if (!reminder.hidden) reminder.innerHTML = `<strong>${reminderChannel === 'content' ? '发现游戏资料更新' : `发现 Wiki ${escape(info.latest.version)}`}</strong><button type="button" data-update="open">查看更新</button><button type="button" data-update="defer">稍后提醒</button>`;
   }
   const changed = next => {
     const { channels, ...info } = next;
@@ -88,21 +86,22 @@ export async function mountOnlineUpdates({ api, toast, document = globalThis.doc
     if (info.lastResult && info.lastResult.id !== info.preferences.acknowledgedResultId) api((selected === 'content' ? 'content-updates/' : 'updates/') + 'preferences', { method: 'POST', body: { acknowledgeResult: true } }).then(changed).catch(() => {});
   };
   const open = (markSeen = true) => { dialog.innerHTML = updatePanelHTML(states[selected], loading); dialog.showModal(); if (markSeen) markUpdatesSeen(); draw(); acknowledge(); };
-  trigger.addEventListener('click', () => open());
+  trigger.addEventListener('click', () => {
+    selected = Object.entries(states).find(unreadUpdate)?.[0] ?? selected;
+    open();
+  });
   const click = async event => {
     const tab = event.target.closest('[data-update-channel]');
     if (tab) { if (['software','content'].includes(tab.dataset.updateChannel)) { selected = tab.dataset.updateChannel; draw(); acknowledge(); } return; }
     const target = event.target.closest('[data-update]'); if (!target) return;
     const action = target.dataset.update;
-    if (event.currentTarget === reminder) selected = reminderChannel;
-    if (action === 'open') { open(); return; }
     if (action === 'close') { dialog.close(); return; }
     if (action === 'github') return;
     try { if (action === 'check') { loading = true; draw(); } await actions(action, states[selected]); }
     catch (error) { toast(error.message); }
     finally { loading = false; draw(); }
   };
-  dialog.addEventListener('click', click); reminder.addEventListener('click', click);
+  dialog.addEventListener('click', click);
   dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
   dialog.addEventListener('change', async event => {
     if (!event.target.matches('[data-update-preference]')) return;

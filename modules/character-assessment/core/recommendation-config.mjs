@@ -122,6 +122,10 @@ Vodyanitsa|healHp|1,9,6|h|h|h|TenacityOfTheMillelith|生命增益兼治疗；生
 Vesna|atk|1,9,8|a,m|a,m|c|ScarletProof|星扩散战技输出；缺乏精通增益时最多考虑一件精通主词条，充能按队伍决定。
 Odette|atk|1,9,8|a|a|c|HeartOfTheFurnace|星反应后台；攻击杯与双暴，精通次之，常规冰伤不提高直接星反应。
 Alyosha|healAtk|1,6,9|r,a|a|b,a,c|NoblesseOblige|攻击治疗辅助；先满足所需循环，命座与西风会改变充能需求。
+Anastasya|atk|1,9,9|a|a|c|EpochalAdvent|荣耀加护站场，优先战技和爆发。计入套装与队友提供的暴击率后再分配双暴，充能按循环调整。
+Danica|atkSupport|1,9,9|r,a|a|a|HeartOfTheFurnace|御前护卫形态以攻击和充能为主。先保证元素爆发循环，使用西风大剑时补充暴击率。
+Mitya|emCrit|9,8,8|m|m|c|DisenchantmentInDeepShadow|站场星超导，以强化重击为主。精通和双暴优先，充能按循环调整；后台玩法可换炉火套，优先战技。
+Valeriy|atkSupport|7,9,6|a,r|a|a|HeartOfTheFurnace|星超导辅助兼护盾，战技优先，强化重击受普攻等级影响。攻击力强化护盾，充能按循环调整。使用西风剑时可增加暴击率权重。
 TravelerAnemo|em|1,8,8|m,r|m|m|ViridescentVenerer|扩散/风套；纯直伤另改攻击双暴。
 TravelerGeo|atk|1,9,8|a,r|e|c|NoblesseOblige|岩元素战技与爆发；纯辅助可降低直伤投资。
 TravelerElectro|support|1,8,8|r|e|c|EmblemOfSeveredFate|充能辅助；自身循环优先，西风剑才提高暴击率权重。
@@ -146,6 +150,7 @@ export const weightPresets={
   support:{role:'support',weights:{enerRech_:1}},
 };
 export const weightOverrides={
+  Anastasya:{enerRech_:.35},Danica:{enerRech_:.8},Mitya:{atk_:0,enerRech_:.35},Valeriy:{enerRech_:.6},
   HuTao:{eleMas:1,enerRech_:0},Diluc:{eleMas:.75},Amber:{eleMas:1},Xiangling:{eleMas:.75,enerRech_:1},Fischl:{eleMas:.5,enerRech_:0},Keqing:{eleMas:.75,enerRech_:0},Ganyu:{eleMas:1},Rosaria:{eleMas:.75},Yoimiya:{eleMas:.5,enerRech_:0},Tartaglia:{eleMas:.5},
   Bennett:{critRate_:0},Gorou:{def_:.3,def:.1},RaidenShogun:{enerRech_:1},Albedo:{enerRech_:0},Chiori:{atk_:.3,enerRech_:0},Zhongli:{enerRech_:0},Kirara:{enerRech_:0},KukiShinobu:{hp_:.2,hp:.05,enerRech_:0},Nahida:{atk_:.2},Tighnari:{enerRech_:.2},Thoma:{hp_:.2,enerRech_:1},
   Nilou:{enerRech_:0,eleMas:.25},Cyno:{atk_:.5},Dehya:{enerRech_:0},Arlecchino:{eleMas:.5,enerRech_:0},Gaming:{eleMas:1,enerRech_:.8},Clorinde:{eleMas:.4,enerRech_:.2},Emilie:{eleMas:0,enerRech_:.2},Kinich:{eleMas:0,enerRech_:.2},Mualani:{eleMas:.6,enerRech_:0},Mavuika:{eleMas:.75,enerRech_:0},

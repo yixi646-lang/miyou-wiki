@@ -39,7 +39,11 @@ export function syncNativeData({sourceDirectory,outputDirectory,wikiEntries}){
     target[keys.at(-1)]=text;
   }
   const stats=read(path.join(sourceDirectory,'libs/gi/stats/src/allStat_gen.json'));
-  const wiki=wikiEntries??read(path.join(directory,'../../../data/catalog/genshin.json')).entries;
+  const catalogDirectory=path.join(directory,'../../../data/catalog');
+  const wiki=wikiEntries??fs.readdirSync(catalogDirectory)
+    .filter(name=>/^genshin(?:-.*)?\.json$/.test(name))
+    .sort()
+    .flatMap(name=>read(path.join(catalogDirectory,name)).entries);
   const rows={characters:{},weapons:{},sets:{}};
   const entryFor=(name,category)=>wiki.find(e=>e.name===name&&e.category===category);
   for(const [key,name] of Object.entries(dict.charNames_gen)){

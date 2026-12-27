@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const definitions = {
-  search: { name: '搜索与术语', pattern: /^(?:unified-search|skill-terms|wiki-improvements(?:-dom)?\.test)/ },
+  search: { name: '搜索与术语', pattern: /^(?:effect-update|unified-search|skill-terms|wiki-improvements(?:-dom)?\.test)/ },
   catalog: { name: '图鉴与资料', pattern: /^(?:catalog|data|normalize|character-materials|material-(?!usage-api)|growth|synthesis|banner-|version-|wiki-facts|wiki-103|key-dates|planner-schedule|content-completion)/ },
   updates: { name: '资料更新与分发', pattern: /^(?:release|online-updates|content-(?:updates|status)|wiki-maintenance|wiki-improvements-integration|maintenance-)/ },
   accounts: { name: '账号与库存', pattern: /^assessment-(?:accounts|scan-sync|import-matching|editing|managed-inventory|inventory|roster-planner)/ },

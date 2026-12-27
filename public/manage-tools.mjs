@@ -6,7 +6,7 @@ const sectionNames={library:'百科资料',personal:'收藏与养成计划',acco
 export function mountManageTools({host,api,toast,onRestored,paths={}}){
  if(host.querySelector('[data-manage-tools]'))return;
  const root=document.createElement('section');root.dataset.manageTools='';root.className='panel manage-section manage-tools-compact';
- root.innerHTML=`<div class="manage-backup-main"><h2>备份与恢复</h2><p class="manage-backup-copy">备份包含百科资料、收藏、库存与养成计划、账号与配装，以及自定义攻略和评价设置。</p><div class="heading-actions"><button class="subtle-action" data-manage="backup">保存备份</button><button class="subtle-action" data-manage="import">恢复备份</button><input type="file" data-backup-file accept=".json,.gz,.zip" hidden></div><label class="manage-backup-assets"><input type="checkbox" data-include-assets>备份时包含图片和来源文件</label><p class="manage-restore-rule">恢复前会先预览范围；已有资料默认保留，账号默认导入为独立副本。</p><p data-backup-status role="status"></p><div data-restore-preview></div></div>`;
+ root.innerHTML=`<div class="manage-backup-main"><h2>备份与恢复</h2><div class="heading-actions"><button class="subtle-action" data-manage="backup" title="包含百科、收藏、库存、计划、账号、配装、攻略和评价设置">保存备份</button><button class="subtle-action" data-manage="import">恢复备份</button><input type="file" data-backup-file accept=".json,.gz,.zip" hidden></div><label class="manage-backup-assets"><input type="checkbox" data-include-assets>备份时包含图片和来源文件</label><p class="manage-restore-rule">恢复前可预览。默认保留已有资料，账号导入为副本。</p><p data-backup-status role="status"></p><div data-restore-preview></div></div>`;
  const old=host.querySelector('.manage-grid');if(old){old.before(root);old.remove();}else host.append(root);
  let preview=null,working=false,previewGeneration=0,previewLoading=false;
  const status=text=>root.querySelector('[data-backup-status]').textContent=text;

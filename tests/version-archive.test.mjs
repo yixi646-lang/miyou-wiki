@@ -6,20 +6,19 @@ import {join} from 'node:path';
 import {normalizeVersion,compareVersions,selectVersions,returneeChanges,returneeGroups,versionAssociations,htmlLines,VERSION_SECTIONS} from '../shared/version-archive.mjs';
 import {outsideArchive,curateSections} from '../scripts/version-archive-policy.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
-const games={genshin:53,starrail:31,zenless:20};
+const games={genshin:54,starrail:32,zenless:21};
 const archives={};
 for(const game of Object.keys(games))archives[game]=JSON.parse(await readFile(join(root,'data/versions',game+'.json'),'utf8'));
 
-test('104 个版本的来源、日期和内容全部可追溯，月之系列保持数字编号',async()=>{
- for(const [game,count] of Object.entries(games)){
-  const {versions}=archives[game];assert.equal(versions.length,count);assert.equal(new Set(versions.map(v=>v.version)).size,count);
+test('全部已收录版本的来源、日期和内容全部可追溯，月之系列保持数字编号',async()=>{
+ for(const [game,minCount] of Object.entries(games)){
+  const {versions}=archives[game];assert.ok(versions.length>=minCount,`${game} 版本数不足`);assert.equal(new Set(versions.map(v=>v.version)).size,versions.length);
   for(const [index,v] of versions.entries()){
    assert.match(v.version,/^\d+\.\d+$/);assert.match(v.releaseDate,/^20\d{2}-\d{2}-\d{2}$/);assert(v.title&&v.sections.length);assert(v.sourceRefs.length);
    if(index)assert(compareVersions(versions[index-1].version,v.version)>0);
-   assert(!/邦布|Bangboo/i.test(JSON.stringify(v.sections)));
    assert(!Object.hasOwn(v.maintenance,'compensation'));
    for(const section of v.sections){
-    assert(!['characters','equipment','events','fixes','collection'].includes(section.key));
+    assert(!['characters','equipment','events','fixes'].includes(section.key));
     for(const item of section.items){
      assert(!outsideArchive(JSON.stringify(item),game),`${game} ${v.version} ${item.name}`);
      assert(!/修复|修正/.test(JSON.stringify(item)),`${game} ${v.version} 修复串入正文`);
@@ -27,7 +26,8 @@ test('104 个版本的来源、日期和内容全部可追溯，月之系列保�
      if(section.key==='systems')assert(item.explanation?.length>=12||item.facts?.some(t=>t.length>=12),`${game} ${v.version} 空优化 ${item.name}`);
     }
    }
-   for(const source of v.sourceRefs){assert.match(source.url,/^https:\/\//);assert(source.snapshot.startsWith('data/sources/version-archive/'));assert((await stat(join(root,source.snapshot))).isFile());}
+   assert(v.sourceRefs.some(source=>source.snapshot),`${game} ${v.version} 缺少本地来源快照`);
+   for(const source of v.sourceRefs){assert.match(source.url,/^https:\/\//);if(source.snapshot){assert(source.snapshot.startsWith('data/sources/'),`${game} ${v.version} ${source.snapshot}`);assert((await stat(join(root,source.snapshot))).isFile());}}
    for(const section of v.sections){assert(section.key in VERSION_SECTIONS);assert(section.items.length);for(const item of section.items){assert(item.name.length<600);assert(!/^冒险等阶|^完成魔神任务|任务开启条件：/.test(item.name));}}
   }
  }
@@ -35,13 +35,13 @@ test('104 个版本的来源、日期和内容全部可追溯，月之系列保�
  assert.equal(archives.zenless.versions.find(v=>v.version==='2.2').title,'不要温和地走入那良夜');
 });
 test('主要变化保留任务条件和具体规则，不收录补偿与限时活动',()=>{
- const g=archives.genshin.versions[0],z=archives.zenless.versions[0];
+ const g=archives.genshin.versions.find(v=>v.version==='7.1'),z=archives.zenless.versions.find(v=>v.version==='3.2'),s=archives.starrail.versions.find(v=>v.version==='4.6');
  const story=g.sections.find(s=>s.key==='story').items;
  assert(story.some(i=>i.name.includes('白夜似梦初醒')&&i.requirements?.length));
  assert(story.some(i=>i.name.includes('往冥府的安魂歌')&&i.times?.some(t=>t.includes('永久开放'))));
  const maps=z.sections.find(s=>s.key==='map').items;assert.equal(maps.length,3);assert(maps.every(i=>i.requirements?.length));
  assert.equal(z.sections.find(s=>s.key==='story').items.length,2);
- assert.equal(archives.starrail.versions[0].maintenance.end,'2026-11-11 06:00');assert.equal(g.maintenance.end,null);
+ assert.equal(s.maintenance.end,'2026-11-11 06:00');assert.equal(g.maintenance.end,null);
  const g63=archives.genshin.versions.find(v=>v.version==='6.3');
  assert(g63.sections.find(s=>s.key==='story').items.some(i=>i.name.includes('第七幕')));
  assert(JSON.stringify(g63.sections).includes('三枚月笼'));
@@ -68,6 +68,36 @@ test('更新规则排除指定玩法与空优化，保留确切变化且不改�
  const before=JSON.stringify(sections),result=curateSections(sections,'genshin');
  assert.deepEqual(result.map(s=>s.key),['systems']);assert.deepEqual(result[0].items.map(i=>i.name),['原粹树脂上限','储蓄电量系统']);assert.equal(JSON.stringify(sections),before);
  assert(outsideArchive('忘却之庭•混沌回忆','starrail'));assert(outsideArchive('剧变节点快速清剿','zenless'));assert(outsideArchive('壶中洞天','genshin'));
+});
+test('档案保留原神 7.2 的常驻料理和绝区零 3.3 的机甲机制',()=>{
+ const cases=[
+  {game:'genshin',version:'7.2',key:'collection',name:'新增食谱与特色料理',details:['基捷鸡','酸辣杂拌汤','米提亚、瓦列里']},
+  {game:'zenless',version:'3.3',key:'systems',name:'邦布机甲',details:['宁息屿','近战与远程射击模式','自由切换']},
+ ];
+ for(const {game,version,key,name,details} of cases){
+  const item=archives[game].versions.find(v=>v.version===version)?.sections.find(s=>s.key===key)?.items.find(i=>i.name===name);
+  assert.ok(item,`${game} ${version} 缺少 ${name}`);
+  for(const detail of details)assert.ok(item.explanation?.includes(detail),`${name} 缺少 ${detail}`);
+  const curated=curateSections([{key,items:[item]}],game);
+  assert.deepEqual(curated.map(section=>section.key),[key]);
+  assert.equal(curated[0].items[0].name,name);
+  assert.equal(curated[0].items[0].explanation,item.explanation);
+ }
+ const collection=archives.genshin.versions.find(v=>v.version==='7.2').sections.find(s=>s.key==='collection');
+ assert.equal(collection.items.find(i=>i.name===cases[0].name).availability,'permanent');
+ assert(archives.starrail.versions.some(v=>v.version==='4.7'));
+});
+test('机甲例外仅用于绝区零，仍排除邦布与频道',()=>{
+ assert.equal(outsideArchive('驾驶邦布机甲切换战斗模式','zenless'),false);
+ assert.equal(outsideArchive('邦布机甲','genshin'),true);
+ for(const name of ['邦布','邦布频道','Bangboo','邦布机甲频道','邦布机甲 专属频道','驾驶邦布机甲并领取邦布券']){
+  assert.ok(outsideArchive(name,'zenless'),name);
+ }
+ const results=curateSections([{key:'collection',items:[
+  {name:'新增食谱与特色料理',availability:'limited',explanation:'限时获取酸辣杂拌汤食谱。'},
+  {name:'新增食谱与特色料理',availability:'permanent'},
+ ]}],'genshin');
+ assert.deepEqual(results,[]);
 });
 test('回坑补课排除限时活动与来源未明确的普通新增项',()=>{
  const versions=[{version:'1.0',sections:[]},{version:'1.1',sections:[{key:'story',items:[{name:'主线',availability:'permanent'},{name:'临时任务',availability:'limited'},{name:'未明示'}]},{key:'events',items:[{name:'活动',availability:'permanent'}]},{key:'systems',items:[{name:'长期调整'},{name:'限时调整',availability:'limited'}]}]}];

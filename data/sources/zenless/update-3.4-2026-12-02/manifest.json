@@ -1,0 +1,168 @@
+{
+  "version": "3.4",
+  "releaseDate": "2026-12-02",
+  "fetchedAt": "2026-12-02T15:44:30.491Z",
+  "entries": [
+    {
+      "id": "zenless-characters-1601",
+      "name": "挽昼",
+      "releaseDate": "2026-12-02"
+    },
+    {
+      "id": "zenless-weapons-14160",
+      "name": "蜃炎梦火",
+      "releaseDate": "2026-12-02"
+    },
+    {
+      "id": "zenless-characters-1661",
+      "name": "知更鸟",
+      "releaseDate": "2026-12-02"
+    },
+    {
+      "id": "zenless-weapons-14166",
+      "name": "星韵流彩",
+      "releaseDate": "2026-12-02"
+    },
+    {
+      "id": "zenless-characters-1651",
+      "name": "卡芙卡",
+      "releaseDate": "2027-01-01"
+    },
+    {
+      "id": "zenless-weapons-14165",
+      "name": "蛛蜕遗歌",
+      "releaseDate": "2026-12-02"
+    },
+    {
+      "id": "zenless-sets-34300",
+      "name": "星之碑",
+      "releaseDate": "2026-12-02"
+    },
+    {
+      "id": "zenless-sets-34400",
+      "name": "赤翼夜曲",
+      "releaseDate": "2026-12-02"
+    },
+    {
+      "id": "zenless-materials-110012",
+      "name": "劫日凶刃",
+      "releaseDate": "2026-12-02"
+    },
+    {
+      "id": "zenless-materials-110517",
+      "name": "高维数据：劣梦残纱",
+      "releaseDate": "2026-12-02"
+    },
+    {
+      "id": "zenless-materials-20133",
+      "name": "潜能剪影·薇薇安",
+      "releaseDate": "2026-12-02"
+    },
+    {
+      "id": "zenless-materials-20139",
+      "name": "潜能剪影·橘福福",
+      "releaseDate": "2026-12-02"
+    },
+    {
+      "id": "zenless-materials-511",
+      "name": "储值电卡",
+      "releaseDate": "2026-12-02"
+    },
+    {
+      "id": "zenless-banners-official-167503-1",
+      "name": "燃夜为昼 · 挽昼",
+      "releaseDate": "2026-12-02"
+    },
+    {
+      "id": "zenless-banners-official-167503-2",
+      "name": "蜃炎梦火",
+      "releaseDate": "2026-12-02"
+    },
+    {
+      "id": "zenless-banners-official-167503-3",
+      "name": "璨光清音 · 知更鸟",
+      "releaseDate": "2026-12-02"
+    },
+    {
+      "id": "zenless-banners-official-167503-4",
+      "name": "星韵流彩",
+      "releaseDate": "2026-12-02"
+    },
+    {
+      "id": "zenless-banners-preview-167399-5",
+      "name": "向终幕的夜曲 · 卡芙卡",
+      "releaseDate": "2027-01-01"
+    },
+    {
+      "id": "zenless-banners-preview-167399-6",
+      "name": "蛛蜕遗歌",
+      "releaseDate": "2027-01-01"
+    },
+    {
+      "id": "zenless-banners-preview-167399-7",
+      "name": "复刻频段 · 爱丽丝",
+      "releaseDate": "2027-01-01"
+    },
+    {
+      "id": "zenless-banners-preview-167399-8",
+      "name": "十方锻星",
+      "releaseDate": "2027-01-01"
+    }
+  ],
+  "profiles": [
+    "zenless-characters-1601",
+    "zenless-weapons-14160",
+    "zenless-characters-1661",
+    "zenless-weapons-14166",
+    "zenless-characters-1651",
+    "zenless-weapons-14165",
+    "zenless-characters-1331",
+    "zenless-characters-1391"
+  ],
+  "materialRelations": 44,
+  "enhanced": [
+    "zenless-characters-1331",
+    "zenless-characters-1391"
+  ],
+  "skins": [
+    "晴夜闲游",
+    "银河律动"
+  ],
+  "banners": {
+    "full": [
+      "2026-12-02 11:00:00",
+      "2027-01-12 14:59:00"
+    ],
+    "collaboration": [
+      "2027-01-01 12:00:00",
+      "2027-01-21 14:59:00"
+    ],
+    "lower": [
+      "2027-01-01 12:00:00",
+      "2027-01-12 14:59:00"
+    ]
+  },
+  "sources": {
+    "announcement": {
+      "name": "绝区零官网 · 3.4版本更新公告",
+      "url": "https://zenless.hoyoverse.com/zh-cn/news/167559"
+    },
+    "signal": {
+      "name": "绝区零官网 · 3.4版本限时频段",
+      "url": "https://zenless.hoyoverse.com/zh-cn/news/167503"
+    },
+    "preview": {
+      "name": "绝区零官网 · 3.4前瞻情报总览",
+      "url": "https://zenless.hoyoverse.com/zh-cn/news/167399"
+    },
+    "previewImage": "data/sources/zenless/update-3.4-2026-12-02/official-167399-slide-2.jpg",
+    "potentialSource": {
+      "name": "绝区零官方 · 3.4潜能激发机制",
+      "url": "https://www.miyoushe.com/dby/article/79888528"
+    },
+    "rebate": {
+      "name": "绝区零官方 · 点映返礼",
+      "url": "https://www.miyoushe.com/dby/article/79857567"
+    }
+  }
+}

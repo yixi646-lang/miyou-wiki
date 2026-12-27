@@ -1,0 +1,70 @@
+{
+  "version": "7.2",
+  "records": {
+    "Mitya": {
+      "source": {
+        "status": "guide-reviewed",
+        "sourceName": "冻梨游研社 · 米提亚培养攻略",
+        "sourceType": "guide",
+        "url": "https://www.taptap.cn/moment/867107195630651483?group_id=201765",
+        "checkedAt": "2026-11-21",
+        "related": [
+          "https://www.hoyolab.com/article/47319324",
+          "https://timesaver.gg/blog/genshin-mitya-build",
+          "https://gamewith.net/genshin-impact/article/show/78076"
+        ]
+      },
+      "guide": {
+        "weapons": [
+          {"key": "StarsealedEdict", "category": "五星备选", "note": "提供双暴与元素精通，武器特效可强化星超导。"},
+          {"key": "WintersHeavyHeart", "category": "四星及三星备选", "note": "提供暴击伤害和精通，按队中雷、冰角色配置判断特效覆盖。"},
+          {"key": "DawningFrost", "category": "四星及三星备选", "note": "适合战技与重击交替的站场玩法，按精炼和触发覆盖比较。"},
+          {"key": "SacrificialFragments", "category": "四星及三星备选", "note": "可用精通副属性支持星超导体系，适合缺少专武的后台配置。"}
+        ],
+        "artifactPlans": [
+          {"id": "mitya-stellar", "name": "站场星超导", "mode": "four", "sets": ["DisenchantmentInDeepShadow"], "mainStats": {"sands": ["eleMas"], "goblet": ["eleMas"], "circlet": ["critRate_", "critDMG_"]}, "display": true},
+          {"id": "mitya-em", "name": "双精通两件套", "mode": "two-two", "sets": ["GildedDreams", "WanderersTroupe"], "mainStats": {"sands": ["eleMas"], "goblet": ["eleMas"], "circlet": ["critRate_", "critDMG_"]}, "display": true},
+          {"id": "mitya-off-field", "name": "后台星超导增益", "mode": "four", "sets": ["HeartOfTheFurnace"], "mainStats": {"sands": ["eleMas"], "goblet": ["eleMas"], "circlet": ["critRate_", "critDMG_", "eleMas"]}, "display": true}
+        ],
+        "artifactAdvice": "站场先升普攻，再考虑战技和爆发。后台优先战技，炉火套由能稳定触发反应的队员持有。500 元素精通可吃满米提亚固有天赋的星超导基础伤害增益，继续提高精通仍能增加米提亚自身的精通倍率伤害。",
+        "teams": [
+          {"characters": ["Mitya", "Odette", "Valeriy", "YaeMiko"], "note": "米提亚站场，奥黛塔挂冰，瓦列里提供护盾，八重神子补后台输出。"},
+          {"characters": ["Mitya", "Qiqi", "Valeriy", "Sucrose"], "note": "七七提供冰附着和治疗，砂糖分享精通，瓦列里提供护盾与增益。"},
+          {"characters": ["Sandrone", "Mitya", "Odette", "Alyosha"], "note": "桑多涅站场，米提亚切换后台模式，奥黛塔辅助触发星反应，阿罗夏治疗。"}
+        ]
+      }
+    },
+    "Valeriy": {
+      "source": {
+        "status": "guide-reviewed",
+        "sourceName": "Genshin Impact Helper Team · 瓦列里养成",
+        "sourceType": "guide",
+        "url": "https://genshin-impact-helper-team.github.io/genshin-builds/en/valeriy/",
+        "checkedAt": "2026-11-21",
+        "related": [
+          "https://www.miyoushe.com/ys/article/79515967",
+          "https://www.hoyolab.com/article/47380412"
+        ]
+      },
+      "guide": {
+        "weapons": [
+          {"key": "SummitShaper", "category": "五星备选", "note": "攻击力副属性有利于提高蓄雷护盾量。"},
+          {"key": "FinaleOfTheDeep", "category": "四星及三星备选", "note": "锻造单手剑，提供攻击力。额外攻击力取决于是否清除生命之契。"},
+          {"key": "FavoniusSword", "category": "四星及三星备选", "note": "队伍缺能量时可用。需要瓦列里在场暴击触发，按精炼配置暴击率。"},
+          {"key": "SapwoodBlade", "category": "四星及三星备选", "note": "高基础攻击和充能；草反应产叶需要队伍具备相应反应。"}
+        ],
+        "artifactPlans": [
+          {"id": "valeriy-stellar", "name": "星反应辅助", "mode": "four", "sets": ["HeartOfTheFurnace"], "mainStats": {"sands": ["atk_", "enerRech_"], "goblet": ["atk_"], "circlet": ["atk_", "critRate_"]}, "display": true},
+          {"id": "valeriy-noblesse", "name": "队伍攻击辅助", "mode": "four", "sets": ["NoblesseOblige"], "mainStats": {"sands": ["atk_", "enerRech_"], "goblet": ["atk_"], "circlet": ["atk_", "critRate_"]}, "display": true},
+          {"id": "valeriy-shield", "name": "双攻击两件套", "mode": "two-two", "sets": ["HeartOfTheFurnace", "GladiatorsFinale"], "mainStats": {"sands": ["atk_", "enerRech_"], "goblet": ["atk_"], "circlet": ["atk_"]}, "display": true}
+        ],
+        "artifactAdvice": "优先战技以强化护盾。炉火套需要瓦列里能稳定触发反应，且同类套装效果不重复叠加。队友已带炉火时，队伍吃攻击增益可改宗室套，单纯加强护盾可用双攻击两件套。暴击率冠主要用于西风剑。",
+        "teams": [
+          {"characters": ["Mitya", "Odette", "Valeriy", "YaeMiko"], "note": "瓦列里保护站场雷角色并增强其雷伤与星超导。"},
+          {"characters": ["Mitya", "Qiqi", "Valeriy", "Sucrose"], "note": "可用七七提供冰附着与治疗；瓦列里二命后可再提供全队精通。"},
+          {"characters": ["Cyno", "Odette", "Valeriy", "Alyosha"], "note": "赛诺站场的星超导组合，按实际循环调整护盾和爆发的施放时机。"}
+        ]
+      }
+    }
+  }
+}

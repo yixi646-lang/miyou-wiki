@@ -19,3 +19,33 @@ test('一个池中重复列出的条目只计一次，游戏之间隔离',()=>{
  const p=banner('one','2024-01-01','2024-01-20');p.banner.groups.push({role:'pool',items:[{id:'a',name:'a'}]});
  const rows=buildBannerStatistics([unit('a'),{...unit('other'),game:'starrail'},p],'genshin',{asOf:'2024-04-01'}).rows;assert.equal(rows.length,1);assert.equal(rows[0].upCount,1);assert.equal(rows[0].history.length,1);assert.equal(rows[0].poolCount,0);
 });
+
+test('原神集录和溯光可定轨目标计入复刻，普通内容排除，重叠期去重',()=>{
+ const entries=[unit('a'),unit('b','weapons'),unit('c'),banner('首期','2024-01-01','2024-01-20','up','1.0',['a','b'])];
+ for(const [i,type] of ['集录祈愿','溯光祈愿'].entries()){
+  const pool=banner(type,'2024-0'+(i+2)+'-01','2024-0'+(i+2)+'-20','selectable','1.'+(i+1),['a','b'],'selection');
+  pool.type=type;
+  pool.banner.groups.push({role:'pool',items:[{id:'c'}]});
+  entries.push(pool);
+ }
+ entries.push(banner('同期开启','2024-02-01','2024-02-20','up','1.1'));
+ const {rows,versions}=buildBannerStatistics(entries,'genshin',{asOf:'2024-03-11'});
+ for(const r of rows.slice(0,2)){
+  assert.deepEqual([r.upCount,r.repeatCount,r.selectableCount,r.daysSince,r.lastGap],[3,2,2,10,29]);
+  assert.equal(r.last.role,'selectable');
+ }
+ assert.equal(rows[2].upCount,0);
+ assert.deepEqual([versions[0].characterCount,versions[0].weaponCount,versions[0].selectableCount],[1,1,2]);
+});
+
+test('集录祈愿四星角色与武器计入复刻，三星和溯光陪跑排除',()=>{
+ const units=[{...unit('a'),rarity:4},{...unit('b','weapons'),rarity:4},{...unit('c','weapons'),rarity:3}];
+ const first=banner('首期','2024-01-01','2024-01-20','up','1.0',['a','b']);
+ const pools=['集录祈愿','溯光祈愿'].map((type,i)=>({...banner(type,'2024-0'+(i+2)+'-01','2024-0'+(i+2)+'-20','pool','1.'+(i+1),['a','b','c'],'selection'),type}));
+ const {rows,versions}=buildBannerStatistics([...units,first,...pools],'genshin',{asOf:'2024-03-01'});
+ for(const row of rows.slice(0,2)){
+  assert.deepEqual([row.repeatCount,row.lastGap,row.daysSince,row.poolCount,row.last.type],[1,31,29,1,'集录祈愿']);
+ }
+ assert.equal(rows[2].upCount,0);
+ assert.deepEqual(versions.map(v=>[v.characterCount,v.weaponCount]),[[0,0],[1,1],[1,1]]);
+});

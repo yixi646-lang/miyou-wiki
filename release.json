@@ -1,7 +1,7 @@
 {
-  "kind": "fix",
-  "publishedAt": "2026-11-06T16:00:30.495Z",
-  "releaseId": "R000012",
+  "kind": "feature",
+  "publishedAt": "2026-12-27T02:42:00.340Z",
+  "releaseId": "R000013",
   "schemaVersion": 1,
-  "version": "1.3.1"
+  "version": "1.4.0"
 }
